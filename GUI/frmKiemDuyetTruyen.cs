@@ -13,7 +13,7 @@ namespace N7_D19_PM3.GUI
 {
     public partial class frmKiemDuyetTruyen : Form
     {
-        private readonly KiemDuyetTruyenBUS kiemDuyetBUS = new KiemDuyetTruyenBUS();
+        private readonly KiemDuyetTruyenBLL kiemDuyetBUS = new KiemDuyetTruyenBLL();
         private readonly int? maAdminMacDinh;
 
         public frmKiemDuyetTruyen(int? currentAdminId = null)

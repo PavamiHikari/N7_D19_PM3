@@ -3,8 +3,40 @@
   "WorkspaceRootPath": "E:\\Learn\\.NET programing\\N7_D19_PM3\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4446C715-8BBE-4EF8-8AE9-A93F654AF3DA}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{4446C715-8BBE-4EF8-8AE9-A93F654AF3DA}|N7_D19_PM3.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Learn\\.NET programing\\N7_D19_PM3\\N7_D19_PM3.csproj.user||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:N7_D19_PM3.csproj.user||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\gui\\frmxulybinhluanvipham.resx||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:gui\\frmxulybinhluanvipham.resx||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\gui\\frmxulybinhluanvipham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:gui\\frmxulybinhluanvipham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\gui\\frmxulybinhluanvipham.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:gui\\frmxulybinhluanvipham.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\gui\\frmkiemduyettruyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:gui\\frmkiemduyettruyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\gui\\frmdocgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:gui\\frmdocgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\dto\\baocaobinhluandto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:dto\\baocaobinhluandto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\dal\\baocaobinhluandal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:dal\\baocaobinhluandal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\bll\\baocaobinhluanbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:bll\\baocaobinhluanbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -31,14 +63,123 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\Form1.cs",
-              "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\Form1.cs [Design]",
-              "RelativeToolTip": "Form1.cs [Design]",
+              "Title": "N7_D19_PM3.csproj.user",
+              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\N7_D19_PM3.csproj.user",
+              "RelativeDocumentMoniker": "N7_D19_PM3.csproj.user",
+              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\N7_D19_PM3.csproj.user",
+              "RelativeToolTip": "N7_D19_PM3.csproj.user",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003464|",
+              "WhenOpened": "2026-12-03T16:43:53.77Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "frmXuLyBinhLuanViPham.resx",
+              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmXuLyBinhLuanViPham.resx",
+              "RelativeDocumentMoniker": "GUI\\frmXuLyBinhLuanViPham.resx",
+              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmXuLyBinhLuanViPham.resx",
+              "RelativeToolTip": "GUI\\frmXuLyBinhLuanViPham.resx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-03T16:43:53.543Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "frmXuLyBinhLuanViPham.cs",
+              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmXuLyBinhLuanViPham.cs",
+              "RelativeDocumentMoniker": "GUI\\frmXuLyBinhLuanViPham.cs",
+              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmXuLyBinhLuanViPham.cs",
+              "RelativeToolTip": "GUI\\frmXuLyBinhLuanViPham.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T06:17:40.085Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-12-03T16:43:52.938Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{8b6f3c64-44b4-4b53-9a3d-6b5832a8183c}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "frmXuLyBinhLuanViPham.Designer.cs",
+              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmXuLyBinhLuanViPham.Designer.cs",
+              "RelativeDocumentMoniker": "GUI\\frmXuLyBinhLuanViPham.Designer.cs",
+              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmXuLyBinhLuanViPham.Designer.cs",
+              "RelativeToolTip": "GUI\\frmXuLyBinhLuanViPham.Designer.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T16:43:52.813Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "frmKiemDuyetTruyen.cs",
+              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmKiemDuyetTruyen.cs",
+              "RelativeDocumentMoniker": "GUI\\frmKiemDuyetTruyen.cs",
+              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmKiemDuyetTruyen.cs",
+              "RelativeToolTip": "GUI\\frmKiemDuyetTruyen.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T16:43:52.739Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "frmDocGia.cs",
+              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmDocGia.cs",
+              "RelativeDocumentMoniker": "GUI\\frmDocGia.cs",
+              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmDocGia.cs",
+              "RelativeToolTip": "GUI\\frmDocGia.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T16:43:52.629Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "BaoCaoBinhLuanDTO.cs",
+              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\DTO\\BaoCaoBinhLuanDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\BaoCaoBinhLuanDTO.cs",
+              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\DTO\\BaoCaoBinhLuanDTO.cs",
+              "RelativeToolTip": "DTO\\BaoCaoBinhLuanDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T16:43:52.502Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "BaoCaoBinhLuanDAL.cs",
+              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\DAL\\BaoCaoBinhLuanDAL.cs",
+              "RelativeDocumentMoniker": "DAL\\BaoCaoBinhLuanDAL.cs",
+              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\DAL\\BaoCaoBinhLuanDAL.cs",
+              "RelativeToolTip": "DAL\\BaoCaoBinhLuanDAL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T16:43:52.412Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BaoCaoBinhLuanBLL.cs",
+              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\BLL\\BaoCaoBinhLuanBLL.cs",
+              "RelativeDocumentMoniker": "BLL\\BaoCaoBinhLuanBLL.cs",
+              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\BLL\\BaoCaoBinhLuanBLL.cs",
+              "RelativeToolTip": "BLL\\BaoCaoBinhLuanBLL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T16:43:52.217Z",
+              "EditorCaption": ""
             }
           ]
         }

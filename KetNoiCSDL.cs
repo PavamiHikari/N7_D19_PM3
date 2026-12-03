@@ -6,7 +6,7 @@ namespace N7_D19_PM3
     {
         // Chuỗi kết nối: cho C# biết "gọi" tới đâu
         private const string ChuoiKetNoi =
-            @"Server=ADMIN-PC\KTEAM;Database=DGTT_Data;Integrated Security=True;TrustServerCertificate=True;";
+            @"Data Source=SCHALE-PC;Integrated Security=True;Persist Security Info=False;Pooling=False;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True;Application Name=""SQL Server Management Studio"";Command Timeout=0";
 
         // Hàm tạo ra một kết nối MỚI (chưa mở)
         public static SqlConnection TaoKetNoi()

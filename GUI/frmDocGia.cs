@@ -12,7 +12,7 @@ namespace N7_D19_PM3.GUI
 {
     public partial class frmDocGia : Form
     {
-        private readonly NguoiDungBUS nguoiDungBUS = new NguoiDungBUS();
+        private readonly NguoiDungBLL nguoiDungBUS = new NguoiDungBLL();
 
         public frmDocGia()
         {
