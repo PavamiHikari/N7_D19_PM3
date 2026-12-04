@@ -8,6 +8,8 @@ namespace N7_D19_PM3.DAL
         private static readonly string connectionString =
             @"Data Source=.\SQLEXPRESS;Initial Catalog=DGTT_Data;Integrated Security=True;TrustServerCertificate=True";
 
+        public static string ConnectionString => connectionString;
+
         public static bool KiemTraKetNoi(out string thongBao)
         {
             try
@@ -58,6 +60,22 @@ namespace N7_D19_PM3.DAL
                         cmd.Parameters.AddRange(parameters);
                     }
                     return cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
+        public static object? ExecuteScalar(string query, SqlParameter[]? parameters = null)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    if (parameters != null)
+                    {
+                        cmd.Parameters.AddRange(parameters);
+                    }
+                    return cmd.ExecuteScalar();
                 }
             }
         }
