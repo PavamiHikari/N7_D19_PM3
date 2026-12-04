@@ -46,7 +46,7 @@ namespace N7_D19_PM3.DAL
             return dt;
         }
 
-        public static object? ExecuteScalar(string query, SqlParameter[]? parameters = null)
+        public static int ExecuteNonQuery(string query, SqlParameter[]? parameters = null)
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
@@ -57,7 +57,7 @@ namespace N7_D19_PM3.DAL
                     {
                         cmd.Parameters.AddRange(parameters);
                     }
-                    return cmd.ExecuteScalar();
+                    return cmd.ExecuteNonQuery();
                 }
             }
         }
