@@ -1,2 +1,2 @@
 Minh Gay
-Nam Lon
+/Images/thông đít sếp Minh.mp4
