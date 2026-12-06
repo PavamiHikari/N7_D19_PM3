@@ -1,4 +1,4 @@
-﻿using N7_D19_PM3.BLL;
+using N7_D19_PM3.BLL;
 using N7_D19_PM3.DTO;
 using System;
 using System.Data;
@@ -10,7 +10,7 @@ namespace N7_D19_PM3.GUI
 {
     public partial class frmTacGia : Form
     {
-        private readonly TacGiaBLL tacGiaBUS = new TacGiaBLL();
+        private readonly TacGiaBLL tacGiaBLL = new TacGiaBLL();
 
         public frmTacGia()
         {
@@ -102,7 +102,7 @@ namespace N7_D19_PM3.GUI
 
         private void TaiDanhSachTacGia(string keyword = "")
         {
-            DataTable dt = tacGiaBUS.GetDanhSachTacGia(keyword);
+            DataTable dt = tacGiaBLL.GetDanhSachTacGia(keyword);
 
             string trangThaiLoc = cboLocTrangThai_TG.SelectedItem?.ToString();
             if (!string.IsNullOrEmpty(trangThaiLoc) && trangThaiLoc != "Tất cả")
@@ -133,7 +133,7 @@ namespace N7_D19_PM3.GUI
 
         private void TaiComboBoxTaiKhoanTacGia(int? currentMaND = null)
         {
-            cboTaiKhoan_TG.DataSource = tacGiaBUS.GetTaiKhoanKhaDung(currentMaND);
+            cboTaiKhoan_TG.DataSource = tacGiaBLL.GetTaiKhoanKhaDung(currentMaND);  
             cboTaiKhoan_TG.DisplayMember = "HienThi";
             cboTaiKhoan_TG.ValueMember = "MaNguoiDung";
 
@@ -188,7 +188,7 @@ namespace N7_D19_PM3.GUI
         private void BtnThem_TG_Click(object sender, EventArgs e)
         {
             TacGiaDTO tg = LayDuLieuTacGiaTuForm(isUpdate: false);
-            string kq = tacGiaBUS.ThemTacGia(tg);
+            string kq = tacGiaBLL.ThemTacGia(tg);
 
             if (kq == "OK")
             {
@@ -211,7 +211,7 @@ namespace N7_D19_PM3.GUI
             }
 
             TacGiaDTO tg = LayDuLieuTacGiaTuForm(isUpdate: true);
-            string kq = tacGiaBUS.SuaTacGia(tg);
+            string kq = tacGiaBLL.SuaTacGia(tg);
 
             if (kq == "OK")
             {
@@ -236,7 +236,7 @@ namespace N7_D19_PM3.GUI
             if (MessageBox.Show($"Bạn có chắc chắn muốn xóa tác giả [{txtButDanh_TG.Text}]?", "Xác nhận xóa",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                string kq = tacGiaBUS.XoaTacGia(maTG);
+                string kq = tacGiaBLL.XoaTacGia(maTG);      
                 if (kq == "OK")
                 {
                     MessageBox.Show("Xóa tác giả thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);

@@ -1,8 +1,7 @@
-﻿using N7_D19_PM3.DTO;
 using System;
 using System.Data;
 using Microsoft.Data.SqlClient;
-using System.Text;
+using N7_D19_PM3.DTO;
 
 namespace N7_D19_PM3.DAL
 {
@@ -10,21 +9,22 @@ namespace N7_D19_PM3.DAL
     {
         public DataTable GetDocGiaByTrangThai(string trangThai, string keyword = "")
         {
+            string kw = (keyword ?? string.Empty).Trim();
+
             string query = @"
                 SELECT nd.MaNguoiDung, nd.TenDangNhap, nd.MatKhau, nd.TenNguoiDung, 
                        nd.AnhDaiDien, vt.TenVaiTro, nd.TrangThai, nd.NgayTao, nd.LanDangNhapCuoi
                 FROM NguoiDung nd
                 INNER JOIN VaiTro vt ON nd.MaVaiTro = vt.MaVaiTro
-                WHERE vt.TenVaiTro = N'DocGia' 
-                  AND nd.TrangThai = @TrangThai
+                WHERE nd.TrangThai = @TrangThai
                   AND (@Keyword = N'' OR nd.TenDangNhap LIKE @SearchPattern OR nd.TenNguoiDung LIKE @SearchPattern OR CAST(nd.MaNguoiDung AS NVARCHAR(20)) = @Keyword)
-                ORDER BY nd.MaNguoiDung DESC";
+                ORDER BY nd.MaNguoiDung ASC";
 
             SqlParameter[] parameters =
             {
                 new SqlParameter("@TrangThai", SqlDbType.VarChar, 20) { Value = trangThai },
-                new SqlParameter("@Keyword", SqlDbType.NVarChar, 100) { Value = keyword.Trim() },
-                new SqlParameter("@SearchPattern", SqlDbType.NVarChar, 102) { Value = "%" + keyword.Trim() + "%" }
+                new SqlParameter("@Keyword", SqlDbType.NVarChar, 100) { Value = kw },
+                new SqlParameter("@SearchPattern", SqlDbType.NVarChar, 102) { Value = "%" + kw + "%" }
             };
 
             return DBConnect.ExecuteQuery(query, parameters);
@@ -38,7 +38,7 @@ namespace N7_D19_PM3.DAL
 
             SqlParameter[] parameters =
             {
-                new SqlParameter("@TenDangNhap", SqlDbType.VarChar, 50) { Value = tenDangNhap.Trim() },
+                new SqlParameter("@TenDangNhap", SqlDbType.VarChar, 50) { Value = (tenDangNhap ?? string.Empty).Trim() },
                 new SqlParameter("@ExcludeMaNguoiDung", SqlDbType.Int) { Value = excludeMaNguoiDung }
             };
 
@@ -57,12 +57,12 @@ namespace N7_D19_PM3.DAL
 
             SqlParameter[] parameters =
             {
-                new SqlParameter("@TenDangNhap", SqlDbType.VarChar, 50) { Value = nd.TenDangNhap.Trim() },
-                new SqlParameter("@TenNguoiDung", SqlDbType.NVarChar, 100) { Value = nd.TenNguoiDung.Trim() },
+                new SqlParameter("@TenDangNhap", SqlDbType.VarChar, 50) { Value = (nd.TenDangNhap ?? string.Empty).Trim() },
+                new SqlParameter("@TenNguoiDung", SqlDbType.NVarChar, 100) { Value = (nd.TenNguoiDung ?? string.Empty).Trim() },
                 new SqlParameter("@MatKhau", SqlDbType.VarChar, 50) { Value = nd.MatKhau },
                 new SqlParameter("@AnhDaiDien", SqlDbType.NVarChar, 500)
                 {
-                    Value = string.IsNullOrWhiteSpace(nd.AnhDaiDien) ? (object)System.DBNull.Value : nd.AnhDaiDien.Trim()
+                    Value = string.IsNullOrWhiteSpace(nd.AnhDaiDien) ? (object)DBNull.Value : nd.AnhDaiDien.Trim()
                 },
                 new SqlParameter("@MaNguoiDung", SqlDbType.Int) { Value = nd.MaNguoiDung }
             };

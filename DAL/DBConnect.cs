@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using Microsoft.Data.SqlClient;
 
 namespace N7_D19_PM3.DAL
@@ -8,7 +8,27 @@ namespace N7_D19_PM3.DAL
         private static readonly string connectionString =
             @"Data Source=.\SQLEXPRESS;Initial Catalog=DGTT_Data;Integrated Security=True;TrustServerCertificate=True";
 
-        public static DataTable ExecuteQuery(string query, SqlParameter[] parameters = null)
+        public static string ConnectionString => connectionString;
+
+        public static bool KiemTraKetNoi(out string thongBao)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    thongBao = "Kết nối thành công tới: " + conn.Database;
+                    return true;
+                }
+            }
+            catch (SqlException ex)
+            {
+                thongBao = "Lỗi SQL: " + ex.Message;
+                return false;
+            }
+        }
+
+        public static DataTable ExecuteQuery(string query, SqlParameter[]? parameters = null)
         {
             DataTable dt = new DataTable();
             using (SqlConnection conn = new SqlConnection(connectionString))
@@ -28,7 +48,7 @@ namespace N7_D19_PM3.DAL
             return dt;
         }
 
-        public static int ExecuteNonQuery(string query, SqlParameter[] parameters = null)
+        public static int ExecuteNonQuery(string query, SqlParameter[]? parameters = null)
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
@@ -44,7 +64,7 @@ namespace N7_D19_PM3.DAL
             }
         }
 
-        public static object ExecuteScalar(string query, SqlParameter[] parameters = null)
+        public static object? ExecuteScalar(string query, SqlParameter[]? parameters = null)
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
             {

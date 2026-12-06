@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,7 +13,7 @@ namespace N7_D19_PM3.GUI
 {
     public partial class frmKiemDuyetTruyen : Form
     {
-        private readonly KiemDuyetTruyenBLL kiemDuyetBUS = new KiemDuyetTruyenBLL();
+        private readonly KiemDuyetTruyenBLL kiemDuyetBLL = new KiemDuyetTruyenBLL();
         private readonly int? maAdminMacDinh;
 
         public frmKiemDuyetTruyen(int? currentAdminId = null)
@@ -68,7 +68,7 @@ namespace N7_D19_PM3.GUI
 
         private void TaiComboBoxAdmin()
         {
-            DataTable dtAdmin = kiemDuyetBUS.GetDanhSachAdmin();
+            DataTable dtAdmin = kiemDuyetBLL.GetDanhSachAdmin();
             cboAdmin.DataSource = dtAdmin;
             cboAdmin.DisplayMember = "HienThi";
             cboAdmin.ValueMember = "MaNguoiDung";
@@ -85,7 +85,7 @@ namespace N7_D19_PM3.GUI
             if (string.IsNullOrEmpty(trangThai) || trangThai == "Tất cả")
                 trangThai = "";
 
-            dgvTruyen.DataSource = kiemDuyetBUS.GetDanhSachTruyen(trangThai, txtTimKiem.Text);
+            dgvTruyen.DataSource = kiemDuyetBLL.GetDanhSachTruyen(trangThai, txtTimKiem.Text);
             DinhDangBangTruyen();
         }
 
@@ -115,7 +115,7 @@ namespace N7_D19_PM3.GUI
 
         private void TaiLichSuKiemDuyet(int maTruyen)
         {
-            dgvLichSu.DataSource = kiemDuyetBUS.GetLichSuKiemDuyet(maTruyen);
+            dgvLichSu.DataSource = kiemDuyetBLL.GetLichSuKiemDuyet(maTruyen);
             if (dgvLichSu.Columns.Count == 0) return;
 
             dgvLichSu.Columns["MaKiemDuyet"].HeaderText = "Mã KD";
@@ -181,7 +181,7 @@ namespace N7_D19_PM3.GUI
                 LiDo = txtLiDo.Text
             };
 
-            string kq = kiemDuyetBUS.ThucHienKiemDuyet(kd);
+            string kq = kiemDuyetBLL.ThucHienKiemDuyet(kd);
             if (kq == "OK")
             {
                 MessageBox.Show($"{tenHanhDong} thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);

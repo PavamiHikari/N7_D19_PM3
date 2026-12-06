@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.IO;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
@@ -12,7 +13,7 @@ namespace N7_D19_PM3.GUI
 {
     public partial class frmDocGia : Form
     {
-        private readonly NguoiDungBLL nguoiDungBUS = new NguoiDungBLL();
+        private readonly NguoiDungBLL nguoiDungBLL = new NguoiDungBLL();
 
         public frmDocGia()
         {
@@ -111,13 +112,13 @@ namespace N7_D19_PM3.GUI
 
         private void TaiDanhSachDocGiaHoatDong(string keyword = "")
         {
-            dgvDocGiaHoatDong.DataSource = nguoiDungBUS.GetDocGiaHoatDong(keyword);
+            dgvDocGiaHoatDong.DataSource = nguoiDungBLL.GetDocGiaHoatDong(keyword);
             DinhDangBangDocGia(dgvDocGiaHoatDong);
         }
 
         private void TaiDanhSachDocGiaBiKhoa(string keyword = "")
         {
-            dgvDocGiaBiKhoa.DataSource = nguoiDungBUS.GetDocGiaBiKhoa(keyword);
+            dgvDocGiaBiKhoa.DataSource = nguoiDungBLL.GetDocGiaBiKhoa(keyword);
             DinhDangBangDocGia(dgvDocGiaBiKhoa);
         }
 
@@ -191,7 +192,7 @@ namespace N7_D19_PM3.GUI
                 AnhDaiDien = txtAnh.Text
             };
 
-            string kq = nguoiDungBUS.SuaDocGia(nd);
+            string kq = nguoiDungBLL.SuaDocGia(nd);
             if (kq == "OK")
             {
                 txtTenDN.Text = nd.TenDangNhap;
@@ -228,7 +229,7 @@ namespace N7_D19_PM3.GUI
             if (MessageBox.Show($"Bạn có chắc chắn muốn xóa độc giả [{txtTenND_HD.Text}]?", "Xác nhận xóa",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                string kq = nguoiDungBUS.XoaDocGia(maND);
+                string kq = nguoiDungBLL.XoaDocGia(maND);
                 if (kq == "OK")
                 {
                     MessageBox.Show("Xóa độc giả thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -253,7 +254,7 @@ namespace N7_D19_PM3.GUI
             if (MessageBox.Show($"Khóa tài khoản [{txtTenDN_HD.Text}]?", "Xác nhận khóa",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                string kq = nguoiDungBUS.KhoaTaiKhoan(maND);
+                string kq = nguoiDungBLL.KhoaTaiKhoan(maND);
                 if (kq == "OK")
                 {
                     MessageBox.Show("Đã khóa tài khoản! Tài khoản được chuyển sang tab Quản lý người dùng bị khóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -292,7 +293,7 @@ namespace N7_D19_PM3.GUI
             if (MessageBox.Show($"Bạn có chắc chắn muốn xóa vĩnh viễn độc giả [{txtTenND_BK.Text}]?", "Xác nhận xóa",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                string kq = nguoiDungBUS.XoaDocGia(maND);
+                string kq = nguoiDungBLL.XoaDocGia(maND);
                 if (kq == "OK")
                 {
                     MessageBox.Show("Xóa độc giả thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -317,7 +318,7 @@ namespace N7_D19_PM3.GUI
             if (MessageBox.Show($"Mở khóa cho tài khoản [{txtTenDN_BK.Text}]?", "Xác nhận mở khóa",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                string kq = nguoiDungBUS.MoKhoaTaiKhoan(maND);
+                string kq = nguoiDungBLL.MoKhoaTaiKhoan(maND);
                 if (kq == "OK")
                 {
                     MessageBox.Show("Mở khóa tài khoản thành công! Người dùng đã được chuyển về danh sách Quản lý người dùng hoạt động.",
