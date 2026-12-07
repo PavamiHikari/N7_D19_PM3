@@ -34,6 +34,13 @@ namespace N7_D19_PM3.GUI
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
             pnlHeader = new Panel();
             btnLamMoiHeThong = new Button();
             lblTrangThaiCSDL = new Label();
@@ -41,6 +48,26 @@ namespace N7_D19_PM3.GUI
             pnlMain = new Panel();
             grpDanhSach = new GroupBox();
             dgvBaoCao = new DataGridView();
+            colMaBaoCao = new DataGridViewTextBoxColumn();
+            colMaBinhLuan = new DataGridViewTextBoxColumn();
+            colTenDangNhapNguoiBinhLuan = new DataGridViewTextBoxColumn();
+            colTenNguoiBinhLuan = new DataGridViewTextBoxColumn();
+            colTrangThaiTaiKhoan = new DataGridViewTextBoxColumn();
+            colTenTruyen = new DataGridViewTextBoxColumn();
+            colViTriBinhLuan = new DataGridViewTextBoxColumn();
+            colNoiDungBinhLuan = new DataGridViewTextBoxColumn();
+            colTrangThaiBinhLuan = new DataGridViewTextBoxColumn();
+            colNguoiBaoCao = new DataGridViewTextBoxColumn();
+            colLiDo = new DataGridViewTextBoxColumn();
+            colTrangThaiBaoCao = new DataGridViewTextBoxColumn();
+            colSoLanBiBaoCao = new DataGridViewTextBoxColumn();
+            colAdminXuLy = new DataGridViewTextBoxColumn();
+            colNgayBaoCao = new DataGridViewTextBoxColumn();
+            colMaNguoiBinhLuan = new DataGridViewTextBoxColumn();
+            colVaiTroNguoiBinhLuan = new DataGridViewTextBoxColumn();
+            colNgayBinhLuan = new DataGridViewTextBoxColumn();
+            colGhiChuXuLy = new DataGridViewTextBoxColumn();
+            colNgayXuLy = new DataGridViewTextBoxColumn();
             pnlSearch = new Panel();
             lblTongKet = new Label();
             btnTaiLai = new Button();
@@ -187,6 +214,29 @@ namespace N7_D19_PM3.GUI
             dgvBaoCao.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvBaoCao.ColumnHeadersHeight = 36;
             dgvBaoCao.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvBaoCao.Columns.AddRange(new DataGridViewColumn[]
+            {
+                colMaBaoCao,
+                colMaBinhLuan,
+                colTenDangNhapNguoiBinhLuan,
+                colTenNguoiBinhLuan,
+                colTrangThaiTaiKhoan,
+                colTenTruyen,
+                colViTriBinhLuan,
+                colNoiDungBinhLuan,
+                colTrangThaiBinhLuan,
+                colNguoiBaoCao,
+                colLiDo,
+                colTrangThaiBaoCao,
+                colSoLanBiBaoCao,
+                colAdminXuLy,
+                colNgayBaoCao,
+                colMaNguoiBinhLuan,
+                colVaiTroNguoiBinhLuan,
+                colNgayBinhLuan,
+                colGhiChuXuLy,
+                colNgayXuLy
+            });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = Color.White;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 9.5F);
@@ -210,6 +260,200 @@ namespace N7_D19_PM3.GUI
             dgvBaoCao.TabIndex = 0;
             dgvBaoCao.CellClick += dgvBaoCao_CellClick;
             dgvBaoCao.CellFormatting += dgvBaoCao_CellFormatting;
+            // 
+            // colMaBaoCao
+            // 
+            colMaBaoCao.DataPropertyName = "MaBaoCao";
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colMaBaoCao.DefaultCellStyle = dataGridViewCellStyle4;
+            colMaBaoCao.FillWeight = 48F;
+            colMaBaoCao.HeaderText = "Mã BC";
+            colMaBaoCao.MinimumWidth = 6;
+            colMaBaoCao.Name = "colMaBaoCao";
+            colMaBaoCao.ReadOnly = true;
+            // 
+            // colMaBinhLuan
+            // 
+            colMaBinhLuan.DataPropertyName = "MaBinhLuan";
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colMaBinhLuan.DefaultCellStyle = dataGridViewCellStyle5;
+            colMaBinhLuan.FillWeight = 48F;
+            colMaBinhLuan.HeaderText = "Mã BL";
+            colMaBinhLuan.MinimumWidth = 6;
+            colMaBinhLuan.Name = "colMaBinhLuan";
+            colMaBinhLuan.ReadOnly = true;
+            // 
+            // colTenDangNhapNguoiBinhLuan
+            // 
+            colTenDangNhapNguoiBinhLuan.DataPropertyName = "TenDangNhapNguoiBinhLuan";
+            colTenDangNhapNguoiBinhLuan.FillWeight = 95F;
+            colTenDangNhapNguoiBinhLuan.HeaderText = "Tài khoản BL";
+            colTenDangNhapNguoiBinhLuan.MinimumWidth = 6;
+            colTenDangNhapNguoiBinhLuan.Name = "colTenDangNhapNguoiBinhLuan";
+            colTenDangNhapNguoiBinhLuan.ReadOnly = true;
+            // 
+            // colTenNguoiBinhLuan
+            // 
+            colTenNguoiBinhLuan.DataPropertyName = "TenNguoiBinhLuan";
+            colTenNguoiBinhLuan.FillWeight = 110F;
+            colTenNguoiBinhLuan.HeaderText = "Người bình luận";
+            colTenNguoiBinhLuan.MinimumWidth = 6;
+            colTenNguoiBinhLuan.Name = "colTenNguoiBinhLuan";
+            colTenNguoiBinhLuan.ReadOnly = true;
+            // 
+            // colTrangThaiTaiKhoan
+            // 
+            colTrangThaiTaiKhoan.DataPropertyName = "TrangThaiTaiKhoan";
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colTrangThaiTaiKhoan.DefaultCellStyle = dataGridViewCellStyle6;
+            colTrangThaiTaiKhoan.FillWeight = 82F;
+            colTrangThaiTaiKhoan.HeaderText = "TT tài khoản";
+            colTrangThaiTaiKhoan.MinimumWidth = 6;
+            colTrangThaiTaiKhoan.Name = "colTrangThaiTaiKhoan";
+            colTrangThaiTaiKhoan.ReadOnly = true;
+            // 
+            // colTenTruyen
+            // 
+            colTenTruyen.DataPropertyName = "TenTruyen";
+            colTenTruyen.FillWeight = 120F;
+            colTenTruyen.HeaderText = "Truyện";
+            colTenTruyen.MinimumWidth = 6;
+            colTenTruyen.Name = "colTenTruyen";
+            colTenTruyen.ReadOnly = true;
+            // 
+            // colViTriBinhLuan
+            // 
+            colViTriBinhLuan.DataPropertyName = "ViTriBinhLuan";
+            colViTriBinhLuan.FillWeight = 145F;
+            colViTriBinhLuan.HeaderText = "Vị trí bình luận";
+            colViTriBinhLuan.MinimumWidth = 6;
+            colViTriBinhLuan.Name = "colViTriBinhLuan";
+            colViTriBinhLuan.ReadOnly = true;
+            // 
+            // colNoiDungBinhLuan
+            // 
+            colNoiDungBinhLuan.DataPropertyName = "NoiDungBinhLuan";
+            colNoiDungBinhLuan.FillWeight = 175F;
+            colNoiDungBinhLuan.HeaderText = "Nội dung bình luận";
+            colNoiDungBinhLuan.MinimumWidth = 6;
+            colNoiDungBinhLuan.Name = "colNoiDungBinhLuan";
+            colNoiDungBinhLuan.ReadOnly = true;
+            // 
+            // colTrangThaiBinhLuan
+            // 
+            colTrangThaiBinhLuan.DataPropertyName = "TrangThaiBinhLuan";
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colTrangThaiBinhLuan.DefaultCellStyle = dataGridViewCellStyle7;
+            colTrangThaiBinhLuan.FillWeight = 82F;
+            colTrangThaiBinhLuan.HeaderText = "TT bình luận";
+            colTrangThaiBinhLuan.MinimumWidth = 6;
+            colTrangThaiBinhLuan.Name = "colTrangThaiBinhLuan";
+            colTrangThaiBinhLuan.ReadOnly = true;
+            // 
+            // colNguoiBaoCao
+            // 
+            colNguoiBaoCao.DataPropertyName = "NguoiBaoCao";
+            colNguoiBaoCao.FillWeight = 110F;
+            colNguoiBaoCao.HeaderText = "Người báo cáo";
+            colNguoiBaoCao.MinimumWidth = 6;
+            colNguoiBaoCao.Name = "colNguoiBaoCao";
+            colNguoiBaoCao.ReadOnly = true;
+            // 
+            // colLiDo
+            // 
+            colLiDo.DataPropertyName = "LiDo";
+            colLiDo.FillWeight = 145F;
+            colLiDo.HeaderText = "Lý do báo cáo";
+            colLiDo.MinimumWidth = 6;
+            colLiDo.Name = "colLiDo";
+            colLiDo.ReadOnly = true;
+            // 
+            // colTrangThaiBaoCao
+            // 
+            colTrangThaiBaoCao.DataPropertyName = "TrangThaiBaoCao";
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colTrangThaiBaoCao.DefaultCellStyle = dataGridViewCellStyle8;
+            colTrangThaiBaoCao.FillWeight = 82F;
+            colTrangThaiBaoCao.HeaderText = "TT báo cáo";
+            colTrangThaiBaoCao.MinimumWidth = 6;
+            colTrangThaiBaoCao.Name = "colTrangThaiBaoCao";
+            colTrangThaiBaoCao.ReadOnly = true;
+            // 
+            // colSoLanBiBaoCao
+            // 
+            colSoLanBiBaoCao.DataPropertyName = "SoLanBiBaoCao";
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colSoLanBiBaoCao.DefaultCellStyle = dataGridViewCellStyle9;
+            colSoLanBiBaoCao.FillWeight = 50F;
+            colSoLanBiBaoCao.HeaderText = "Số BC";
+            colSoLanBiBaoCao.MinimumWidth = 6;
+            colSoLanBiBaoCao.Name = "colSoLanBiBaoCao";
+            colSoLanBiBaoCao.ReadOnly = true;
+            // 
+            // colAdminXuLy
+            // 
+            colAdminXuLy.DataPropertyName = "AdminXuLy";
+            colAdminXuLy.FillWeight = 105F;
+            colAdminXuLy.HeaderText = "Admin đã xử lý";
+            colAdminXuLy.MinimumWidth = 6;
+            colAdminXuLy.Name = "colAdminXuLy";
+            colAdminXuLy.ReadOnly = true;
+            // 
+            // colNgayBaoCao
+            // 
+            colNgayBaoCao.DataPropertyName = "NgayBaoCao";
+            dataGridViewCellStyle10.Format = "dd/MM/yyyy HH:mm";
+            colNgayBaoCao.DefaultCellStyle = dataGridViewCellStyle10;
+            colNgayBaoCao.FillWeight = 110F;
+            colNgayBaoCao.HeaderText = "Ngày báo cáo";
+            colNgayBaoCao.MinimumWidth = 6;
+            colNgayBaoCao.Name = "colNgayBaoCao";
+            colNgayBaoCao.ReadOnly = true;
+            // 
+            // colMaNguoiBinhLuan
+            // 
+            colMaNguoiBinhLuan.DataPropertyName = "MaNguoiBinhLuan";
+            colMaNguoiBinhLuan.HeaderText = "Mã người BL";
+            colMaNguoiBinhLuan.MinimumWidth = 6;
+            colMaNguoiBinhLuan.Name = "colMaNguoiBinhLuan";
+            colMaNguoiBinhLuan.ReadOnly = true;
+            colMaNguoiBinhLuan.Visible = false;
+            // 
+            // colVaiTroNguoiBinhLuan
+            // 
+            colVaiTroNguoiBinhLuan.DataPropertyName = "VaiTroNguoiBinhLuan";
+            colVaiTroNguoiBinhLuan.HeaderText = "Vai trò";
+            colVaiTroNguoiBinhLuan.MinimumWidth = 6;
+            colVaiTroNguoiBinhLuan.Name = "colVaiTroNguoiBinhLuan";
+            colVaiTroNguoiBinhLuan.ReadOnly = true;
+            colVaiTroNguoiBinhLuan.Visible = false;
+            // 
+            // colNgayBinhLuan
+            // 
+            colNgayBinhLuan.DataPropertyName = "NgayBinhLuan";
+            colNgayBinhLuan.HeaderText = "Ngày BL";
+            colNgayBinhLuan.MinimumWidth = 6;
+            colNgayBinhLuan.Name = "colNgayBinhLuan";
+            colNgayBinhLuan.ReadOnly = true;
+            colNgayBinhLuan.Visible = false;
+            // 
+            // colGhiChuXuLy
+            // 
+            colGhiChuXuLy.DataPropertyName = "GhiChuXuLy";
+            colGhiChuXuLy.HeaderText = "Ghi chú xử lý";
+            colGhiChuXuLy.MinimumWidth = 6;
+            colGhiChuXuLy.Name = "colGhiChuXuLy";
+            colGhiChuXuLy.ReadOnly = true;
+            colGhiChuXuLy.Visible = false;
+            // 
+            // colNgayXuLy
+            // 
+            colNgayXuLy.DataPropertyName = "NgayXuLy";
+            colNgayXuLy.HeaderText = "Ngày xử lý";
+            colNgayXuLy.MinimumWidth = 6;
+            colNgayXuLy.Name = "colNgayXuLy";
+            colNgayXuLy.ReadOnly = true;
+            colNgayXuLy.Visible = false;
             // 
             // pnlSearch
             // 
@@ -734,7 +978,7 @@ namespace N7_D19_PM3.GUI
             MinimumSize = new Size(1240, 760);
             Name = "frmXuLyBinhLuanViPham";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Xử lý bình luận vi phạm - Độc Giả Toàn Trí";
+            Text = "Xử lý bình luận vi phạm - Đọc Giả Toàn Trí";
             Load += frmXuLyBinhLuanViPham_Load;
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();

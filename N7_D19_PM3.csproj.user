@@ -10,6 +10,12 @@
     <Compile Update="GUI\frmKiemDuyetTruyen.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="GUI\frmQuanLyBannerThongBao.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\frmQuanLyCauHinh.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="GUI\frmQuanLyChuong.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -20,6 +26,9 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="GUI\frmTacGia.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\frmThongKeBaoCao.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="GUI\frmXuLyBinhLuanViPham.cs">

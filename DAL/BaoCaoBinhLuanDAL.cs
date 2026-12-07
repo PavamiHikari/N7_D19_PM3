@@ -92,8 +92,18 @@ namespace N7_D19_PM3.DAL
                        ndTacGia.TrangThai AS TrangThaiTaiKhoan,
                        t.TenTruyen,
                        CASE
-                           WHEN bl.MaChuong IS NULL THEN N'Trang truyện'
-                           ELSE N'Chương ' + CAST(c.SoChuong AS NVARCHAR(20)) + ISNULL(N': ' + c.TieuDe, N'')
+                           WHEN bl.MaChuong IS NOT NULL AND tap.MaTap IS NOT NULL THEN
+                               N'Tập ' + CAST(tap.SoTap AS NVARCHAR(20))
+                               + CASE WHEN NULLIF(LTRIM(RTRIM(tap.TieuDe)), N'') IS NOT NULL THEN N': ' + tap.TieuDe ELSE N'' END
+                               + N' • Chương ' + CAST(c.SoChuong AS NVARCHAR(20))
+                               + CASE WHEN NULLIF(LTRIM(RTRIM(c.TieuDe)), N'') IS NOT NULL THEN N': ' + c.TieuDe ELSE N'' END
+                           WHEN bl.MaChuong IS NOT NULL THEN
+                               N'Chương ' + CAST(c.SoChuong AS NVARCHAR(20))
+                               + CASE WHEN NULLIF(LTRIM(RTRIM(c.TieuDe)), N'') IS NOT NULL THEN N': ' + c.TieuDe ELSE N'' END
+                           WHEN tap.MaTap IS NOT NULL THEN
+                               N'Tập ' + CAST(tap.SoTap AS NVARCHAR(20))
+                               + CASE WHEN NULLIF(LTRIM(RTRIM(tap.TieuDe)), N'') IS NOT NULL THEN N': ' + tap.TieuDe ELSE N'' END
+                           ELSE N'Trang truyện'
                        END AS ViTriBinhLuan,
                        bl.NoiDung AS NoiDungBinhLuan,
                        bl.TrangThai AS TrangThaiBinhLuan,
@@ -116,6 +126,7 @@ namespace N7_D19_PM3.DAL
                 INNER JOIN NguoiDung ndBaoCao ON vp.MaNguoiBaoCao = ndBaoCao.MaNguoiDung
                 INNER JOIN Truyen t ON bl.MaTruyen = t.MaTruyen
                 LEFT JOIN Chuong c ON bl.MaChuong = c.MaChuong
+                LEFT JOIN Tap tap ON tap.MaTap = COALESCE(bl.MaTap, c.MaTap)
                 LEFT JOIN NguoiDung ndAdmin ON vp.MaAdminXuLy = ndAdmin.MaNguoiDung
                 WHERE vp.LoaiDoiTuong = 'BinhLuan'
                   AND (@TrangThaiBaoCao = '' OR vp.TrangThai = @TrangThaiBaoCao)
@@ -127,8 +138,10 @@ namespace N7_D19_PM3.DAL
                        OR ndBaoCao.TenDangNhap LIKE @SearchPattern
                        OR ndBaoCao.TenNguoiDung LIKE @SearchPattern
                        OR t.TenTruyen LIKE @SearchPattern
+                       OR ISNULL(tap.TieuDe, N'') LIKE @SearchPattern
+                       OR ISNULL(c.TieuDe, N'') LIKE @SearchPattern
                        OR CAST(vp.MaBaoCao AS NVARCHAR(20)) = @Keyword
-                       OR CAST(vp.MaBinhLuan AS NVARCHAR(20)) = @Keyword)
+                       OR CAST(bl.MaBinhLuan AS NVARCHAR(20)) = @Keyword)
                 ORDER BY
                     CASE vp.TrangThai
                         WHEN 'ChoXuLy' THEN 0
@@ -165,14 +178,15 @@ namespace N7_D19_PM3.DAL
             {
                 try
                 {
-                    //lấy lại danh sách
+                    // Đọc lại thông tin mới nhất của báo cáo, bình luận và người đăng trong transaction
                     string sqlCheck = @"
                         SELECT vp.MaBinhLuan,
+                               vp.TrangThai AS TrangThaiBaoCao,
                                bl.MaNguoiDung,
                                bl.TrangThai AS TrangThaiBinhLuan,
                                nd.TrangThai AS TrangThaiTaiKhoan,
                                vt.TenVaiTro AS VaiTroNguoiBinhLuan
-                        FROM ViPham vp
+                        FROM ViPham vp WITH (UPDLOCK, HOLDLOCK)
                         INNER JOIN BinhLuan bl ON vp.MaBinhLuan = bl.MaBinhLuan
                         INNER JOIN NguoiDung nd ON bl.MaNguoiDung = nd.MaNguoiDung
                         INNER JOIN VaiTro vt ON nd.MaVaiTro = vt.MaVaiTro
@@ -180,6 +194,7 @@ namespace N7_D19_PM3.DAL
                           AND vp.LoaiDoiTuong = 'BinhLuan'";
 
                     int maBinhLuan;
+                    string trangThaiBaoCao;
                     int maNguoiBinhLuan;
                     string trangThaiBinhLuan;
                     string trangThaiTaiKhoan;
@@ -198,6 +213,7 @@ namespace N7_D19_PM3.DAL
                             }
 
                             maBinhLuan = Convert.ToInt32(reader["MaBinhLuan"]);
+                            trangThaiBaoCao = reader["TrangThaiBaoCao"].ToString() ?? string.Empty;
                             maNguoiBinhLuan = Convert.ToInt32(reader["MaNguoiDung"]);
                             trangThaiBinhLuan = reader["TrangThaiBinhLuan"].ToString() ?? string.Empty;
                             trangThaiTaiKhoan = reader["TrangThaiTaiKhoan"].ToString() ?? string.Empty;
@@ -207,6 +223,19 @@ namespace N7_D19_PM3.DAL
 
                     if (dto.HanhDong == "TuChoiBaoCao")
                     {
+                        if (trangThaiBaoCao == "TuChoi")
+                        {
+                            thongBao = "Báo cáo này đã bị từ chối trước đó!";
+                            tran.Rollback();
+                            return false;
+                        }
+                        if (trangThaiBaoCao == "DaXuLy")
+                        {
+                            thongBao = "Báo cáo này đã được xử lý trước đó, không thể từ chối!";
+                            tran.Rollback();
+                            return false;
+                        }
+
                         string sqlTuChoi = @"
                             UPDATE ViPham
                             SET TrangThai = 'TuChoi',
@@ -228,31 +257,6 @@ namespace N7_D19_PM3.DAL
                         return true;
                     }
 
-                    if (dto.HanhDong == "XoaBinhLuan")
-                    {
-                        if (trangThaiBinhLuan == "DaXoa" && (!dto.KhoaTaiKhoan || trangThaiTaiKhoan == "BiKhoa"))
-                        {
-                            thongBao = "Bình luận này đã ở trạng thái Đã xóa!";
-                            tran.Rollback();
-                            return false;
-                        }
-                    }
-                    else if (dto.HanhDong == "AnBinhLuan")
-                    {
-                        if (trangThaiBinhLuan == "DaXoa")
-                        {
-                            thongBao = "Bình luận này đã bị xóa, không thể chuyển sang trạng thái Ẩn!";
-                            tran.Rollback();
-                            return false;
-                        }
-                        if (trangThaiBinhLuan == "An" && (!dto.KhoaTaiKhoan || trangThaiTaiKhoan == "BiKhoa"))
-                        {
-                            thongBao = "Bình luận này đã ở trạng thái Ẩn!";
-                            tran.Rollback();
-                            return false;
-                        }
-                    }
-
                     if (dto.KhoaTaiKhoan)
                     {
                         if (maNguoiBinhLuan == dto.MaAdminXuLy)
@@ -269,24 +273,97 @@ namespace N7_D19_PM3.DAL
                         }
                     }
 
-                    string trangThaiBinhLuanMoi = dto.HanhDong == "XoaBinhLuan" ? "DaXoa" : "An";
+                    // Xóa bình luận là xóa hẳn các báo cáo liên quan trong ViPham rồi DELETE khỏi BinhLuan
+                    if (dto.HanhDong == "XoaBinhLuan")
+                    {
+                        bool daKhoaKhiXoa = false;
+                        if (dto.KhoaTaiKhoan && trangThaiTaiKhoan != "BiKhoa")
+                        {
+                            string sqlKhoaTK = @"
+                                UPDATE NguoiDung
+                                SET TrangThai = 'BiKhoa'
+                                WHERE MaNguoiDung = @MaNguoiDung";
 
-                    if (trangThaiBinhLuan != trangThaiBinhLuanMoi)
+                            using (SqlCommand cmdTK = new SqlCommand(sqlKhoaTK, conn, tran))
+                            {
+                                cmdTK.Parameters.Add("@MaNguoiDung", SqlDbType.Int).Value = maNguoiBinhLuan;
+                                cmdTK.ExecuteNonQuery();
+                                daKhoaKhiXoa = true;
+                            }
+                        }
+
+                        int soBaoCaoBiXoa;
+                        string sqlXoaBaoCao = @"
+                            DELETE FROM ViPham
+                            WHERE LoaiDoiTuong = 'BinhLuan'
+                              AND MaBinhLuan = @MaBinhLuan";
+
+                        using (SqlCommand cmdDelVP = new SqlCommand(sqlXoaBaoCao, conn, tran))
+                        {
+                            cmdDelVP.Parameters.Add("@MaBinhLuan", SqlDbType.Int).Value = maBinhLuan;
+                            soBaoCaoBiXoa = cmdDelVP.ExecuteNonQuery();
+                        }
+
+                        string sqlXoaBinhLuan = @"
+                            DELETE FROM BinhLuan
+                            WHERE MaBinhLuan = @MaBinhLuan";
+
+                        using (SqlCommand cmdDelBL = new SqlCommand(sqlXoaBinhLuan, conn, tran))
+                        {
+                            cmdDelBL.Parameters.Add("@MaBinhLuan", SqlDbType.Int).Value = maBinhLuan;
+                            if (cmdDelBL.ExecuteNonQuery() <= 0)
+                            {
+                                thongBao = "Không tìm thấy bình luận cần xóa!";
+                                tran.Rollback();
+                                return false;
+                            }
+                        }
+
+                        tran.Commit();
+
+                        string ketQuaXoa = $"Đã xóa vĩnh viễn bình luận #{maBinhLuan} và {soBaoCaoBiXoa} báo cáo liên quan";
+                        if (daKhoaKhiXoa)
+                        {
+                            ketQuaXoa += ", đồng thời khóa tài khoản người đăng";
+                        }
+                        else if (dto.KhoaTaiKhoan && trangThaiTaiKhoan == "BiKhoa")
+                        {
+                            ketQuaXoa += " (tài khoản người đăng đã bị khóa trước đó)";
+                        }
+
+                        thongBao = ketQuaXoa + "!";
+                        return true;
+                    }
+
+                    // Ẩn bình luận (cập nhật BinhLuan.TrangThai = 'An' và đánh dấu báo cáo DaXuLy)
+                    if (trangThaiBinhLuan == "DaXoa")
+                    {
+                        thongBao = "Bình luận này đã ở trạng thái Đã xóa, không thể chuyển sang trạng thái Ẩn!";
+                        tran.Rollback();
+                        return false;
+                    }
+                    if (trangThaiBinhLuan == "An" && (!dto.KhoaTaiKhoan || trangThaiTaiKhoan == "BiKhoa"))
+                    {
+                        thongBao = "Bình luận này đã ở trạng thái Ẩn!";
+                        tran.Rollback();
+                        return false;
+                    }
+
+                    if (trangThaiBinhLuan != "An")
                     {
                         string sqlCapNhatBL = @"
                             UPDATE BinhLuan
-                            SET TrangThai = @TrangThaiMoi
+                            SET TrangThai = N'An'
                             WHERE MaBinhLuan = @MaBinhLuan";
 
                         using (SqlCommand cmdBL = new SqlCommand(sqlCapNhatBL, conn, tran))
                         {
-                            cmdBL.Parameters.Add("@TrangThaiMoi", SqlDbType.NVarChar, 20).Value = trangThaiBinhLuanMoi;
                             cmdBL.Parameters.Add("@MaBinhLuan", SqlDbType.Int).Value = maBinhLuan;
                             cmdBL.ExecuteNonQuery();
                         }
                     }
 
-                    bool daKhoaMoi = false;
+                    bool daKhoaKhiAn = false;
                     if (dto.KhoaTaiKhoan && trangThaiTaiKhoan != "BiKhoa")
                     {
                         string sqlKhoaTK = @"
@@ -298,12 +375,12 @@ namespace N7_D19_PM3.DAL
                         {
                             cmdTK.Parameters.Add("@MaNguoiDung", SqlDbType.Int).Value = maNguoiBinhLuan;
                             cmdTK.ExecuteNonQuery();
-                            daKhoaMoi = true;
+                            daKhoaKhiAn = true;
                         }
                     }
 
                     string ghiChu = string.IsNullOrWhiteSpace(dto.GhiChuXuLy)
-                        ? TaoGhiChuMacDinh(dto.HanhDong, dto.KhoaTaiKhoan)
+                        ? TaoGhiChuAnMacDinh(dto.KhoaTaiKhoan)
                         : dto.GhiChuXuLy.Trim();
 
                     string sqlCapNhatBaoCao = @"
@@ -322,47 +399,40 @@ namespace N7_D19_PM3.DAL
                         cmdVP.ExecuteNonQuery();
                     }
 
-                    // xóa bình luận là xóa báo cáo
-                    if (dto.HanhDong == "XoaBinhLuan")
-                    {
-                        string sqlDongBaoCaoLienQuan = @"
-                            UPDATE ViPham
-                            SET TrangThai = 'DaXuLy',
-                                MaAdminXuLy = @MaAdminXuLy,
-                                GhiChuXuLy = ISNULL(GhiChuXuLy, @GhiChuLienQuan),
-                                NgayXuLy = GETDATE()
-                            WHERE LoaiDoiTuong = 'BinhLuan'
-                              AND MaBinhLuan = @MaBinhLuan
-                              AND MaBaoCao <> @MaBaoCao
-                              AND TrangThai IN ('ChoXuLy', 'DangXuLy')";
+                    string sqlDongBaoCaoLienQuan = @"
+                        UPDATE ViPham
+                        SET TrangThai = 'DaXuLy',
+                            MaAdminXuLy = @MaAdminXuLy,
+                            GhiChuXuLy = ISNULL(GhiChuXuLy, @GhiChuLienQuan),
+                            NgayXuLy = GETDATE()
+                        WHERE LoaiDoiTuong = 'BinhLuan'
+                          AND MaBinhLuan = @MaBinhLuan
+                          AND MaBaoCao <> @MaBaoCao
+                          AND TrangThai IN ('ChoXuLy', 'DangXuLy')";
 
-                        using (SqlCommand cmdRelated = new SqlCommand(sqlDongBaoCaoLienQuan, conn, tran))
-                        {
-                            cmdRelated.Parameters.Add("@MaAdminXuLy", SqlDbType.Int).Value = dto.MaAdminXuLy;
-                            cmdRelated.Parameters.Add("@GhiChuLienQuan", SqlDbType.NVarChar, 1000).Value =
-                                $"Bình luận đã bị xóa khi xử lý báo cáo #{dto.MaBaoCao}.";
-                            cmdRelated.Parameters.Add("@MaBinhLuan", SqlDbType.Int).Value = maBinhLuan;
-                            cmdRelated.Parameters.Add("@MaBaoCao", SqlDbType.Int).Value = dto.MaBaoCao;
-                            cmdRelated.ExecuteNonQuery();
-                        }
+                    using (SqlCommand cmdRelated = new SqlCommand(sqlDongBaoCaoLienQuan, conn, tran))
+                    {
+                        cmdRelated.Parameters.Add("@MaAdminXuLy", SqlDbType.Int).Value = dto.MaAdminXuLy;
+                        cmdRelated.Parameters.Add("@GhiChuLienQuan", SqlDbType.NVarChar, 1000).Value =
+                            $"Bình luận đã được ẩn khi xử lý báo cáo #{dto.MaBaoCao}.";
+                        cmdRelated.Parameters.Add("@MaBinhLuan", SqlDbType.Int).Value = maBinhLuan;
+                        cmdRelated.Parameters.Add("@MaBaoCao", SqlDbType.Int).Value = dto.MaBaoCao;
+                        cmdRelated.ExecuteNonQuery();
                     }
 
                     tran.Commit();
 
-                    string moTaKetQua = dto.HanhDong == "XoaBinhLuan"
-                        ? "Đã xóa bình luận vi phạm"
-                        : "Đã ẩn bình luận vi phạm";
-
-                    if (daKhoaMoi)
+                    string ketQuaAn = "Đã ẩn bình luận vi phạm";
+                    if (daKhoaKhiAn)
                     {
-                        moTaKetQua += " và khóa tài khoản người đăng bình luận";
+                        ketQuaAn += " và khóa tài khoản người đăng bình luận";
                     }
                     else if (dto.KhoaTaiKhoan && trangThaiTaiKhoan == "BiKhoa")
                     {
-                        moTaKetQua += " (tài khoản người đăng đã bị khóa trước đó)";
+                        ketQuaAn += " (tài khoản người đăng đã bị khóa trước đó)";
                     }
 
-                    thongBao = moTaKetQua + "!";
+                    thongBao = ketQuaAn + "!";
                     return true;
                 }
                 catch
@@ -380,15 +450,12 @@ namespace N7_D19_PM3.DAL
             }
         }
 
-        private static string TaoGhiChuMacDinh(string hanhDong, bool khoaTaiKhoan)
+        private static string TaoGhiChuAnMacDinh(bool khoaTaiKhoan)
         {
-            string hanhDongText = hanhDong == "XoaBinhLuan"
-                ? "Đã xóa bình luận vi phạm."
-                : "Đã chuyển trạng thái bình luận sang Ẩn.";
-
+            const string baseNote = "Đã chuyển trạng thái bình luận sang Ẩn.";
             return khoaTaiKhoan
-                ? hanhDongText + " Đồng thời khóa tài khoản người đăng bình luận."
-                : hanhDongText;
+                ? baseNote + " Đồng thời khóa tài khoản người đăng bình luận."
+                : baseNote;
         }
     }
 }

@@ -15,6 +15,7 @@ CREATE TABLE VaiTro
 );
 GO
 
+
 CREATE TABLE NguoiDung
 (
     MaNguoiDung INT IDENTITY(1, 1) NOT NULL,    -- Khóa tự tăng
@@ -30,7 +31,7 @@ CREATE TABLE NguoiDung
     CONSTRAINT PK_NguoiDung PRIMARY KEY (MaNguoiDung),
     CONSTRAINT UQ_NguoiDung_TenDangNhap UNIQUE (TenDangNhap),
     CONSTRAINT FK_NguoiDung_VaiTro FOREIGN KEY (MaVaiTro) REFERENCES VaiTro(MaVaiTro),
-    CONSTRAINT CK_NguoiDung_TrangThai CHECK (TrangThai IN ('HoatDong', 'BiKhoa')),
+    CONSTRAINT CK_NguoiDung_TrangThai CHECK (TrangThai IN ('HoatDong', 'BiKhoa'))
 );
 GO
 
@@ -95,8 +96,28 @@ CREATE TABLE Truyen_TheLoai
     MaTheLoai INT NOT NULL,
 
     CONSTRAINT PK_Truyen_TheLoai PRIMARY KEY (MaTruyen, MaTheLoai),
-    CONSTRAINT FK_TruyenTheLoai_Truyen FOREIGN KEY (MaTruyen) REFERENCES Truyen(MaTruyen),
+    CONSTRAINT FK_TruyenTheLoai_Truyen FOREIGN KEY (MaTruyen) REFERENCES Truyen(MaTruyen) ON DELETE CASCADE,
     CONSTRAINT FK_TruyenTheLoai_TheLoai FOREIGN KEY (MaTheLoai) REFERENCES TheLoai(MaTheLoai) ON DELETE CASCADE
+);
+GO
+
+CREATE TABLE Tap
+(
+    MaTap INT IDENTITY(1, 1) NOT NULL,
+    MaTruyen INT NOT NULL,
+    SoTap INT NOT NULL,
+    TieuDe NVARCHAR(255) NULL,
+    AnhBia NVARCHAR(500) NULL,
+    MoTa NVARCHAR(MAX) NULL,
+    TrangThaiXuatBan VARCHAR(20) NOT NULL CONSTRAINT DF_Tap_TrangThaiXuatBan DEFAULT 'BanNhap', -- BanNhap / DaXuatBan / An
+    NgayTao DATETIME NOT NULL CONSTRAINT DF_Tap_NgayTao DEFAULT GETDATE(),
+    NgayCapNhat DATETIME NOT NULL CONSTRAINT DF_Tap_NgayCapNhat DEFAULT GETDATE(),
+
+    CONSTRAINT PK_Tap PRIMARY KEY (MaTap),
+    CONSTRAINT UQ_Tap_Truyen_SoTap UNIQUE (MaTruyen, SoTap),
+    CONSTRAINT FK_Tap_Truyen FOREIGN KEY (MaTruyen) REFERENCES Truyen(MaTruyen) ON DELETE CASCADE,
+    CONSTRAINT CK_Tap_SoTap CHECK (SoTap > 0),
+    CONSTRAINT CK_Tap_TrangThaiXuatBan CHECK (TrangThaiXuatBan IN ('BanNhap', 'DaXuatBan', 'An'))
 );
 GO
 
@@ -122,7 +143,8 @@ CREATE TABLE Chuong
     CONSTRAINT CK_Chuong_LuotDoc CHECK (LuotDoc >= 0)
 );
 GO
-GO
+
+
 
 CREATE TABLE KiemDuyetTruyen
 (
@@ -277,23 +299,4 @@ CREATE TABLE CauHinh
     CONSTRAINT FK_CauHinh_Admin FOREIGN KEY (MaAdminCapNhat) REFERENCES NguoiDung(MaNguoiDung),
     CONSTRAINT CK_CauHinh_Nhom CHECK (NhomCauHinh IN (N'Chung', N'Web', N'Giới Hạn', N'Quy Định', N'Trạng Thái'))
 )
-
-CREATE TABLE Tap
-(
-    MaTap INT IDENTITY(1, 1) NOT NULL,
-    MaTruyen INT NOT NULL,
-    SoTap INT NOT NULL,
-    TieuDe NVARCHAR(255) NULL,
-    AnhBia NVARCHAR(500) NULL,
-    MoTa NVARCHAR(MAX) NULL,
-    TrangThaiXuatBan VARCHAR(20) NOT NULL CONSTRAINT DF_Tap_TrangThaiXuatBan DEFAULT 'BanNhap', -- BanNhap / DaXuatBan / An
-    NgayTao DATETIME NOT NULL CONSTRAINT DF_Tap_NgayTao DEFAULT GETDATE(),
-    NgayCapNhat DATETIME NOT NULL CONSTRAINT DF_Tap_NgayCapNhat DEFAULT GETDATE(),
-
-    CONSTRAINT PK_Tap PRIMARY KEY (MaTap),
-    CONSTRAINT UQ_Tap_Truyen_SoTap UNIQUE (MaTruyen, SoTap),
-    CONSTRAINT FK_Tap_Truyen FOREIGN KEY (MaTruyen) REFERENCES Truyen(MaTruyen) ON DELETE CASCADE,
-    CONSTRAINT CK_Tap_SoTap CHECK (SoTap > 0),
-    CONSTRAINT CK_Tap_TrangThaiXuatBan CHECK (TrangThaiXuatBan IN ('BanNhap', 'DaXuatBan', 'An'))
-);
 GO

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("N7_D19_PM3")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6ce341507af0c4845f16cc420b540a722559da91")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bf9282b507baecbcb5328e46873355bfdc24d3d1")]
 [assembly: System.Reflection.AssemblyProductAttribute("N7_D19_PM3")]
 [assembly: System.Reflection.AssemblyTitleAttribute("N7_D19_PM3")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

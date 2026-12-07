@@ -19,6 +19,7 @@ namespace N7_D19_PM3.GUI
         public frmXuLyBinhLuanViPham(int? currentAdminId = null)
         {
             InitializeComponent();
+            dgvBaoCao.AutoGenerateColumns = false;
             maAdminMacDinh = currentAdminId;
         }
 
@@ -284,8 +285,12 @@ namespace N7_D19_PM3.GUI
                 ? $"\n• Đồng thời KHÓA tài khoản người đăng: [{txtNguoiDang.Text}]"
                 : string.Empty;
 
+            string thongDiepXacNhan = hanhDong == "XoaBinhLuan"
+                ? $"Xác nhận XÓA VĨNH VIỄN bình luận #{maBinhLuanDangChon} và toàn bộ báo cáo liên quan khỏi hệ thống?\n• Admin xử lý: {txtAdminXuLy.Text}{chiTietKhoa}"
+                : $"Xác nhận [{moTaXacNhan}] cho báo cáo #{maBaoCao} (bình luận #{maBinhLuanDangChon})?\n• Admin xử lý: {txtAdminXuLy.Text}{chiTietKhoa}";
+
             if (MessageBox.Show(
-                $"Xác nhận [{moTaXacNhan}] cho báo cáo #{maBaoCao} (bình luận #{maBinhLuanDangChon})?\n• Admin xử lý: {txtAdminXuLy.Text}{chiTietKhoa}",
+                thongDiepXacNhan,
                 "Xác nhận xử lý vi phạm",
                 MessageBoxButtons.YesNo,
                 khoaTaiKhoan || hanhDong == "XoaBinhLuan" ? MessageBoxIcon.Warning : MessageBoxIcon.Question) != DialogResult.Yes)
@@ -307,7 +312,15 @@ namespace N7_D19_PM3.GUI
             if (baoCaoBLL.XuLyBaoCao(dto, out string thongBao))
             {
                 MessageBox.Show(thongBao, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                TaiDanhSachBaoCao(maBaoCao);
+                if (hanhDong == "XoaBinhLuan")
+                {
+                    LamMoiChiTiet();
+                    TaiDanhSachBaoCao();
+                }
+                else
+                {
+                    TaiDanhSachBaoCao(maBaoCao);
+                }
             }
             else
             {
