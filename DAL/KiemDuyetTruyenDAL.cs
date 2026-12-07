@@ -21,6 +21,7 @@ namespace N7_D19_PM3.DAL
                            WHERE ttl.MaTruyen = t.MaTruyen
                            FOR XML PATH(''), TYPE
                        ).value('.', 'NVARCHAR(MAX)'), 1, 2, N''), N'Chưa phân loại') AS TheLoai,
+                       (SELECT COUNT(1) FROM Tap tp WHERE tp.MaTruyen = t.MaTruyen) AS SoTap,
                        (SELECT COUNT(1) FROM Chuong c WHERE c.MaTruyen = t.MaTruyen) AS SoChuong,
                        t.TrangThaiPhatHanh,
                        t.TrangThaiDuyet,
