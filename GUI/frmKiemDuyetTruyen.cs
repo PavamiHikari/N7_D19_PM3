@@ -99,6 +99,8 @@ namespace N7_D19_PM3.GUI
             dgvTruyen.Columns["TenTruyen"].FillWeight = 130;
             dgvTruyen.Columns["ButDanh"].HeaderText = "Tác giả";
             dgvTruyen.Columns["TheLoai"].HeaderText = "Thể loại";
+            dgvTruyen.Columns["SoTap"].HeaderText = "Số tập";
+            dgvTruyen.Columns["SoTap"].FillWeight = 50;
             dgvTruyen.Columns["SoChuong"].HeaderText = "Số chương";
             dgvTruyen.Columns["SoChuong"].FillWeight = 60;
             dgvTruyen.Columns["TrangThaiPhatHanh"].HeaderText = "Phát hành";
