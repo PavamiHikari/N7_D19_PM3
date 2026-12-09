@@ -112,7 +112,7 @@ namespace N7_D19_PM3.GUI
         private void CapNhatTrangThaiChuaDangNhap()
         {
             maAdminDangNhap = 0;
-            txtAdminXuLy.Text = "Chưa đăng nhập Admin (Chỉ xem)";
+            txtAdminXuLy.Text = "Chưa đăng nhập.";
             txtAdminXuLy.ForeColor = Color.FromArgb(185, 28, 28);
             CapNhatQuyenThaoTac(false);
         }
@@ -130,14 +130,10 @@ namespace N7_D19_PM3.GUI
                 chkApDungBienPhap.Checked = false;
                 chkApDungBienPhap.Enabled = false;
                 cboBienPhap.Enabled = false;
-                lblQuyenHan.Text = "Chưa đăng nhập Admin: chỉ xem, chưa thể xử lý.";
-                lblQuyenHan.ForeColor = Color.FromArgb(185, 28, 28);
             }
             else
             {
                 CapNhatNutTheoTrangThaiBaoCao();
-                lblQuyenHan.Text = "Áp dụng biện pháp trực tiếp lên đối tượng khi Hoàn tất xử lý.";
-                lblQuyenHan.ForeColor = Color.FromArgb(100, 116, 139);
             }
         }
 
@@ -262,25 +258,25 @@ namespace N7_D19_PM3.GUI
             switch (loaiDoiTuong)
             {
                 case "NguoiDung":
-                    items.Add(new BienPhapItem("KhoaTaiKhoan", "Khóa tài khoản người dùng (BiKhoa)"));
+                    items.Add(new BienPhapItem("KhoaTaiKhoan", "Khóa tài khoản người dùng"));
                     break;
                 case "TacGia":
-                    items.Add(new BienPhapItem("TamNgungTacGia", "Tạm ngưng tác giả (TamNgung)"));
-                    items.Add(new BienPhapItem("KhoaTacGia", "Khóa hồ sơ tác giả (BiKhoa)"));
+                    items.Add(new BienPhapItem("TamNgungTacGia", "Tạm ngưng tác giả"));
+                    items.Add(new BienPhapItem("KhoaTacGia", "Khóa hồ sơ tác giả"));
                     items.Add(new BienPhapItem("KhoaTacGiaVaTaiKhoan", "Khóa hồ sơ tác giả & tài khoản liên kết"));
                     break;
                 case "Truyen":
-                    items.Add(new BienPhapItem("TamNgungTruyen", "Tạm ngưng phát hành truyện (TamNgung)"));
-                    items.Add(new BienPhapItem("YeuCauChinhSuaTruyen", "Yêu cầu chỉnh sửa truyện (YeuCauChinhSua)"));
-                    items.Add(new BienPhapItem("TuChoiTruyen", "Từ chối duyệt & tạm ngưng truyện (TuChoi)"));
+                    items.Add(new BienPhapItem("TamNgungTruyen", "Tạm ngưng phát hành truyện"));
+                    items.Add(new BienPhapItem("YeuCauChinhSuaTruyen", "Yêu cầu chỉnh sửa truyện"));
+                    items.Add(new BienPhapItem("TuChoiTruyen", "Từ chối duyệt & tạm ngưng truyện"));
                     break;
                 case "Tap":
-                    items.Add(new BienPhapItem("AnTap", "Ẩn tập truyện (An)"));
-                    items.Add(new BienPhapItem("BanNhapTap", "Đưa tập truyện về Bản nháp (BanNhap)"));
+                    items.Add(new BienPhapItem("AnTap", "Ẩn tập truyện"));
+                    items.Add(new BienPhapItem("BanNhapTap", "Đưa tập truyện về Bản nháp"));
                     break;
                 case "Chuong":
                     items.Add(new BienPhapItem("AnChuong", "Ẩn chương truyện (An)"));
-                    items.Add(new BienPhapItem("BanNhapChuong", "Đưa chương truyện về Bản nháp (BanNhap)"));
+                    items.Add(new BienPhapItem("BanNhapChuong", "Đưa chương truyện về Bản nháp"));
                     break;
             }
 
@@ -380,14 +376,14 @@ namespace N7_D19_PM3.GUI
         {
             if (maAdminDangNhap <= 0)
             {
-                MessageBox.Show("Admin chưa đăng nhập! Vui lòng đăng nhập tài khoản Admin trước khi thao tác xử lý.",
+                MessageBox.Show("Admin chưa đăng nhập.",
                     "Chưa đăng nhập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (!int.TryParse(txtMaBaoCao.Text, out int maBaoCao) || maBaoCao <= 0)
             {
-                MessageBox.Show("Vui lòng chọn một báo cáo vi phạm trên bảng để xử lý!",
+                MessageBox.Show("Chọn một báo cáo vi phạm trên bảng để xử lý.",
                     "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -568,14 +564,14 @@ namespace N7_D19_PM3.GUI
             if (cboNguoiBaoCaoMoi.SelectedValue == null ||
                 !int.TryParse(cboNguoiBaoCaoMoi.SelectedValue.ToString(), out int maNguoiBaoCao))
             {
-                MessageBox.Show("Vui lòng chọn người báo cáo hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Chọn người báo cáo hợp lệ.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (cboDoiTuongMoi.SelectedValue == null ||
                 !int.TryParse(cboDoiTuongMoi.SelectedValue.ToString(), out int maDoiTuong))
             {
-                MessageBox.Show("Vui lòng chọn đối tượng bị báo cáo!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Chọn đối tượng bị báo cáo.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

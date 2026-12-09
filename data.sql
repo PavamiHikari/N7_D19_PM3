@@ -1,3 +1,6 @@
+DROP DATABASE DGTT_Data
+GO
+
 CREATE DATABASE DGTT_Data
 GO
 
@@ -22,7 +25,7 @@ CREATE TABLE NguoiDung
     TenDangNhap VARCHAR(50) NOT NULL,   -- Không dấu, duy nhất
     MatKhau VARCHAR(50) NOT NULL,   -- Không dấu
     TenNguoiDung NVARCHAR(100) NOT NULL,
-    AnhDaiDien NVARCHAR(500) NULL,
+    AnhDaiDien NVARCHAR(MAX) NULL,
     MaVaiTro INT NOT NULL,
     TrangThai VARCHAR(20) NOT NULL CONSTRAINT DF_NguoiDung_TrangThai DEFAULT 'HoatDong',    -- HoatDong / BiKhoa
     NgayTao DATETIME NOT NULL CONSTRAINT DF_NguoiDung_NgayTao DEFAULT GETDATE(),
@@ -41,7 +44,7 @@ CREATE TABLE TacGia
     MaNguoiDung INT NULL,   -- Liên kết tài khoản người dùng. Tác giả chưa có tài khoản người dùng là null
     ButDanh NVARCHAR(100) NOT NULL,
     GioiThieu NVARCHAR(MAX) NULL,
-    AnhDaiDien NVARCHAR(500) NULL,
+    AnhDaiDien NVARCHAR(MAX) NULL,
     TrangThai VARCHAR(20) NOT NULL CONSTRAINT DF_TacGia_TrangThai DEFAULT 'HoatDong',   -- HoatDong / TamNgung / BiKhoa
     NgayTao DATETIME NOT NULL CONSTRAINT DF_TacGia_NgayTao DEFAULT GETDATE(),
 
@@ -74,7 +77,7 @@ CREATE TABLE Truyen
     MaTacGia INT NOT NULL,
     TenTruyen NVARCHAR(255) NOT NULL,
     MoTa NVARCHAR(MAX),
-    AnhBia NVARCHAR(500) NULL,
+    AnhBia NVARCHAR(MAX) NULL,
     TrangThaiPhatHanh VARCHAR(20) NOT NULL CONSTRAINT DF_Truyen_TrangThaiPhatHanh DEFAULT 'DangTienHanh',   -- DangTienHanh / HoanThanh / TamNgung
     TrangThaiDuyet VARCHAR(20) NOT NULL CONSTRAINT DF_Truyen_TrangThaiDuyet DEFAULT 'ChoDuyet',     -- ChoDuyet / DaDuyet / TuChoi / YeuCauChinhSua
     LenTop BIT NOT NULL CONSTRAINT DF_Tuyen_LenTop DEFAULT 0,   -- 0: Thường / 1: Lên top
@@ -232,7 +235,7 @@ CREATE TABLE Banner
 (
     MaBanner INT IDENTITY(1, 1) NOT NULL,
     TieuDe NVARCHAR(200) NOT NULL,
-    HinhAnh NVARCHAR(500) NOT NULL, -- Hỗ trợ cả URL lẫn đường dẫn tệp Unicode trên máy
+    HinhAnh NVARCHAR(500) NULL, -- Hỗ trợ cả URL lẫn đường dẫn tệp Unicode trên máy
     ViTriHienThi VARCHAR(50) NOT NULL CONSTRAINT DF_Banner_ViTri DEFAULT 'TrangChu',
     ThuTuHienThi INT NOT NULL CONSTRAINT DF_Banner_ThuTu DEFAULT 0,
     NgayBatDau DATETIME NULL,

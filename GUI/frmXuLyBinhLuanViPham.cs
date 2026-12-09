@@ -88,7 +88,7 @@ namespace N7_D19_PM3.GUI
         private void CapNhatTrangThaiChuaDangNhap()
         {
             maAdminDangNhap = 0;
-            txtAdminXuLy.Text = "Chưa đăng nhập Admin (Chỉ xem)";
+            txtAdminXuLy.Text = "Chưa đăng nhập";
             txtAdminXuLy.ForeColor = Color.FromArgb(185, 28, 28);
             CapNhatQuyenThaoTac(false);
         }
@@ -105,14 +105,10 @@ namespace N7_D19_PM3.GUI
             {
                 chkKhoaTaiKhoan.Checked = false;
                 chkKhoaTaiKhoan.Enabled = false;
-                lblGoiY.Text = "Chưa đăng nhập Admin: chỉ xem danh sách, chưa thể thao tác xử lý.";
-                lblGoiY.ForeColor = Color.FromArgb(185, 28, 28);
             }
             else
             {
                 chkKhoaTaiKhoan.Enabled = true;
-                lblGoiY.Text = "Tùy chọn: áp dụng khi Xóa hoặc Ẩn bình luận vi phạm.";
-                lblGoiY.ForeColor = Color.FromArgb(100, 116, 139);
             }
         }
 

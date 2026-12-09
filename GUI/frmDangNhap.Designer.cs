@@ -60,17 +60,6 @@ namespace N7_D19_PM3.GUI
             pnlHeader.Size = new Size(480, 82);
             pnlHeader.TabIndex = 0;
             // 
-            // lblTieuDe
-            // 
-            lblTieuDe.AutoSize = true;
-            lblTieuDe.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblTieuDe.ForeColor = Color.White;
-            lblTieuDe.Location = new Point(22, 14);
-            lblTieuDe.Name = "lblTieuDe";
-            lblTieuDe.Size = new Size(292, 32);
-            lblTieuDe.TabIndex = 0;
-            lblTieuDe.Text = "ĐĂNG NHẬP QUẢN TRỊ VIÊN";
-            // 
             // lblPhuDe
             // 
             lblPhuDe.AutoSize = true;
@@ -78,9 +67,20 @@ namespace N7_D19_PM3.GUI
             lblPhuDe.ForeColor = Color.FromArgb(148, 163, 184);
             lblPhuDe.Location = new Point(24, 48);
             lblPhuDe.Name = "lblPhuDe";
-            lblPhuDe.Size = new Size(340, 21);
+            lblPhuDe.Size = new Size(339, 21);
             lblPhuDe.TabIndex = 1;
             lblPhuDe.Text = "Xác thực tài khoản Admin để mở khóa hệ thống";
+            // 
+            // lblTieuDe
+            // 
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblTieuDe.ForeColor = Color.White;
+            lblTieuDe.Location = new Point(22, 14);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(347, 32);
+            lblTieuDe.TabIndex = 0;
+            lblTieuDe.Text = "ĐĂNG NHẬP QUẢN TRỊ VIÊN";
             // 
             // pnlBody
             // 
@@ -111,70 +111,21 @@ namespace N7_D19_PM3.GUI
             pnlCard.Size = new Size(432, 274);
             pnlCard.TabIndex = 0;
             // 
-            // lblTenDangNhap
+            // btnHuy
             // 
-            lblTenDangNhap.AutoSize = true;
-            lblTenDangNhap.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblTenDangNhap.ForeColor = Color.FromArgb(30, 41, 59);
-            lblTenDangNhap.Location = new Point(24, 20);
-            lblTenDangNhap.Name = "lblTenDangNhap";
-            lblTenDangNhap.Size = new Size(124, 21);
-            lblTenDangNhap.TabIndex = 0;
-            lblTenDangNhap.Text = "Tên đăng nhập:";
-            // 
-            // txtTenDangNhap
-            // 
-            txtTenDangNhap.Font = new Font("Segoe UI", 10F);
-            txtTenDangNhap.Location = new Point(24, 46);
-            txtTenDangNhap.MaxLength = 50;
-            txtTenDangNhap.Name = "txtTenDangNhap";
-            txtTenDangNhap.Size = new Size(380, 30);
-            txtTenDangNhap.TabIndex = 1;
-            txtTenDangNhap.TextChanged += txtInput_TextChanged;
-            // 
-            // lblMatKhau
-            // 
-            lblMatKhau.AutoSize = true;
-            lblMatKhau.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblMatKhau.ForeColor = Color.FromArgb(30, 41, 59);
-            lblMatKhau.Location = new Point(24, 88);
-            lblMatKhau.Name = "lblMatKhau";
-            lblMatKhau.Size = new Size(85, 21);
-            lblMatKhau.TabIndex = 2;
-            lblMatKhau.Text = "Mật khẩu:";
-            // 
-            // txtMatKhau
-            // 
-            txtMatKhau.Font = new Font("Segoe UI", 10F);
-            txtMatKhau.Location = new Point(24, 114);
-            txtMatKhau.MaxLength = 50;
-            txtMatKhau.Name = "txtMatKhau";
-            txtMatKhau.Size = new Size(380, 30);
-            txtMatKhau.TabIndex = 3;
-            txtMatKhau.UseSystemPasswordChar = true;
-            txtMatKhau.TextChanged += txtInput_TextChanged;
-            // 
-            // chkHienMatKhau
-            // 
-            chkHienMatKhau.AutoSize = true;
-            chkHienMatKhau.Font = new Font("Segoe UI", 9F);
-            chkHienMatKhau.ForeColor = Color.FromArgb(71, 85, 105);
-            chkHienMatKhau.Location = new Point(24, 152);
-            chkHienMatKhau.Name = "chkHienMatKhau";
-            chkHienMatKhau.Size = new Size(125, 24);
-            chkHienMatKhau.TabIndex = 4;
-            chkHienMatKhau.Text = "Hiện mật khẩu";
-            chkHienMatKhau.UseVisualStyleBackColor = true;
-            chkHienMatKhau.CheckedChanged += chkHienMatKhau_CheckedChanged;
-            // 
-            // lblThongBaoLoi
-            // 
-            lblThongBaoLoi.Font = new Font("Segoe UI", 9F);
-            lblThongBaoLoi.ForeColor = Color.FromArgb(185, 28, 28);
-            lblThongBaoLoi.Location = new Point(24, 182);
-            lblThongBaoLoi.Name = "lblThongBaoLoi";
-            lblThongBaoLoi.Size = new Size(380, 36);
-            lblThongBaoLoi.TabIndex = 5;
+            btnHuy.BackColor = Color.FromArgb(100, 116, 139);
+            btnHuy.Cursor = Cursors.Hand;
+            btnHuy.DialogResult = DialogResult.Cancel;
+            btnHuy.FlatAppearance.BorderSize = 0;
+            btnHuy.FlatStyle = FlatStyle.Flat;
+            btnHuy.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnHuy.ForeColor = Color.White;
+            btnHuy.Location = new Point(318, 224);
+            btnHuy.Name = "btnHuy";
+            btnHuy.Size = new Size(86, 36);
+            btnHuy.TabIndex = 7;
+            btnHuy.Text = "Hủy";
+            btnHuy.UseVisualStyleBackColor = false;
             // 
             // btnDangNhap
             // 
@@ -192,21 +143,70 @@ namespace N7_D19_PM3.GUI
             btnDangNhap.UseVisualStyleBackColor = false;
             btnDangNhap.Click += btnDangNhap_Click;
             // 
-            // btnHuy
+            // lblThongBaoLoi
             // 
-            btnHuy.BackColor = Color.FromArgb(100, 116, 139);
-            btnHuy.Cursor = Cursors.Hand;
-            btnHuy.DialogResult = DialogResult.Cancel;
-            btnHuy.FlatAppearance.BorderSize = 0;
-            btnHuy.FlatStyle = FlatStyle.Flat;
-            btnHuy.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnHuy.ForeColor = Color.White;
-            btnHuy.Location = new Point(318, 224);
-            btnHuy.Name = "btnHuy";
-            btnHuy.Size = new Size(86, 36);
-            btnHuy.TabIndex = 7;
-            btnHuy.Text = "Hủy";
-            btnHuy.UseVisualStyleBackColor = false;
+            lblThongBaoLoi.Font = new Font("Segoe UI", 9F);
+            lblThongBaoLoi.ForeColor = Color.FromArgb(185, 28, 28);
+            lblThongBaoLoi.Location = new Point(24, 182);
+            lblThongBaoLoi.Name = "lblThongBaoLoi";
+            lblThongBaoLoi.Size = new Size(380, 36);
+            lblThongBaoLoi.TabIndex = 5;
+            // 
+            // chkHienMatKhau
+            // 
+            chkHienMatKhau.AutoSize = true;
+            chkHienMatKhau.Font = new Font("Segoe UI", 9F);
+            chkHienMatKhau.ForeColor = Color.FromArgb(71, 85, 105);
+            chkHienMatKhau.Location = new Point(24, 152);
+            chkHienMatKhau.Name = "chkHienMatKhau";
+            chkHienMatKhau.Size = new Size(127, 24);
+            chkHienMatKhau.TabIndex = 4;
+            chkHienMatKhau.Text = "Hiện mật khẩu";
+            chkHienMatKhau.UseVisualStyleBackColor = true;
+            chkHienMatKhau.CheckedChanged += chkHienMatKhau_CheckedChanged;
+            // 
+            // txtMatKhau
+            // 
+            txtMatKhau.Font = new Font("Segoe UI", 10F);
+            txtMatKhau.Location = new Point(24, 114);
+            txtMatKhau.MaxLength = 50;
+            txtMatKhau.Name = "txtMatKhau";
+            txtMatKhau.Size = new Size(380, 30);
+            txtMatKhau.TabIndex = 3;
+            txtMatKhau.UseSystemPasswordChar = true;
+            txtMatKhau.TextChanged += txtInput_TextChanged;
+            // 
+            // lblMatKhau
+            // 
+            lblMatKhau.AutoSize = true;
+            lblMatKhau.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblMatKhau.ForeColor = Color.FromArgb(30, 41, 59);
+            lblMatKhau.Location = new Point(24, 88);
+            lblMatKhau.Name = "lblMatKhau";
+            lblMatKhau.Size = new Size(86, 21);
+            lblMatKhau.TabIndex = 2;
+            lblMatKhau.Text = "Mật khẩu:";
+            // 
+            // txtTenDangNhap
+            // 
+            txtTenDangNhap.Font = new Font("Segoe UI", 10F);
+            txtTenDangNhap.Location = new Point(24, 46);
+            txtTenDangNhap.MaxLength = 50;
+            txtTenDangNhap.Name = "txtTenDangNhap";
+            txtTenDangNhap.Size = new Size(380, 30);
+            txtTenDangNhap.TabIndex = 1;
+            txtTenDangNhap.TextChanged += txtInput_TextChanged;
+            // 
+            // lblTenDangNhap
+            // 
+            lblTenDangNhap.AutoSize = true;
+            lblTenDangNhap.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblTenDangNhap.ForeColor = Color.FromArgb(30, 41, 59);
+            lblTenDangNhap.Location = new Point(24, 20);
+            lblTenDangNhap.Name = "lblTenDangNhap";
+            lblTenDangNhap.Size = new Size(127, 21);
+            lblTenDangNhap.TabIndex = 0;
+            lblTenDangNhap.Text = "Tên đăng nhập:";
             // 
             // frmDangNhap
             // 
@@ -224,7 +224,7 @@ namespace N7_D19_PM3.GUI
             MinimizeBox = false;
             Name = "frmDangNhap";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Đăng nhập Admin - Đọc Giả Toàn Trí";
+            Text = "Đăng nhập Admin - Độc Giả Toàn Trí";
             Shown += frmDangNhap_Shown;
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();

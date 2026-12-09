@@ -52,33 +52,34 @@ INSERT INTO VaiTro (TenVaiTro, MoTa) VALUES
 GO
 
 -- =============================================
--- 2. NguoiDung (Tài khoản Admin đăng nhập mẫu: admin_chinh / Admin@123, mod_duyet / Mod@123)
+-- 2. NguoiDung
 -- =============================================
 INSERT INTO NguoiDung (TenDangNhap, MatKhau, TenNguoiDung, AnhDaiDien, MaVaiTro, TrangThai, NgayTao, LanDangNhapCuoi) VALUES
-('admin_chinh',   'Admin@123', N'Nguyễn Quản Trị (Tổng Biên Tập)', N'https://cdn.dgtt-ln.vn/avt/admin_chinh.jpg', 1, 'HoatDong', '2026-01-10T08:00:00', '2026-12-09T08:30:00'), -- 1
-('mod_duyet',     'Mod@123',   N'Trần Kiểm Duyệt',                 N'https://cdn.dgtt-ln.vn/avt/mod_duyet.jpg',   1, 'HoatDong', '2026-02-01T09:00:00', '2026-12-08T21:15:00'), -- 2
-('mod_tamkhoa',   'Mod@123',   N'Lê Quản Trị (Tạm Khóa)',          NULL,                                          1, 'BiKhoa',   '2026-03-01T09:00:00', '2026-10-12T11:00:00'), -- 3
-('tg_saekisan',   'LnPass@12', N'Saekisan VN Studio',              N'https://cdn.dgtt-ln.vn/avt/saekisan.jpg',    2, 'HoatDong', '2026-04-05T10:00:00', '2026-12-08T19:45:00'), -- 4
-('tg_takata',     'LnPass@12', N'Takata Light Novel',              N'https://cdn.dgtt-ln.vn/avt/takata.jpg',      2, 'HoatDong', '2026-05-12T11:30:00', '2026-12-06T16:20:00'), -- 5
-('tg_koushi',     'LnPass@12', N'Tachibana Translation',           N'https://cdn.dgtt-ln.vn/avt/koushi.jpg',      2, 'HoatDong', '2026-06-01T09:00:00', '2026-12-07T20:10:00'), -- 6
-('tg_kurogane',   'LnPass@12', N'Kurogane Trans (Vi Phạm)',        NULL,                                          2, 'BiKhoa',   '2026-06-20T08:00:00', '2026-11-10T10:00:00'), -- 7
-('tg_akatsuki',   'LnPass@12', N'Akatsuki Bunko (Chưa gắn HS)',    N'https://cdn.dgtt-ln.vn/avt/akatsuki.jpg',    2, 'HoatDong', '2026-12-02T14:00:00', '2026-12-08T10:00:00'), -- 8
-('docgia_akira',  'Reader@12', N'Hoàng Minh Akira',                N'https://cdn.dgtt-ln.vn/avt/akira.jpg',       3, 'HoatDong', '2026-12-09T07:45:00', '2026-12-09T08:40:00'), -- 9
-('docgia_rin',    'Reader@12', N'Phạm Thảo Rin',                   NULL,                                          3, 'HoatDong', '2026-11-28T15:00:00', '2026-12-08T22:05:00'), -- 10
-('docgia_spam',   'Reader@12', N'Tài Khoản Spam Spoiler',          NULL,                                          3, 'BiKhoa',   '2026-09-11T09:45:00', '2026-11-29T14:00:00'); -- 11
+('pavami1',       'Miph1234',  N'Hikari Pavami',                   N'Images\avt_pavami1.png',  1, 'HoatDong', '2026-01-10T08:00:00', '2026-12-09T08:30:00'), -- 1
+('namcao69',      'L0l1_C0n',  N'Nam Cao Sensei',                  N'Images\avt_namcao69.png', 1, 'HoatDong', '2026-02-01T09:00:00', '2026-12-08T21:15:00'), -- 2
+('long17',        'Mod@51',    N'Long Tieu Dao',                   N'Images\avt_long17.png',   1, 'HoatDong', '2026-03-01T09:00:00', '2026-10-12T11:00:00'), -- 3
+('tg_saekisan',   'LnPass@12', N'Saekisan VN Studio',              N'Images\avt_saekisan.png', 2, 'HoatDong', '2026-04-05T10:00:00', '2026-12-08T19:45:00'), -- 4
+('tg_takata',     'LnPass@12', N'Takata Light Novel',              N'Images\avt_takata.png',   2, 'HoatDong', '2026-05-12T11:30:00', '2026-12-06T16:20:00'), -- 5
+('tg_koushi',     'LnPass@12', N'Tachibana Translation',           N'Images\avt_koushi.png',   2, 'HoatDong', '2026-06-01T09:00:00', '2026-12-07T20:10:00'), -- 6
+('tg_kurogane',   'LnPass@12', N'Kurogane Trans (Vi Phạm)',        NULL,                       2, 'BiKhoa',   '2026-06-20T08:00:00', '2026-11-10T10:00:00'), -- 7
+('tg_akatsuki',   'LnPass@12', N'Akatsuki Bunko (Chưa gắn HS)',    NULL,                       2, 'HoatDong', '2026-12-02T14:00:00', '2026-12-08T10:00:00'), -- 8
+('docgia_akira',  'Reader@12', N'Hoàng Minh Akira',                NULL,                       3, 'HoatDong', '2026-12-09T07:45:00', '2026-12-09T08:40:00'), -- 9
+('docgia_rin',    'Reader@12', N'Phạm Thảo Rin',                   NULL,                       3, 'HoatDong', '2026-11-28T15:00:00', '2026-12-08T22:05:00'), -- 10
+('docgia_spam',   'Reader@12', N'Tài Khoản Spam Spoiler',          NULL,                       3, 'BiKhoa',   '2026-09-11T09:45:00', '2026-11-29T14:00:00'), -- 11
+('hoang20',       'Mod@69',    N'Hoang Ten Lua',                   N'Images\avt_hoang20.png',  1, 'HoatDong', '2026-03-01T09:00:00', '2026-10-12T11:00:00'); -- 12
 GO
 
 -- =============================================
 -- 3. TacGia (Hồ sơ tác giả Light Novel - có liên kết & độc lập NULL)
 -- =============================================
 INSERT INTO TacGia (MaNguoiDung, ButDanh, GioiThieu, AnhDaiDien, TrangThai, NgayTao) VALUES
-(4,    N'Saekisan',           N'Tác giả nổi tiếng với dòng Light Novel Rom-Com học đường ấm áp.',         N'https://cdn.dgtt-ln.vn/author/saekisan.jpg',   'HoatDong', '2026-04-05T10:10:00'), -- 1
-(5,    N'Takata',             N'Chuyên sáng tác truyện đời thường nhẹ nhàng và tâm lý tuổi trẻ.',          N'https://cdn.dgtt-ln.vn/author/takata.jpg',     'HoatDong', '2026-05-12T11:35:00'), -- 2
-(6,    N'Koushi Tachibana',   N'Tác giả series Tinh Linh Date A Live cùng nhiều ấn phẩm Fantasia Bunko.', N'https://cdn.dgtt-ln.vn/author/tachibana.jpg',  'HoatDong', '2026-06-01T09:05:00'), -- 3
-(7,    N'Kurogane',           N'Nhóm biên tập tạm khóa do đăng tải bản dịch máy sai quy định.',           NULL,                                            'BiKhoa',   '2026-06-20T08:10:00'), -- 4
-(NULL, N'Rifujin na Magonote',N'Tác giả bộ Isekai kinh điển Mushoku Tensei - Thất Nghiệp Chuyển Sinh.',  N'https://cdn.dgtt-ln.vn/author/rifujin.jpg',    'HoatDong', '2026-07-01T09:00:00'), -- 5
-(NULL, N'Asato Asato',        N'Tác giả đoạt giải Dengeki Novel Prize với kiệt tác 86 - Eighty Six.',      N'https://cdn.dgtt-ln.vn/author/asato.jpg',      'HoatDong', '2026-07-15T09:00:00'), -- 6
-(NULL, N'Fumiaki Maruto',     N'Biên kịch và tác giả dòng Light Novel Drama - School Life sâu sắc.',     NULL,                                            'TamNgung', '2026-08-01T09:00:00'); -- 7
+(4,    N'Saekisan',           N'Tác giả nổi tiếng với dòng Light Novel Rom-Com học đường ấm áp.',         N'Images\avt_saekisan.png', 'HoatDong', '2026-04-05T10:10:00'), -- 1
+(5,    N'Takata',             N'Chuyên sáng tác truyện đời thường nhẹ nhàng và tâm lý tuổi trẻ.',          N'Images\avt_takata.png',   'HoatDong', '2026-05-12T11:35:00'), -- 2
+(6,    N'Koushi Tachibana',   N'Tác giả series Tinh Linh Date A Live cùng nhiều ấn phẩm Fantasia Bunko.', N'Images\avt_koushi.png',   'HoatDong', '2026-06-01T09:05:00'), -- 3
+(7,    N'Kurogane',           N'Nhóm biên tập tạm khóa do đăng tải bản dịch máy sai quy định.',           NULL,                       'BiKhoa',   '2026-06-20T08:10:00'), -- 4
+(NULL, N'Rifujin na Magonote',N'Tác giả bộ Isekai kinh điển Mushoku Tensei - Thất Nghiệp Chuyển Sinh.',  N'Images\avt_rifujin.jpg',  'HoatDong', '2026-07-01T09:00:00'), -- 5
+(NULL, N'Asato Asato',        N'Tác giả đoạt giải Dengeki Novel Prize với kiệt tác 86 - Eighty Six.',      N'Images\avt_asato.jpg',    'HoatDong', '2026-07-15T09:00:00'), -- 6
+(NULL, N'Fumiaki Maruto',     N'Biên kịch và tác giả dòng Light Novel Drama - School Life sâu sắc.',     NULL,                       'TamNgung', '2026-08-01T09:00:00'); -- 7
 GO
 
 -- =============================================
@@ -103,39 +104,39 @@ GO
 INSERT INTO Truyen (MaTacGia, TenTruyen, MoTa, AnhBia, TrangThaiPhatHanh, TrangThaiDuyet, LenTop, LuotDoc, NgayTao, CapNhatGanNhat) VALUES
 (1, N'Thiên Sứ Nhà Bên (Otonari no Tenshi-sama)',
  N'Trong một ngày mưa tầm tã, Fujimiya Amane cho cô bạn hàng xóm hoàn mỹ Mahiru Shiina mượn chiếc ô. Từ những bữa cơm tối giản dị, khoảng cách giữa hai tâm hồn cô đơn dần tan chảy.',
- N'https://cdn.dgtt-ln.vn/cover/thien-su-nha-ben.jpg', 'DangTienHanh', 'DaDuyet', 1, 185400, '2026-04-10T08:00:00', '2026-12-08T20:00:00'), -- 1
+ N'Images\cover_thien_su_nha_ben.jpg', 'DangTienHanh', 'DaDuyet', 1, 185400, '2026-04-10T08:00:00', '2026-12-08T20:00:00'), -- 1
 
 (2, N'Làm Bạn Với Cô Nàng Dễ Thương Nhì Lớp',
  N'Maehara Maki sống khép kín ở lớp nhưng lại trở thành người bạn bí mật mỗi chiều thứ Sáu của Asanagi Umi — cô nữ sinh đứng thứ hai về độ nổi tiếng trong trường.',
- N'https://cdn.dgtt-ln.vn/cover/co-nang-nhi-lop.jpg', 'DangTienHanh', 'DaDuyet', 1, 112300, '2026-05-20T10:00:00', '2026-12-05T19:00:00'), -- 2
+ N'Images\cover_co_nang_nhi_lop.jpg', 'DangTienHanh', 'DaDuyet', 1, 112300, '2026-05-20T10:00:00', '2026-12-05T19:00:00'), -- 2
 
 (3, N'Date A Live - Hẹn Hò Với Tinh Linh',
  N'Để chấm dứt thảm họa không chấn đang đe dọa nhân loại, Itsuka Shido phải thực hiện nhiệm vụ bất khả thi: hẹn hò với các Tinh Linh và khiến họ phải lòng mình.',
- N'https://cdn.dgtt-ln.vn/cover/date-a-live.jpg', 'HoanThanh', 'DaDuyet', 1, 264000, '2026-06-05T09:00:00', '2026-11-30T12:00:00'), -- 3
+ N'Images\cover_date_a_live.jpg', 'HoanThanh', 'DaDuyet', 1, 264000, '2026-06-05T09:00:00', '2026-11-30T12:00:00'), -- 3
 
 (5, N'Mushoku Tensei - Thất Nghiệp Chuyển Sinh',
  N'Được tái sinh thành Rudeus Greyrat ở thế giới kiếm và phép thuật khi vẫn giữ nguyên ký ức kiếp trước, cậu thề sẽ sống một cuộc đời không còn hối tiếc.',
- N'https://cdn.dgtt-ln.vn/cover/mushoku-tensei.jpg', 'HoanThanh', 'DaDuyet', 1, 320500, '2026-07-05T09:00:00', '2026-12-07T18:00:00'), -- 4
+ N'Images\cover_mushoku_tensei.jpg', 'HoanThanh', 'DaDuyet', 1, 320500, '2026-07-05T09:00:00', '2026-12-07T18:00:00'), -- 4
 
 (6, N'86 - Eighty Six: Khúc Ca Chiến Trường Không Người Lái',
  N'Cộng hòa San Magnolia tuyên bố chiến tranh không thương vong nhờ Drone tự hành, nhưng thực chất tại Khu vực 86 vẫn có những thiếu niên chiến đấu bằng sinh mạng thật.',
- N'https://cdn.dgtt-ln.vn/cover/eighty-six.jpg', 'DangTienHanh', 'DaDuyet', 0, 148200, '2026-07-20T14:00:00', '2026-12-06T21:00:00'), -- 5
+ N'Images\cover_eighty_six.jpg', 'DangTienHanh', 'DaDuyet', 0, 148200, '2026-07-20T14:00:00', '2026-12-06T21:00:00'), -- 5
 
 (7, N'Saekano - Cách Nuôi Dạy Một Nữ Chính Nhàm Chán',
  N'Aki Tomoya quyết định lập vòng tròn doujin thực hiện tựa visual novel để đời với cảm hứng từ Kato Megumi — cô bạn cùng lớp thoạt nhìn mờ nhạt nhất.',
- N'https://cdn.dgtt-ln.vn/cover/saekano.jpg', 'TamNgung', 'DaDuyet', 0, 69400, '2026-08-05T14:00:00', '2026-11-20T16:00:00'), -- 6
+ N'Images\cover_saekano.jpg', 'TamNgung', 'DaDuyet', 0, 69400, '2026-08-05T14:00:00', '2026-11-20T16:00:00'), -- 6
 
 (1, N'Nàng Idol Đói Bụng Gặp Chàng Nội Trợ Đảm Đang',
  N'Đằng sau ánh hào quang sân khấu, nữ thần tượng hàng đầu lại tìm đến căn bếp nhỏ mỗi đêm để thưởng thức cơm cà ri nóng hổi và lắng nghe câu chuyện bình dị.',
- NULL, 'DangTienHanh', 'ChoDuyet', 0, 0, '2026-12-08T18:00:00', '2026-12-08T18:00:00'), -- 7 (ChoDuyet)
+ N'Images\cover_nang_idol.jpg', 'DangTienHanh', 'ChoDuyet', 0, 0, '2026-12-08T18:00:00', '2026-12-08T18:00:00'), -- 7 (ChoDuyet)
 
 (3, N'Biên Niên Sử Thư Viện Phép Thuật Dưới Ánh Trăng',
  N'Cô thủ thư giữ chìa khóa hàng nghìn quyển ma đạo thư cổ đại bước vào hành trình truy tìm trang sách thất lạc làm lung lay cán cân bốn vương quốc.',
- N'https://cdn.dgtt-ln.vn/cover/thu-vien-phep-thuat.jpg', 'DangTienHanh', 'ChoDuyet', 0, 0, '2026-12-09T07:30:00', '2026-12-09T07:30:00'), -- 8 (ChoDuyet)
+ NULL, 'DangTienHanh', 'ChoDuyet', 0, 0, '2026-12-09T07:30:00', '2026-12-09T07:30:00'), -- 8 (ChoDuyet)
 
 (2, N'Ác Nữ Cấp Độ 99 - Tôi Là Trùm Cuối Nhưng Không Phải Ma Vương',
  N'Sau khi chuyển sinh vào game Otome, Eumiella âm thầm cày cấp ở hầm ngục tới mức đạt Level 99 ngay ngày nhập học học viện hoàng gia.',
- N'https://cdn.dgtt-ln.vn/cover/ac-nu-lv99.jpg', 'DangTienHanh', 'YeuCauChinhSua', 0, 0, '2026-12-01T09:00:00', '2026-12-03T10:00:00'), -- 9 (YeuCauChinhSua)
+ N'Images\cover_ac_nu_lv99.jpg', 'DangTienHanh', 'YeuCauChinhSua', 0, 0, '2026-12-01T09:00:00', '2026-12-03T10:00:00'), -- 9 (YeuCauChinhSua)
 
 (4, N'Hệ Thống Triệu Hồi Vô Hạn (Bản Nháp Vi Phạm)',
  N'Bản thảo dịch tự động chưa qua biên tập, nội dung không đạt tiêu chuẩn đăng tải.',
@@ -161,13 +162,13 @@ GO
 -- 7. Tap (Tập Light Novel cho các đầu truyện)
 -- =============================================
 INSERT INTO Tap (MaTruyen, SoTap, TieuDe, AnhBia, MoTa, TrangThaiXuatBan, NgayTao, NgayCapNhat) VALUES
-(1, 1, N'Tập 1: Khởi Đầu Dưới Cơn Mưa Thu',      N'https://cdn.dgtt-ln.vn/vol/tenshi-v1.jpg',   N'Gặp gỡ định mệnh giữa Amane và cô nàng thiên sứ hàng xóm.', 'DaXuatBan', '2026-04-10T08:30:00', '2026-04-10T08:30:00'), -- 1
-(1, 2, N'Tập 2: Khoảng Cách Dần Thu Hẹp',         N'https://cdn.dgtt-ln.vn/vol/tenshi-v2.jpg',   N'Những ngày nghỉ đông ấm áp và sự quan tâm không lời.',     'DaXuatBan', '2026-06-01T08:30:00', '2026-06-01T08:30:00'), -- 2
+(1, 1, N'Tập 1: Khởi Đầu Dưới Cơn Mưa Thu',      NULL,   N'Gặp gỡ định mệnh giữa Amane và cô nàng thiên sứ hàng xóm.', 'DaXuatBan', '2026-04-10T08:30:00', '2026-04-10T08:30:00'), -- 1
+(1, 2, N'Tập 2: Khoảng Cách Dần Thu Hẹp',         NULL,   N'Những ngày nghỉ đông ấm áp và sự quan tâm không lời.',     'DaXuatBan', '2026-06-01T08:30:00', '2026-06-01T08:30:00'), -- 2
 (1, 3, N'Tập 3: Bản Thảo Đêm Giáng Sinh',         NULL,                                          N'Bản thảo tập mới đang biên tập lời thoại.',              'BanNhap',   '2026-12-08T19:00:00', '2026-12-08T19:00:00'), -- 3
-(2, 1, N'Tập 1: Quán Băng Đĩa Chiều Thứ Sáu',     N'https://cdn.dgtt-ln.vn/vol/nhilop-v1.jpg',   N'Tình bạn bí mật bắt đầu từ sở thích phim cổ điển.',      'DaXuatBan', '2026-05-20T10:30:00', '2026-05-20T10:30:00'), -- 4
-(3, 1, N'Tập 1: Tohka Dead End',                  N'https://cdn.dgtt-ln.vn/vol/dal-v1.jpg',      N'Cuộc chạm trán đầu tiên với Tinh Linh mang mật danh Princess.', 'DaXuatBan', '2026-06-05T09:30:00', '2026-06-05T09:30:00'), -- 5
-(4, 1, N'Tập 1: Thời Niên Thiếu Dị Giới',         N'https://cdn.dgtt-ln.vn/vol/mt-v1.jpg',       N'Hành trình học ma thuật cùng sư phụ Roxy tại làng Buena.', 'DaXuatBan', '2026-07-05T09:30:00', '2026-07-05T09:30:00'), -- 6
-(5, 1, N'Tập 1: Đội Chiến Đấu Spearhead',         N'https://cdn.dgtt-ln.vn/vol/86-v1.jpg',       N'Lena và Shin kết nối qua Para-RAID giữa chiến tuyến 86.',  'DaXuatBan', '2026-07-20T14:30:00', '2026-07-20T14:30:00'), -- 7
+(2, 1, N'Tập 1: Quán Băng Đĩa Chiều Thứ Sáu',     NULL,   N'Tình bạn bí mật bắt đầu từ sở thích phim cổ điển.',      'DaXuatBan', '2026-05-20T10:30:00', '2026-05-20T10:30:00'), -- 4
+(3, 1, N'Tập 1: Tohka Dead End',                  NULL,      N'Cuộc chạm trán đầu tiên với Tinh Linh mang mật danh Princess.', 'DaXuatBan', '2026-06-05T09:30:00', '2026-06-05T09:30:00'), -- 5
+(4, 1, N'Tập 1: Thời Niên Thiếu Dị Giới',         NULL,       N'Hành trình học ma thuật cùng sư phụ Roxy tại làng Buena.', 'DaXuatBan', '2026-07-05T09:30:00', '2026-07-05T09:30:00'), -- 6
+(5, 1, N'Tập 1: Đội Chiến Đấu Spearhead',         NULL,       N'Lena và Shin kết nối qua Para-RAID giữa chiến tuyến 86.',  'DaXuatBan', '2026-07-20T14:30:00', '2026-07-20T14:30:00'), -- 7
 (6, 1, N'Tập Ngoại Truyện Tạm Ẩn',               NULL,                                          N'Đang rà soát bản quyền minh họa tập đặc biệt.',           'An',        '2026-08-10T10:00:00', '2026-11-20T16:00:00'); -- 8
 GO
 
@@ -249,10 +250,10 @@ GO
 -- 12. Banner (Phong cách cổng Light Novel DGTT)
 -- =============================================
 INSERT INTO Banner (TieuDe, HinhAnh, ViTriHienThi, ThuTuHienThi, NgayBatDau, NgayKetThuc, TrangThai, MaAdminTao, NgayTao) VALUES
-(N'Top Light Novel Rom-Com Học Đường Mùa Đông 2026', N'https://cdn.dgtt-ln.vn/banner/romcom-winter-2026.jpg', 'TrangChu',    1, '2026-12-01T00:00:00', '2026-12-31T23:59:59', 1, 1, '2026-12-01T08:00:00'),
-(N'Kỷ Niệm Ra Mắt Tủ Sách Isekai & Fantasy Kinh Điển', N'https://cdn.dgtt-ln.vn/banner/isekai-classic.jpg',     'BannerChinh', 2, '2026-11-15T00:00:00', NULL,                  1, 1, '2026-11-15T09:00:00'),
-(N'Bảng Xếp Hạng 86 & Date A Live Trọn Bộ',           N'https://cdn.dgtt-ln.vn/banner/mecha-spirit-rank.jpg',  'Sidebar',     0, NULL,                  NULL,                  1, 2, '2026-11-20T10:00:00'),
-(N'Khám Phá Light Novel Đạt Giải Dengeki Bunko',       N'https://cdn.dgtt-ln.vn/banner/dengeki-award.jpg',      'ChanTrang',   3, '2026-10-01T00:00:00', '2026-11-30T23:59:59', 0, 2, '2026-10-01T08:00:00');
+(N'Top Light Novel Rom-Com Học Đường Mùa Đông 2026', NULL, 'TrangChu',    1, '2026-12-01T00:00:00', '2026-12-31T23:59:59', 1, 1, '2026-12-01T08:00:00'),
+(N'Kỷ Niệm Ra Mắt Tủ Sách Isekai & Fantasy Kinh Điển', NULL,     'BannerChinh', 2, '2026-11-15T00:00:00', NULL,                  1, 1, '2026-11-15T09:00:00'),
+(N'Bảng Xếp Hạng 86 & Date A Live Trọn Bộ',           NULL,  'Sidebar',     0, NULL,                  NULL,                  1, 2, '2026-11-20T10:00:00'),
+(N'Khám Phá Light Novel Đạt Giải Dengeki Bunko',       NULL,      'ChanTrang',   3, '2026-10-01T00:00:00', '2026-11-30T23:59:59', 0, 2, '2026-10-01T08:00:00');
 GO
 
 -- =============================================
@@ -308,3 +309,4 @@ INSERT INTO CauHinh (TenCauHinh, ThietLap, GiaTriMacDinh, NhomCauHinh, MoTa, MaA
 (N'ChoPhepBinhLuan',           N'true',                                                                       N'true',                                                                    N'Trạng Thái', N'Cho phép bình luận dưới trang truyện, tập và chương',           1, '2026-12-01T08:00:00'),
 (N'ThongBaoBaoTri',            N'Thư viện Light Novel Đọc Giả Toàn Trí đang bảo trì nâng cấp dữ liệu, vui lòng quay lại sau ít phút.', N'Hệ thống đang bảo trì nâng cấp, vui lòng quay lại sau ít phút.', N'Trạng Thái', N'Thông báo hiển thị khi bật chế độ bảo trì hệ thống', 1, '2026-12-01T08:00:00');
 GO
+

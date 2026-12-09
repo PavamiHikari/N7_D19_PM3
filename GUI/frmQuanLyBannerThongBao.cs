@@ -341,10 +341,20 @@ namespace N7_D19_PM3.GUI
 
             try
             {
-                if (File.Exists(path))
+                string localPath = File.Exists(path)
+                    ? path
+                    : Path.Combine(Application.StartupPath, path);
+                if (!File.Exists(localPath))
                 {
-                    using var fs = new FileStream(path, FileMode.Open, FileAccess.Read);
-                    picBannerPreview.Image = Image.FromStream(fs);
+                    localPath = Path.Combine(Application.StartupPath, "Images", Path.GetFileName(path));
+                }
+
+                if (File.Exists(localPath))
+                {
+                    using var fs = new FileStream(localPath, FileMode.Open, FileAccess.Read);
+                    using var img = Image.FromStream(fs);
+                    picBannerPreview.Image?.Dispose();
+                    picBannerPreview.Image = new Bitmap(img);
                 }
                 else if (Uri.TryCreate(path, UriKind.Absolute, out var uri) &&
                          (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))

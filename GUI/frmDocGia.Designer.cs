@@ -771,7 +771,7 @@ namespace N7_D19_PM3.GUI
             Margin = new Padding(3, 4, 3, 4);
             Name = "frmDocGia";
             Padding = new Padding(9, 11, 9, 11);
-            Text = "Quản lý Độc giả - Đọc Giả Toàn Trí";
+            Text = "Quản lý Độc giả - Độc Giả Toàn Trí";
             tabDocGiaSub.ResumeLayout(false);
             tpDocGiaHoatDong.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvDocGiaHoatDong).EndInit();

@@ -55,7 +55,7 @@ namespace N7_D19_PM3.GUI
 
             if (admin == null)
             {
-                lblThongBaoLoi.Text = "Không thể xác thực thông tin tài khoản Admin!";
+                lblThongBaoLoi.Text = "Không thể xác thực.";
                 return;
             }
 

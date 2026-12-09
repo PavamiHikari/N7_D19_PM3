@@ -33,6 +33,7 @@ namespace N7_D19_PM3.GUI
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
@@ -40,7 +41,6 @@ namespace N7_D19_PM3.GUI
             DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
             pnlHeader = new Panel();
             btnLamMoiHeThong = new Button();
             lblTrangThaiCSDL = new Label();
@@ -81,7 +81,6 @@ namespace N7_D19_PM3.GUI
             btnTuChoiBaoCao = new Button();
             btnAnBinhLuan = new Button();
             btnXoaBinhLuan = new Button();
-            lblGoiY = new Label();
             chkKhoaTaiKhoan = new CheckBox();
             txtGhiChuXuLy = new TextBox();
             lblGhiChuXuLy = new Label();
@@ -214,37 +213,15 @@ namespace N7_D19_PM3.GUI
             dgvBaoCao.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvBaoCao.ColumnHeadersHeight = 36;
             dgvBaoCao.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvBaoCao.Columns.AddRange(new DataGridViewColumn[]
-            {
-                colMaBaoCao,
-                colMaBinhLuan,
-                colTenDangNhapNguoiBinhLuan,
-                colTenNguoiBinhLuan,
-                colTrangThaiTaiKhoan,
-                colTenTruyen,
-                colViTriBinhLuan,
-                colNoiDungBinhLuan,
-                colTrangThaiBinhLuan,
-                colNguoiBaoCao,
-                colLiDo,
-                colTrangThaiBaoCao,
-                colSoLanBiBaoCao,
-                colAdminXuLy,
-                colNgayBaoCao,
-                colMaNguoiBinhLuan,
-                colVaiTroNguoiBinhLuan,
-                colNgayBinhLuan,
-                colGhiChuXuLy,
-                colNgayXuLy
-            });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9.5F);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(30, 41, 59);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(219, 234, 254);
-            dataGridViewCellStyle3.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgvBaoCao.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvBaoCao.Columns.AddRange(new DataGridViewColumn[] { colMaBaoCao, colMaBinhLuan, colTenDangNhapNguoiBinhLuan, colTenNguoiBinhLuan, colTrangThaiTaiKhoan, colTenTruyen, colViTriBinhLuan, colNoiDungBinhLuan, colTrangThaiBinhLuan, colNguoiBaoCao, colLiDo, colTrangThaiBaoCao, colSoLanBiBaoCao, colAdminXuLy, colNgayBaoCao, colMaNguoiBinhLuan, colVaiTroNguoiBinhLuan, colNgayBinhLuan, colGhiChuXuLy, colNgayXuLy });
+            dataGridViewCellStyle10.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = Color.White;
+            dataGridViewCellStyle10.Font = new Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle10.ForeColor = Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle10.SelectionBackColor = Color.FromArgb(219, 234, 254);
+            dataGridViewCellStyle10.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle10.WrapMode = DataGridViewTriState.False;
+            dgvBaoCao.DefaultCellStyle = dataGridViewCellStyle10;
             dgvBaoCao.Dock = DockStyle.Fill;
             dgvBaoCao.EnableHeadersVisualStyles = false;
             dgvBaoCao.GridColor = Color.FromArgb(226, 232, 240);
@@ -264,8 +241,8 @@ namespace N7_D19_PM3.GUI
             // colMaBaoCao
             // 
             colMaBaoCao.DataPropertyName = "MaBaoCao";
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colMaBaoCao.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colMaBaoCao.DefaultCellStyle = dataGridViewCellStyle3;
             colMaBaoCao.FillWeight = 48F;
             colMaBaoCao.HeaderText = "Mã BC";
             colMaBaoCao.MinimumWidth = 6;
@@ -275,8 +252,8 @@ namespace N7_D19_PM3.GUI
             // colMaBinhLuan
             // 
             colMaBinhLuan.DataPropertyName = "MaBinhLuan";
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colMaBinhLuan.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colMaBinhLuan.DefaultCellStyle = dataGridViewCellStyle4;
             colMaBinhLuan.FillWeight = 48F;
             colMaBinhLuan.HeaderText = "Mã BL";
             colMaBinhLuan.MinimumWidth = 6;
@@ -304,8 +281,8 @@ namespace N7_D19_PM3.GUI
             // colTrangThaiTaiKhoan
             // 
             colTrangThaiTaiKhoan.DataPropertyName = "TrangThaiTaiKhoan";
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colTrangThaiTaiKhoan.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colTrangThaiTaiKhoan.DefaultCellStyle = dataGridViewCellStyle5;
             colTrangThaiTaiKhoan.FillWeight = 82F;
             colTrangThaiTaiKhoan.HeaderText = "TT tài khoản";
             colTrangThaiTaiKhoan.MinimumWidth = 6;
@@ -342,8 +319,8 @@ namespace N7_D19_PM3.GUI
             // colTrangThaiBinhLuan
             // 
             colTrangThaiBinhLuan.DataPropertyName = "TrangThaiBinhLuan";
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colTrangThaiBinhLuan.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colTrangThaiBinhLuan.DefaultCellStyle = dataGridViewCellStyle6;
             colTrangThaiBinhLuan.FillWeight = 82F;
             colTrangThaiBinhLuan.HeaderText = "TT bình luận";
             colTrangThaiBinhLuan.MinimumWidth = 6;
@@ -371,8 +348,8 @@ namespace N7_D19_PM3.GUI
             // colTrangThaiBaoCao
             // 
             colTrangThaiBaoCao.DataPropertyName = "TrangThaiBaoCao";
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colTrangThaiBaoCao.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colTrangThaiBaoCao.DefaultCellStyle = dataGridViewCellStyle7;
             colTrangThaiBaoCao.FillWeight = 82F;
             colTrangThaiBaoCao.HeaderText = "TT báo cáo";
             colTrangThaiBaoCao.MinimumWidth = 6;
@@ -382,8 +359,8 @@ namespace N7_D19_PM3.GUI
             // colSoLanBiBaoCao
             // 
             colSoLanBiBaoCao.DataPropertyName = "SoLanBiBaoCao";
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colSoLanBiBaoCao.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colSoLanBiBaoCao.DefaultCellStyle = dataGridViewCellStyle8;
             colSoLanBiBaoCao.FillWeight = 50F;
             colSoLanBiBaoCao.HeaderText = "Số BC";
             colSoLanBiBaoCao.MinimumWidth = 6;
@@ -402,8 +379,8 @@ namespace N7_D19_PM3.GUI
             // colNgayBaoCao
             // 
             colNgayBaoCao.DataPropertyName = "NgayBaoCao";
-            dataGridViewCellStyle10.Format = "dd/MM/yyyy HH:mm";
-            colNgayBaoCao.DefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle9.Format = "dd/MM/yyyy HH:mm";
+            colNgayBaoCao.DefaultCellStyle = dataGridViewCellStyle9;
             colNgayBaoCao.FillWeight = 110F;
             colNgayBaoCao.HeaderText = "Ngày báo cáo";
             colNgayBaoCao.MinimumWidth = 6;
@@ -564,7 +541,6 @@ namespace N7_D19_PM3.GUI
             grpChiTiet.Controls.Add(btnTuChoiBaoCao);
             grpChiTiet.Controls.Add(btnAnBinhLuan);
             grpChiTiet.Controls.Add(btnXoaBinhLuan);
-            grpChiTiet.Controls.Add(lblGoiY);
             grpChiTiet.Controls.Add(chkKhoaTaiKhoan);
             grpChiTiet.Controls.Add(txtGhiChuXuLy);
             grpChiTiet.Controls.Add(lblGhiChuXuLy);
@@ -667,17 +643,6 @@ namespace N7_D19_PM3.GUI
             btnXoaBinhLuan.Text = "Xóa bình luận vi phạm";
             btnXoaBinhLuan.UseVisualStyleBackColor = false;
             btnXoaBinhLuan.Click += btnXoaBinhLuan_Click;
-            // 
-            // lblGoiY
-            // 
-            lblGoiY.AutoSize = true;
-            lblGoiY.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
-            lblGoiY.ForeColor = Color.FromArgb(185, 28, 28);
-            lblGoiY.Location = new Point(504, 244);
-            lblGoiY.Name = "lblGoiY";
-            lblGoiY.Size = new Size(446, 20);
-            lblGoiY.TabIndex = 27;
-            lblGoiY.Text = "Chưa đăng nhập Admin: chỉ xem danh sách, chưa thể thao tác xử lý.";
             // 
             // chkKhoaTaiKhoan
             // 
@@ -894,7 +859,7 @@ namespace N7_D19_PM3.GUI
             txtAdminXuLy.ReadOnly = true;
             txtAdminXuLy.Size = new Size(325, 29);
             txtAdminXuLy.TabIndex = 7;
-            txtAdminXuLy.Text = "Chưa đăng nhập Admin (Chỉ xem)";
+            txtAdminXuLy.Text = "Chưa đăng nhập";
             // 
             // lblAdmin
             // 
@@ -1032,7 +997,6 @@ namespace N7_D19_PM3.GUI
         private TextBox txtGhiChuXuLy;
 
         private CheckBox chkKhoaTaiKhoan;
-        private Label lblGoiY;
         private Button btnXoaBinhLuan;
         private Button btnAnBinhLuan;
         private Button btnTuChoiBaoCao;

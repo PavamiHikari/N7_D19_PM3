@@ -74,11 +74,21 @@ namespace N7_D19_PM3.GUI
                     return;
                 }
 
-                if (File.Exists(pathOrUrl))
+                string localPath = File.Exists(pathOrUrl)
+                    ? pathOrUrl
+                    : Path.Combine(Application.StartupPath, pathOrUrl);
+                if (!File.Exists(localPath))
                 {
-                    using (var fs = new FileStream(pathOrUrl, FileMode.Open, FileAccess.Read))
+                    localPath = Path.Combine(Application.StartupPath, "Images", Path.GetFileName(pathOrUrl));
+                }
+
+                if (File.Exists(localPath))
+                {
+                    using (var fs = new FileStream(localPath, FileMode.Open, FileAccess.Read))
+                    using (var img = Image.FromStream(fs))
                     {
-                        picBox.Image = Image.FromStream(fs);
+                        picBox.Image?.Dispose();
+                        picBox.Image = new Bitmap(img);
                     }
                 }
                 else if (Uri.IsWellFormedUriString(pathOrUrl, UriKind.Absolute))
