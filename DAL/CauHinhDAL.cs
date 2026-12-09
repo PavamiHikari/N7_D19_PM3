@@ -13,14 +13,15 @@ namespace N7_D19_PM3.DAL
                 SELECT nd.MaNguoiDung, nd.TenDangNhap, nd.TenNguoiDung
                 FROM NguoiDung nd
                 LEFT JOIN VaiTro vt ON nd.MaVaiTro = vt.MaVaiTro
-                WHERE vt.TenVaiTro = N'Admin' OR nd.MaVaiTro = 1
+                WHERE (vt.TenVaiTro = N'Admin' OR nd.MaVaiTro = 1)
+                  AND nd.TrangThai = 'HoatDong'
                 ORDER BY nd.MaNguoiDung");
         }
 
         public DataTable LayDanhSachCauHinh()
         {
             return DBConnect.ExecuteQuery(@"
-                SELECT ch.MaCauHinh, ch.TenCauHinh, ch.ThietLap, ch.NhomCauHinh, ch.MoTa,
+                SELECT ch.MaCauHinh, ch.TenCauHinh, ch.ThietLap, ch.GiaTriMacDinh, ch.NhomCauHinh, ch.MoTa,
                        ch.MaAdminCapNhat, ISNULL(nd.TenNguoiDung, N'Hệ thống') AS TenAdminCapNhat, ch.NgayCapNhat
                 FROM CauHinh ch
                 LEFT JOIN NguoiDung nd ON ch.MaAdminCapNhat = nd.MaNguoiDung
@@ -34,36 +35,53 @@ namespace N7_D19_PM3.DAL
                     UPDATE CauHinh
                     SET ThietLap = @ThietLap,
                         NhomCauHinh = @Nhom,
-                        MoTa = @MoTa,
+                        MoTa = COALESCE(@MoTa, MoTa),
                         MaAdminCapNhat = @MaAdmin,
                         NgayCapNhat = GETDATE()
                     WHERE TenCauHinh = @Ten
                 ELSE
-                    INSERT INTO CauHinh (TenCauHinh, ThietLap, NhomCauHinh, MoTa, MaAdminCapNhat)
-                    VALUES (@Ten, @ThietLap, @Nhom, @MoTa, @MaAdmin)";
+                    INSERT INTO CauHinh (TenCauHinh, ThietLap, GiaTriMacDinh, NhomCauHinh, MoTa, MaAdminCapNhat)
+                    VALUES (@Ten, @ThietLap, COALESCE(@GiaTriMacDinh, @ThietLap), @Nhom, @MoTa, @MaAdmin)";
 
             SqlParameter[] p =
             {
                 new SqlParameter("@Ten", dto.TenCauHinh),
-                new SqlParameter("@ThietLap", dto.ThietLap),
+                new SqlParameter("@ThietLap", (object?)dto.ThietLap ?? DBNull.Value),
+                new SqlParameter("@GiaTriMacDinh", (object?)dto.GiaTriMacDinh ?? DBNull.Value),
                 new SqlParameter("@Nhom", dto.NhomCauHinh),
-                new SqlParameter("@MoTa", dto.MoTa),
+                new SqlParameter("@MoTa", string.IsNullOrWhiteSpace(dto.MoTa) ? (object)DBNull.Value : dto.MoTa),
                 new SqlParameter("@MaAdmin", (object?)dto.MaAdminCapNhat ?? DBNull.Value)
             };
             DBConnect.ExecuteNonQuery(sql, p);
         }
 
+        public int KhoiPhucMacDinh(int maAdmin)
+        {
+            string sql = @"
+                UPDATE CauHinh
+                SET ThietLap = GiaTriMacDinh,
+                    MaAdminCapNhat = @MaAdmin,
+                    NgayCapNhat = GETDATE()
+                WHERE GiaTriMacDinh IS NOT NULL";
+
+            return DBConnect.ExecuteNonQuery(sql, new[]
+            {
+                new SqlParameter("@MaAdmin", maAdmin)
+            });
+        }
+
         public bool ThemCauHinh(CauHinhDTO dto)
         {
             string sql = @"
-                INSERT INTO CauHinh (TenCauHinh, ThietLap, NhomCauHinh, MoTa, MaAdminCapNhat)
-                VALUES (@Ten, @ThietLap, @Nhom, @MoTa, @MaAdmin)";
+                INSERT INTO CauHinh (TenCauHinh, ThietLap, GiaTriMacDinh, NhomCauHinh, MoTa, MaAdminCapNhat)
+                VALUES (@Ten, @ThietLap, @GiaTriMacDinh, @Nhom, @MoTa, @MaAdmin)";
             SqlParameter[] p =
             {
                 new SqlParameter("@Ten", dto.TenCauHinh),
-                new SqlParameter("@ThietLap", dto.ThietLap),
+                new SqlParameter("@ThietLap", (object?)dto.ThietLap ?? DBNull.Value),
+                new SqlParameter("@GiaTriMacDinh", string.IsNullOrWhiteSpace(dto.GiaTriMacDinh) ? (object)DBNull.Value : dto.GiaTriMacDinh),
                 new SqlParameter("@Nhom", dto.NhomCauHinh),
-                new SqlParameter("@MoTa", dto.MoTa),
+                new SqlParameter("@MoTa", string.IsNullOrWhiteSpace(dto.MoTa) ? (object)DBNull.Value : dto.MoTa),
                 new SqlParameter("@MaAdmin", (object?)dto.MaAdminCapNhat ?? DBNull.Value)
             };
             return DBConnect.ExecuteNonQuery(sql, p) > 0;
@@ -84,9 +102,9 @@ namespace N7_D19_PM3.DAL
             {
                 new SqlParameter("@MaCH", dto.MaCauHinh),
                 new SqlParameter("@Ten", dto.TenCauHinh),
-                new SqlParameter("@ThietLap", dto.ThietLap),
+                new SqlParameter("@ThietLap", (object?)dto.ThietLap ?? DBNull.Value),
                 new SqlParameter("@Nhom", dto.NhomCauHinh),
-                new SqlParameter("@MoTa", dto.MoTa),
+                new SqlParameter("@MoTa", string.IsNullOrWhiteSpace(dto.MoTa) ? (object)DBNull.Value : dto.MoTa),
                 new SqlParameter("@MaAdmin", (object?)dto.MaAdminCapNhat ?? DBNull.Value)
             };
             return DBConnect.ExecuteNonQuery(sql, p) > 0;

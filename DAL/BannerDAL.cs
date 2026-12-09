@@ -13,7 +13,8 @@ namespace N7_D19_PM3.DAL
                 SELECT nd.MaNguoiDung, nd.TenDangNhap, nd.TenNguoiDung
                 FROM NguoiDung nd
                 LEFT JOIN VaiTro vt ON nd.MaVaiTro = vt.MaVaiTro
-                WHERE vt.TenVaiTro = N'Admin' OR nd.MaVaiTro = 1
+                WHERE (vt.TenVaiTro = N'Admin' OR nd.MaVaiTro = 1)
+                  AND nd.TrangThai = 'HoatDong'
                 ORDER BY nd.MaNguoiDung";
             return DBConnect.ExecuteQuery(sql);
         }

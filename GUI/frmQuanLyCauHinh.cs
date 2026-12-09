@@ -18,24 +18,6 @@ namespace N7_D19_PM3.GUI
             public override string ToString() => TenHienThi;
         }
 
-        private static readonly CauHinhDTO[] DefaultConfigs =
-        {
-            new() { TenCauHinh = "TenWebsite", ThietLap = "Đọc Giả Toàn Trí", NhomCauHinh = "Web", MoTa = "Tên hiển thị chính thức của website" },
-            new() { TenCauHinh = "MoTaWebsite", ThietLap = "Nền tảng đọc truyện và sáng tác truyện trực tuyến", NhomCauHinh = "Web", MoTa = "Mô tả ngắn / slogan hiển thị ở trang chủ" },
-            new() { TenCauHinh = "EmailLienHe", ThietLap = "hotro@docgiatoantri.vn", NhomCauHinh = "Chung", MoTa = "Email liên hệ hỗ trợ người dùng và tác giả" },
-            new() { TenCauHinh = "SoTruyenMoiTrang", ThietLap = "20", NhomCauHinh = "Web", MoTa = "Số lượng truyện hiển thị trên mỗi trang danh sách" },
-            new() { TenCauHinh = "GioiHanChuongMoiNgay", ThietLap = "10", NhomCauHinh = "Giới Hạn", MoTa = "Số chương tối đa một tác giả được đăng trong 1 ngày" },
-            new() { TenCauHinh = "DoDaiToiThieuChuong", ThietLap = "500", NhomCauHinh = "Giới Hạn", MoTa = "Số ký tự tối thiểu cho mỗi chương truyện" },
-            new() { TenCauHinh = "KichThuocAnhBiaToiDaMB", ThietLap = "5", NhomCauHinh = "Giới Hạn", MoTa = "Dung lượng ảnh bìa tối đa cho phép (MB)" },
-            new() { TenCauHinh = "KiemDuyetTruocKhiXuatBan", ThietLap = "true", NhomCauHinh = "Quy Định", MoTa = "Bắt buộc Admin duyệt truyện mới trước khi hiển thị" },
-            new() { TenCauHinh = "TuKhoaCam", ThietLap = "spam, lừa đảo, cá độ, phản cảm", NhomCauHinh = "Quy Định", MoTa = "Danh sách từ khóa bị chặn trong nội dung & bình luận" },
-            new() { TenCauHinh = "NoiDungQuyDinh", ThietLap = "Không đăng nội dung vi phạm pháp luật, bản quyền hoặc kích động thù địch.", NhomCauHinh = "Quy Định", MoTa = "Quy định chung dành cho tác giả và độc giả" },
-            new() { TenCauHinh = "TrangThaiHeThong", ThietLap = "HoatDong", NhomCauHinh = "Trạng Thái", MoTa = "Trạng thái hoạt động hiện tại: HoatDong / BaoTri / TamNgung" },
-            new() { TenCauHinh = "ChoPhepDangKy", ThietLap = "true", NhomCauHinh = "Trạng Thái", MoTa = "Cho phép đăng ký tài khoản mới" },
-            new() { TenCauHinh = "ChoPhepBinhLuan", ThietLap = "true", NhomCauHinh = "Trạng Thái", MoTa = "Cho phép bình luận dưới truyện và chương" },
-            new() { TenCauHinh = "ThongBaoBaoTri", ThietLap = "Hệ thống đang bảo trì nâng cấp, vui lòng quay lại sau ít phút.", NhomCauHinh = "Trạng Thái", MoTa = "Thông báo hiển thị khi hệ thống chuyển sang chế độ bảo trì" }
-        };
-
         private readonly CauHinhBLL cauHinhBLL = new CauHinhBLL();
         private readonly int? maAdminMacDinh;
         private DataTable _cauHinhTable = new();
@@ -102,11 +84,6 @@ namespace N7_D19_PM3.GUI
                 });
             }
 
-            if (admins.Count == 0)
-            {
-                admins.Add(new AdminItem { MaNguoiDung = 1, TenHienThi = "1 - Quản trị viên (admin)" });
-            }
-
             cboAdminNhanh.Items.Clear();
             cboAdminChiTiet.Items.Clear();
             foreach (var a in admins)
@@ -163,10 +140,11 @@ namespace N7_D19_PM3.GUI
             dgvCauHinh.DataSource = dv;
 
             SetCol("MaCauHinh", "Mã", 45);
-            SetCol("TenCauHinh", "Tên cấu hình", 150);
-            SetCol("ThietLap", "Giá trị thiết lập", 180);
-            SetCol("NhomCauHinh", "Nhóm", 85);
-            SetCol("MoTa", "Mô tả", 200);
+            SetCol("TenCauHinh", "Tên cấu hình", 145);
+            SetCol("ThietLap", "Giá trị thiết lập", 170);
+            SetCol("GiaTriMacDinh", "Giá trị mặc định", 140);
+            SetCol("NhomCauHinh", "Nhóm", 80);
+            SetCol("MoTa", "Mô tả", 190);
             SetCol("MaAdminCapNhat", "MaAdmin", 40, false);
             SetCol("TenAdminCapNhat", "Admin cập nhật", 110);
             SetCol("NgayCapNhat", "Ngày cập nhật", 115);
@@ -181,41 +159,52 @@ namespace N7_D19_PM3.GUI
             col.Visible = visible;
         }
 
-        private string GetConfigValue(string key, string fallback)
+        private string GetConfigValue(string key)
         {
             var row = _cauHinhTable.AsEnumerable()
                 .FirstOrDefault(r => string.Equals(r.Field<string>("TenCauHinh"), key, StringComparison.OrdinalIgnoreCase));
-            return row?["ThietLap"]?.ToString() ?? fallback;
+            return row?["ThietLap"] == DBNull.Value ? string.Empty : (row?["ThietLap"]?.ToString() ?? string.Empty);
         }
 
         private void SyncQuickSettingsFromTable()
         {
-            txtTenWebsite.Text = GetConfigValue("TenWebsite", "Đọc Giả Toàn Trí");
-            txtMoTaWebsite.Text = GetConfigValue("MoTaWebsite", "Nền tảng đọc truyện và sáng tác truyện trực tuyến");
-            txtEmailLienHe.Text = GetConfigValue("EmailLienHe", "hotro@docgiatoantri.vn");
+            txtTenWebsite.Text = GetConfigValue("TenWebsite");
+            txtMoTaWebsite.Text = GetConfigValue("MoTaWebsite");
+            txtEmailLienHe.Text = GetConfigValue("EmailLienHe");
 
-            if (int.TryParse(GetConfigValue("SoTruyenMoiTrang", "20"), out int soTruyen))
-                numSoTruyenTrang.Value = Math.Clamp(soTruyen, (int)numSoTruyenTrang.Minimum, (int)numSoTruyenTrang.Maximum);
+            numSoTruyenTrang.Value = int.TryParse(GetConfigValue("SoTruyenMoiTrang"), out int soTruyen)
+                ? Math.Clamp(soTruyen, (int)numSoTruyenTrang.Minimum, (int)numSoTruyenTrang.Maximum)
+                : numSoTruyenTrang.Minimum;
 
-            if (int.TryParse(GetConfigValue("GioiHanChuongMoiNgay", "10"), out int ghChuong))
-                numGioiHanChuong.Value = Math.Clamp(ghChuong, (int)numGioiHanChuong.Minimum, (int)numGioiHanChuong.Maximum);
+            numGioiHanChuong.Value = int.TryParse(GetConfigValue("GioiHanChuongMoiNgay"), out int ghChuong)
+                ? Math.Clamp(ghChuong, (int)numGioiHanChuong.Minimum, (int)numGioiHanChuong.Maximum)
+                : numGioiHanChuong.Minimum;
 
-            if (int.TryParse(GetConfigValue("DoDaiToiThieuChuong", "500"), out int doDai))
-                numDoDaiToiThieu.Value = Math.Clamp(doDai, (int)numDoDaiToiThieu.Minimum, (int)numDoDaiToiThieu.Maximum);
+            numDoDaiToiThieu.Value = int.TryParse(GetConfigValue("DoDaiToiThieuChuong"), out int doDai)
+                ? Math.Clamp(doDai, (int)numDoDaiToiThieu.Minimum, (int)numDoDaiToiThieu.Maximum)
+                : numDoDaiToiThieu.Minimum;
 
-            if (int.TryParse(GetConfigValue("KichThuocAnhBiaToiDaMB", "5"), out int anhMax))
-                numKichThuocAnh.Value = Math.Clamp(anhMax, (int)numKichThuocAnh.Minimum, (int)numKichThuocAnh.Maximum);
+            numKichThuocAnh.Value = int.TryParse(GetConfigValue("KichThuocAnhBiaToiDaMB"), out int anhMax)
+                ? Math.Clamp(anhMax, (int)numKichThuocAnh.Minimum, (int)numKichThuocAnh.Maximum)
+                : numKichThuocAnh.Minimum;
 
-            chkKiemDuyetTruoc.Checked = !string.Equals(GetConfigValue("KiemDuyetTruocKhiXuatBan", "true"), "false", StringComparison.OrdinalIgnoreCase);
-            txtTuKhoaCam.Text = GetConfigValue("TuKhoaCam", "spam, lừa đảo, cá độ, phản cảm");
-            txtNoiDungQuyDinh.Text = GetConfigValue("NoiDungQuyDinh", "Không đăng nội dung vi phạm pháp luật, bản quyền hoặc kích động thù địch.");
+            chkKiemDuyetTruoc.Checked = string.Equals(GetConfigValue("KiemDuyetTruocKhiXuatBan"), "true", StringComparison.OrdinalIgnoreCase);
+            txtTuKhoaCam.Text = GetConfigValue("TuKhoaCam");
+            txtNoiDungQuyDinh.Text = GetConfigValue("NoiDungQuyDinh");
 
-            string tt = GetConfigValue("TrangThaiHeThong", "HoatDong");
-            cboTrangThaiHT.SelectedItem = cboTrangThaiHT.Items.Contains(tt) ? tt : "HoatDong";
+            string tt = GetConfigValue("TrangThaiHeThong");
+            if (cboTrangThaiHT.Items.Contains(tt))
+            {
+                cboTrangThaiHT.SelectedItem = tt;
+            }
+            else if (cboTrangThaiHT.Items.Count > 0)
+            {
+                cboTrangThaiHT.SelectedIndex = 0;
+            }
 
-            chkChoPhepDangKy.Checked = !string.Equals(GetConfigValue("ChoPhepDangKy", "true"), "false", StringComparison.OrdinalIgnoreCase);
-            chkChoPhepBinhLuan.Checked = !string.Equals(GetConfigValue("ChoPhepBinhLuan", "true"), "false", StringComparison.OrdinalIgnoreCase);
-            txtThongBaoBaoTri.Text = GetConfigValue("ThongBaoBaoTri", "Hệ thống đang bảo trì nâng cấp, vui lòng quay lại sau ít phút.");
+            chkChoPhepDangKy.Checked = string.Equals(GetConfigValue("ChoPhepDangKy"), "true", StringComparison.OrdinalIgnoreCase);
+            chkChoPhepBinhLuan.Checked = string.Equals(GetConfigValue("ChoPhepBinhLuan"), "true", StringComparison.OrdinalIgnoreCase);
+            txtThongBaoBaoTri.Text = GetConfigValue("ThongBaoBaoTri");
         }
 
         private void dgvCauHinh_SelectionChanged(object? sender, EventArgs e)
@@ -244,7 +233,7 @@ namespace N7_D19_PM3.GUI
             }
         }
 
-        private int GetAdminId(ComboBox combo) => combo.SelectedItem is AdminItem item ? item.MaNguoiDung : (maAdminMacDinh ?? 1);
+        private int? GetAdminId(ComboBox combo) => combo.SelectedItem is AdminItem item ? item.MaNguoiDung : maAdminMacDinh;
 
         private void btnLuuNhanh_Click(object? sender, EventArgs e)
         {
@@ -255,30 +244,37 @@ namespace N7_D19_PM3.GUI
                 return;
             }
 
-            int maAdmin = GetAdminId(cboAdminNhanh);
+            int? maAdmin = GetAdminId(cboAdminNhanh);
+            if (!maAdmin.HasValue || maAdmin.Value <= 0)
+            {
+                MessageBox.Show("Chưa có tài khoản Admin hoạt động trong CSDL để lưu cấu hình!", "Thiếu Admin",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             var items = new[]
             {
-                new CauHinhDTO { TenCauHinh = "TenWebsite", ThietLap = txtTenWebsite.Text.Trim(), NhomCauHinh = "Web", MoTa = "Tên hiển thị chính thức của website", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "MoTaWebsite", ThietLap = txtMoTaWebsite.Text.Trim(), NhomCauHinh = "Web", MoTa = "Mô tả ngắn / slogan hiển thị ở trang chủ", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "EmailLienHe", ThietLap = txtEmailLienHe.Text.Trim(), NhomCauHinh = "Chung", MoTa = "Email liên hệ hỗ trợ người dùng và tác giả", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "SoTruyenMoiTrang", ThietLap = numSoTruyenTrang.Value.ToString(), NhomCauHinh = "Web", MoTa = "Số lượng truyện hiển thị trên mỗi trang danh sách", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "GioiHanChuongMoiNgay", ThietLap = numGioiHanChuong.Value.ToString(), NhomCauHinh = "Giới Hạn", MoTa = "Số chương tối đa một tác giả được đăng trong 1 ngày", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "DoDaiToiThieuChuong", ThietLap = numDoDaiToiThieu.Value.ToString(), NhomCauHinh = "Giới Hạn", MoTa = "Số ký tự tối thiểu cho mỗi chương truyện", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "KichThuocAnhBiaToiDaMB", ThietLap = numKichThuocAnh.Value.ToString(), NhomCauHinh = "Giới Hạn", MoTa = "Dung lượng ảnh bìa tối đa cho phép (MB)", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "KiemDuyetTruocKhiXuatBan", ThietLap = chkKiemDuyetTruoc.Checked ? "true" : "false", NhomCauHinh = "Quy Định", MoTa = "Bắt buộc Admin duyệt truyện mới trước khi hiển thị", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "TuKhoaCam", ThietLap = txtTuKhoaCam.Text.Trim(), NhomCauHinh = "Quy Định", MoTa = "Danh sách từ khóa bị chặn trong nội dung & bình luận", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "NoiDungQuyDinh", ThietLap = txtNoiDungQuyDinh.Text.Trim(), NhomCauHinh = "Quy Định", MoTa = "Quy định chung dành cho tác giả và độc giả", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "TrangThaiHeThong", ThietLap = cboTrangThaiHT.SelectedItem?.ToString() ?? "HoatDong", NhomCauHinh = "Trạng Thái", MoTa = "Trạng thái hoạt động hiện tại: HoatDong / BaoTri / TamNgung", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "ChoPhepDangKy", ThietLap = chkChoPhepDangKy.Checked ? "true" : "false", NhomCauHinh = "Trạng Thái", MoTa = "Cho phép đăng ký tài khoản mới", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "ChoPhepBinhLuan", ThietLap = chkChoPhepBinhLuan.Checked ? "true" : "false", NhomCauHinh = "Trạng Thái", MoTa = "Cho phép bình luận dưới truyện và chương", MaAdminCapNhat = maAdmin },
-                new CauHinhDTO { TenCauHinh = "ThongBaoBaoTri", ThietLap = txtThongBaoBaoTri.Text.Trim(), NhomCauHinh = "Trạng Thái", MoTa = "Thông báo hiển thị khi hệ thống chuyển sang chế độ bảo trì", MaAdminCapNhat = maAdmin }
+                new CauHinhDTO { TenCauHinh = "TenWebsite", ThietLap = txtTenWebsite.Text.Trim(), NhomCauHinh = "Web", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "MoTaWebsite", ThietLap = txtMoTaWebsite.Text.Trim(), NhomCauHinh = "Web", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "EmailLienHe", ThietLap = txtEmailLienHe.Text.Trim(), NhomCauHinh = "Chung", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "SoTruyenMoiTrang", ThietLap = numSoTruyenTrang.Value.ToString(), NhomCauHinh = "Web", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "GioiHanChuongMoiNgay", ThietLap = numGioiHanChuong.Value.ToString(), NhomCauHinh = "Giới Hạn", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "DoDaiToiThieuChuong", ThietLap = numDoDaiToiThieu.Value.ToString(), NhomCauHinh = "Giới Hạn", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "KichThuocAnhBiaToiDaMB", ThietLap = numKichThuocAnh.Value.ToString(), NhomCauHinh = "Giới Hạn", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "KiemDuyetTruocKhiXuatBan", ThietLap = chkKiemDuyetTruoc.Checked ? "true" : "false", NhomCauHinh = "Quy Định", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "TuKhoaCam", ThietLap = txtTuKhoaCam.Text.Trim(), NhomCauHinh = "Quy Định", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "NoiDungQuyDinh", ThietLap = txtNoiDungQuyDinh.Text.Trim(), NhomCauHinh = "Quy Định", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "TrangThaiHeThong", ThietLap = cboTrangThaiHT.SelectedItem?.ToString() ?? "HoatDong", NhomCauHinh = "Trạng Thái", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "ChoPhepDangKy", ThietLap = chkChoPhepDangKy.Checked ? "true" : "false", NhomCauHinh = "Trạng Thái", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "ChoPhepBinhLuan", ThietLap = chkChoPhepBinhLuan.Checked ? "true" : "false", NhomCauHinh = "Trạng Thái", MaAdminCapNhat = maAdmin },
+                new CauHinhDTO { TenCauHinh = "ThongBaoBaoTri", ThietLap = txtThongBaoBaoTri.Text.Trim(), NhomCauHinh = "Trạng Thái", MaAdminCapNhat = maAdmin }
             };
 
             try
             {
                 cauHinhBLL.LuuNhieuCauHinh(items);
                 LoadCauHinh();
-                MessageBox.Show("Đã lưu toàn bộ cấu hình nhanh hệ thống!", "Thành công",
+                MessageBox.Show("Đã lưu toàn bộ cấu hình nhanh vào CSDL!", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -289,26 +285,33 @@ namespace N7_D19_PM3.GUI
 
         private void btnKhoiTaoMacDinh_Click(object? sender, EventArgs e)
         {
-            if (MessageBox.Show("Khôi phục các tham số cấu hình về giá trị mặc định?", "Xác nhận",
+            if (MessageBox.Show("Khôi phục các tham số cấu hình về giá trị mặc định lưu trong CSDL?", "Xác nhận",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
 
-            int maAdmin = GetAdminId(cboAdminNhanh);
+            int? maAdmin = GetAdminId(cboAdminNhanh);
+            if (!maAdmin.HasValue || maAdmin.Value <= 0)
+            {
+                MessageBox.Show("Chưa có tài khoản Admin hoạt động trong CSDL!", "Thiếu Admin",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             try
             {
-                var list = DefaultConfigs.Select(c => new CauHinhDTO
-                {
-                    TenCauHinh = c.TenCauHinh,
-                    ThietLap = c.ThietLap,
-                    NhomCauHinh = c.NhomCauHinh,
-                    MoTa = c.MoTa,
-                    MaAdminCapNhat = maAdmin
-                });
-                cauHinhBLL.LuuNhieuCauHinh(list);
+                int soDong = cauHinhBLL.KhoiPhucMacDinh(maAdmin.Value);
                 LoadCauHinh();
                 SyncQuickSettingsFromTable();
 
-                MessageBox.Show("Đã khôi phục cấu hình mặc định!", "Thành công",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (soDong > 0)
+                {
+                    MessageBox.Show($"Đã khôi phục {soDong} tham số cấu hình từ giá trị mặc định trong CSDL!", "Thành công",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show("Chưa có tham số cấu hình nào khai báo giá trị mặc định (GiaTriMacDinh) trong CSDL!", "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
             }
             catch (Exception ex)
             {
@@ -316,21 +319,21 @@ namespace N7_D19_PM3.GUI
             }
         }
 
-        private CauHinhDTO BuildDetailDto(int maCH = 0) => new()
+        private CauHinhDTO BuildDetailDto(int maCH, int? maAdmin) => new()
         {
             MaCauHinh = maCH,
             TenCauHinh = txtTenCauHinh.Text.Trim(),
             ThietLap = txtThietLap.Text.Trim(),
             NhomCauHinh = cboNhomCauHinh.SelectedItem?.ToString() ?? "Chung",
             MoTa = txtMoTa.Text.Trim(),
-            MaAdminCapNhat = GetAdminId(cboAdminChiTiet)
+            MaAdminCapNhat = maAdmin
         };
 
         private void btnThem_Click(object? sender, EventArgs e)
         {
             try
             {
-                if (cauHinhBLL.ThemCauHinh(BuildDetailDto(), out string thongBao))
+                if (cauHinhBLL.ThemCauHinh(BuildDetailDto(0, GetAdminId(cboAdminChiTiet)), out string thongBao))
                 {
                     LoadCauHinh();
                     SyncQuickSettingsFromTable();
@@ -358,7 +361,7 @@ namespace N7_D19_PM3.GUI
 
             try
             {
-                if (cauHinhBLL.CapNhatCauHinh(BuildDetailDto(maCH), out string thongBao))
+                if (cauHinhBLL.CapNhatCauHinh(BuildDetailDto(maCH, GetAdminId(cboAdminChiTiet)), out string thongBao))
                 {
                     LoadCauHinh();
                     SyncQuickSettingsFromTable();
@@ -391,6 +394,7 @@ namespace N7_D19_PM3.GUI
                 if (cauHinhBLL.XoaCauHinh(maCH))
                 {
                     LoadCauHinh();
+                    SyncQuickSettingsFromTable();
                     ClearDetailInputs();
                     MessageBox.Show("Đã xóa cấu hình!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }

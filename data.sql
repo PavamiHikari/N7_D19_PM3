@@ -186,11 +186,12 @@ CREATE TABLE ViPham
 (
     MaBaoCao INT IDENTITY(1, 1) NOT NULL,
     MaNguoiBaoCao INT NOT NULL,
-    LoaiDoiTuong VARCHAR(20) NOT NULL, -- Truyen / Tap / Chuong / NguoiDung / BinhLuan
+    LoaiDoiTuong VARCHAR(20) NOT NULL, -- Truyen / Tap / Chuong / NguoiDung / TacGia / BinhLuan
     MaTruyen INT NULL,
     MaTap INT NULL,
     MaChuong INT NULL,
     MaTaiKhoanBiBaoCao INT NULL,
+    MaTacGia INT NULL,
     MaBinhLuan INT NULL,
     LiDo NVARCHAR(1000) NOT NULL,
     TrangThai VARCHAR(20) NOT NULL CONSTRAINT DF_BaoCaoViPham_TrangThai DEFAULT 'ChoXuLy', -- ChoXuLy / DangXuLy / DaXuLy / TuChoi
@@ -205,21 +206,24 @@ CREATE TABLE ViPham
     CONSTRAINT FK_BaoCao_Tap FOREIGN KEY (MaTap) REFERENCES Tap(MaTap),
     CONSTRAINT FK_BaoCao_Chuong FOREIGN KEY (MaChuong) REFERENCES Chuong(MaChuong),
     CONSTRAINT FK_BaoCao_TaiKhoanBiBaoCao FOREIGN KEY (MaTaiKhoanBiBaoCao) REFERENCES NguoiDung(MaNguoiDung),
+    CONSTRAINT FK_BaoCao_TacGia FOREIGN KEY (MaTacGia) REFERENCES TacGia(MaTacGia),
     CONSTRAINT FK_BaoCao_BinhLuan FOREIGN KEY (MaBinhLuan) REFERENCES BinhLuan(MaBinhLuan),
     CONSTRAINT FK_BaoCao_AdminXuLy FOREIGN KEY (MaAdminXuLy) REFERENCES NguoiDung(MaNguoiDung),
-    CONSTRAINT CK_BaoCao_LoaiDoiTuong CHECK (LoaiDoiTuong IN ('Truyen', 'Tap', 'Chuong', 'NguoiDung', 'BinhLuan')),
+    CONSTRAINT CK_BaoCao_LoaiDoiTuong CHECK (LoaiDoiTuong IN ('Truyen', 'Tap', 'Chuong', 'NguoiDung', 'TacGia', 'BinhLuan')),
     CONSTRAINT CK_BaoCao_TrangThai CHECK (TrangThai IN ('ChoXuLy', 'DangXuLy', 'DaXuLy', 'TuChoi')),
     CONSTRAINT CK_BaoCao_DoiTuong CHECK
     (
-        (LoaiDoiTuong = 'Truyen' AND MaTruyen IS NOT NULL AND MaTap IS NULL AND MaChuong IS NULL AND MaTaiKhoanBiBaoCao IS NULL AND MaBinhLuan IS NULL)
+        (LoaiDoiTuong = 'Truyen' AND MaTruyen IS NOT NULL AND MaTap IS NULL AND MaChuong IS NULL AND MaTaiKhoanBiBaoCao IS NULL AND MaTacGia IS NULL AND MaBinhLuan IS NULL)
         OR
-        (LoaiDoiTuong = 'Tap' AND MaTruyen IS NULL AND MaTap IS NOT NULL AND MaChuong IS NULL AND MaTaiKhoanBiBaoCao IS NULL AND MaBinhLuan IS NULL)
+        (LoaiDoiTuong = 'Tap' AND MaTruyen IS NULL AND MaTap IS NOT NULL AND MaChuong IS NULL AND MaTaiKhoanBiBaoCao IS NULL AND MaTacGia IS NULL AND MaBinhLuan IS NULL)
         OR
-        (LoaiDoiTuong = 'Chuong' AND MaTruyen IS NULL AND MaTap IS NULL AND MaChuong IS NOT NULL AND MaTaiKhoanBiBaoCao IS NULL AND MaBinhLuan IS NULL)
+        (LoaiDoiTuong = 'Chuong' AND MaTruyen IS NULL AND MaTap IS NULL AND MaChuong IS NOT NULL AND MaTaiKhoanBiBaoCao IS NULL AND MaTacGia IS NULL AND MaBinhLuan IS NULL)
         OR
-        (LoaiDoiTuong = 'NguoiDung' AND MaTruyen IS NULL AND MaTap IS NULL AND MaChuong IS NULL AND MaTaiKhoanBiBaoCao IS NOT NULL AND MaBinhLuan IS NULL)
+        (LoaiDoiTuong = 'NguoiDung' AND MaTruyen IS NULL AND MaTap IS NULL AND MaChuong IS NULL AND MaTaiKhoanBiBaoCao IS NOT NULL AND MaTacGia IS NULL AND MaBinhLuan IS NULL)
         OR
-        (LoaiDoiTuong = 'BinhLuan' AND MaTruyen IS NULL AND MaTap IS NULL AND MaChuong IS NULL AND MaTaiKhoanBiBaoCao IS NULL AND MaBinhLuan IS NOT NULL)
+        (LoaiDoiTuong = 'TacGia' AND MaTruyen IS NULL AND MaTap IS NULL AND MaChuong IS NULL AND MaTaiKhoanBiBaoCao IS NULL AND MaTacGia IS NOT NULL AND MaBinhLuan IS NULL)
+        OR
+        (LoaiDoiTuong = 'BinhLuan' AND MaTruyen IS NULL AND MaTap IS NULL AND MaChuong IS NULL AND MaTaiKhoanBiBaoCao IS NULL AND MaTacGia IS NULL AND MaBinhLuan IS NOT NULL)
     )
 );
 GO
@@ -228,7 +232,7 @@ CREATE TABLE Banner
 (
     MaBanner INT IDENTITY(1, 1) NOT NULL,
     TieuDe NVARCHAR(200) NOT NULL,
-    HinhAnh VARCHAR(500) NOT NULL,  -- Có thể lấy link trực tiếp ảnh mạng, tự do 5án9 tạ0
+    HinhAnh NVARCHAR(500) NOT NULL, -- Hỗ trợ cả URL lẫn đường dẫn tệp Unicode trên máy
     ViTriHienThi VARCHAR(50) NOT NULL CONSTRAINT DF_Banner_ViTri DEFAULT 'TrangChu',
     ThuTuHienThi INT NOT NULL CONSTRAINT DF_Banner_ThuTu DEFAULT 0,
     NgayBatDau DATETIME NULL,
@@ -289,6 +293,7 @@ CREATE TABLE CauHinh
     MaCauHinh INT IDENTITY(1, 1) NOT NULL,
     TenCauHinh NVARCHAR(100) NOT NULL,
     ThietLap NVARCHAR(MAX) NULL,
+    GiaTriMacDinh NVARCHAR(MAX) NULL,
     NhomCauHinh NVARCHAR(50) NOT NULL CONSTRAINT DF_CauHinh_Nhom DEFAULT N'Chung',  -- Phân loại cấu hình
     MoTa NVARCHAR(500) NULL,
     MaAdminCapNhat INT NULL,

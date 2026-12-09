@@ -1,3 +1,6 @@
+using N7_D19_PM3.BLL;
+using N7_D19_PM3.GUI;
+
 namespace N7_D19_PM3
 {
     internal static class Program
@@ -11,7 +14,8 @@ namespace N7_D19_PM3
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            AdminSession.DangXuat();
+            Application.Run(new frmMain());
         }
     }
 }

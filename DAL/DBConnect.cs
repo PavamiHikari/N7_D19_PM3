@@ -6,7 +6,7 @@ namespace N7_D19_PM3.DAL
     public class DBConnect
     {
         private static readonly string connectionString =
-            @"Data Source=.\SQLEXPRESS;Initial Catalog=DGTT_Data;Integrated Security=True;TrustServerCertificate=True";
+            @"Data Source=SCHALE-PC;Initial Catalog=DGTT_Data;Integrated Security=True;Persist Security Info=False;Pooling=False;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True;Command Timeout=0";
 
         public static string ConnectionString => connectionString;
 

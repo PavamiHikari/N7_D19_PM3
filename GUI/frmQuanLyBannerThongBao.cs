@@ -97,11 +97,6 @@ namespace N7_D19_PM3.GUI
                 });
             }
 
-            if (admins.Count == 0)
-            {
-                admins.Add(new AdminItem { MaNguoiDung = 1, TenHienThi = "1 - Quản trị viên (admin)" });
-            }
-
             cboBannerAdmin.Items.Clear();
             cboThongBaoAdmin.Items.Clear();
             foreach (var a in admins)
@@ -320,9 +315,9 @@ namespace N7_D19_PM3.GUI
             }
         }
 
-        private int GetSelectedAdminId(ComboBox combo)
+        private int? GetSelectedAdminId(ComboBox combo)
         {
-            return combo.SelectedItem is AdminItem item ? item.MaNguoiDung : (maAdminMacDinh ?? 1);
+            return combo.SelectedItem is AdminItem item ? item.MaNguoiDung : maAdminMacDinh;
         }
 
         private void btnChonAnh_Click(object? sender, EventArgs e)
@@ -368,7 +363,7 @@ namespace N7_D19_PM3.GUI
             }
         }
 
-        private BannerDTO BuildBannerDto(int maBanner = 0) => new()
+        private BannerDTO BuildBannerDto(int maBanner, int maAdmin) => new()
         {
             MaBanner = maBanner,
             TieuDe = txtBannerTieuDe.Text.Trim(),
@@ -378,14 +373,22 @@ namespace N7_D19_PM3.GUI
             NgayBatDau = dtpBannerBatDau.Checked ? dtpBannerBatDau.Value : null,
             NgayKetThuc = dtpBannerKetThuc.Checked ? dtpBannerKetThuc.Value : null,
             TrangThai = chkBannerTrangThai.Checked,
-            MaAdminTao = GetSelectedAdminId(cboBannerAdmin)
+            MaAdminTao = maAdmin
         };
 
         private void btnBannerThem_Click(object? sender, EventArgs e)
         {
+            int? maAdmin = GetSelectedAdminId(cboBannerAdmin);
+            if (!maAdmin.HasValue || maAdmin.Value <= 0)
+            {
+                MessageBox.Show("Chưa có tài khoản Admin hoạt động trong CSDL để tạo Banner!", "Thiếu Admin",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             try
             {
-                if (bannerBLL.ThemBanner(BuildBannerDto(), out string thongBao))
+                if (bannerBLL.ThemBanner(BuildBannerDto(0, maAdmin.Value), out string thongBao))
                 {
                     LoadBanners();
                     ClearBannerInputs();
@@ -410,9 +413,10 @@ namespace N7_D19_PM3.GUI
                 return;
             }
 
+            int maAdmin = GetSelectedAdminId(cboBannerAdmin) ?? 0;
             try
             {
-                if (bannerBLL.CapNhatBanner(BuildBannerDto(maBanner), out string thongBao))
+                if (bannerBLL.CapNhatBanner(BuildBannerDto(maBanner, maAdmin), out string thongBao))
                 {
                     LoadBanners();
                     MessageBox.Show(thongBao, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -491,22 +495,30 @@ namespace N7_D19_PM3.GUI
             txtBannerTieuDe.Focus();
         }
 
-        private ThongBaoDTO BuildThongBaoDto(int maTB = 0) => new()
+        private ThongBaoDTO BuildThongBaoDto(int maTB, int maAdmin) => new()
         {
             MaThongBao = maTB,
             TieuDe = txtThongBaoTieuDe.Text.Trim(),
             NoiDung = txtThongBaoNoiDung.Text.Trim(),
             LoaiThongBao = cboThongBaoLoai.SelectedItem?.ToString() ?? "HeThong",
             HienThiTrangChu = chkThongBaoTrangChu.Checked,
-            MaAdminTao = GetSelectedAdminId(cboThongBaoAdmin),
+            MaAdminTao = maAdmin,
             NgayHetHan = dtpThongBaoHetHan.Checked ? dtpThongBaoHetHan.Value : null
         };
 
         private void btnThongBaoThem_Click(object? sender, EventArgs e)
         {
+            int? maAdmin = GetSelectedAdminId(cboThongBaoAdmin);
+            if (!maAdmin.HasValue || maAdmin.Value <= 0)
+            {
+                MessageBox.Show("Chưa có tài khoản Admin hoạt động trong CSDL để tạo Thông báo!", "Thiếu Admin",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             try
             {
-                if (thongBaoBLL.ThemThongBao(BuildThongBaoDto(), out string thongBao))
+                if (thongBaoBLL.ThemThongBao(BuildThongBaoDto(0, maAdmin.Value), out string thongBao))
                 {
                     LoadThongBao();
                     ClearThongBaoInputs();
@@ -531,9 +543,10 @@ namespace N7_D19_PM3.GUI
                 return;
             }
 
+            int maAdmin = GetSelectedAdminId(cboThongBaoAdmin) ?? 0;
             try
             {
-                if (thongBaoBLL.CapNhatThongBao(BuildThongBaoDto(maTB), out string thongBao))
+                if (thongBaoBLL.CapNhatThongBao(BuildThongBaoDto(maTB, maAdmin), out string thongBao))
                 {
                     LoadThongBao();
                     MessageBox.Show(thongBao, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);

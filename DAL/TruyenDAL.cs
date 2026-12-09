@@ -68,6 +68,7 @@ namespace N7_D19_PM3.DAL
                         string sqlDonDuLieu = @"
                             DELETE FROM ViPham 
                             WHERE MaTruyen = @MaTruyen 
+                               OR MaTap IN (SELECT MaTap FROM Tap WHERE MaTruyen = @MaTruyen)
                                OR MaChuong IN (SELECT MaChuong FROM Chuong WHERE MaTruyen = @MaTruyen)
                                OR MaBinhLuan IN (SELECT MaBinhLuan FROM BinhLuan WHERE MaTruyen = @MaTruyen);
 
@@ -76,12 +77,14 @@ namespace N7_D19_PM3.DAL
                             DELETE FROM Truyen_TheLoai WHERE MaTruyen = @MaTruyen;
                             DELETE FROM KiemDuyetTruyen WHERE MaTruyen = @MaTruyen;
                             DELETE FROM Chuong WHERE MaTruyen = @MaTruyen;
-                            DELETE FROM Truyen WHERE MaTruyen = @MaTruyen;";
+                            DELETE FROM Tap WHERE MaTruyen = @MaTruyen;
+                            DELETE FROM Truyen WHERE MaTruyen = @MaTruyen;
+                            SELECT @@ROWCOUNT;";
 
                         using (SqlCommand cauLenh = new SqlCommand(sqlDonDuLieu, ketNoi, giaoDich))
                         {
                             cauLenh.Parameters.AddWithValue("@MaTruyen", maTruyen);
-                            int soDongTruyenBiXoa = cauLenh.ExecuteNonQuery();
+                            int soDongTruyenBiXoa = Convert.ToInt32(cauLenh.ExecuteScalar());
 
                             giaoDich.Commit();
                             return soDongTruyenBiXoa > 0;

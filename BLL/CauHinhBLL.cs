@@ -15,6 +15,8 @@ namespace N7_D19_PM3.BLL
 
         public DataTable LayDanhSachCauHinh() => dal.LayDanhSachCauHinh();
 
+        public int KhoiPhucMacDinh(int maAdmin) => maAdmin > 0 ? dal.KhoiPhucMacDinh(maAdmin) : 0;
+
         public void LuuNhieuCauHinh(IEnumerable<CauHinhDTO> items)
         {
             foreach (var item in items)
