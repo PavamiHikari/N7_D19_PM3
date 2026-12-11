@@ -3,40 +3,8 @@
   "WorkspaceRootPath": "E:\\Learn\\.NET programing\\N7_D19_PM3\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\bll\\nguoidungbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:bll\\nguoidungbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\gui\\frmdocgia.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:gui\\frmdocgia.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\gui\\frmdocgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:gui\\frmdocgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\demo_data.sql||{3B902123-F8A7-4915-9F01-361F908088D0}",
-      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:demo_data.sql||{3B902123-F8A7-4915-9F01-361F908088D0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\data.sql||{3B902123-F8A7-4915-9F01-361F908088D0}",
-      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:data.sql||{3B902123-F8A7-4915-9F01-361F908088D0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\n7_d19_pm3.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:n7_d19_pm3.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\gui\\frmtacgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:gui\\frmtacgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\gui\\frmquanlybannerthongbao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:gui\\frmquanlybannerthongbao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\gui\\frmkiemduyettruyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:gui\\frmkiemduyettruyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|e:\\learn\\.net programing\\n7_d19_pm3\\dal\\dangnhapdal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD092348-EF75-9B61-B2C6-9816CD8AC822}|N7_D19_PM3.csproj|solutionrelative:dal\\dangnhapdal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -63,114 +31,15 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "NguoiDungBLL.cs",
-              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\BLL\\NguoiDungBLL.cs",
-              "RelativeDocumentMoniker": "BLL\\NguoiDungBLL.cs",
-              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\BLL\\NguoiDungBLL.cs",
-              "RelativeToolTip": "BLL\\NguoiDungBLL.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA6AAAAAAAAAA==",
+              "Title": "DangNhapDAL.cs",
+              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\DAL\\DangNhapDAL.cs",
+              "RelativeDocumentMoniker": "DAL\\DangNhapDAL.cs",
+              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\DAL\\DangNhapDAL.cs*",
+              "RelativeToolTip": "DAL\\DangNhapDAL.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T08:23:50.659Z",
+              "WhenOpened": "2026-12-11T08:46:24.956Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "frmDocGia.Designer.cs",
-              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmDocGia.Designer.cs",
-              "RelativeDocumentMoniker": "GUI\\frmDocGia.Designer.cs",
-              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmDocGia.Designer.cs",
-              "RelativeToolTip": "GUI\\frmDocGia.Designer.cs",
-              "ViewState": "AgIAAJQBAAAAAAAAAAAawJUBAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T08:23:29.798Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "demo_data.sql",
-              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\demo_data.sql",
-              "RelativeDocumentMoniker": "demo_data.sql",
-              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\demo_data.sql",
-              "RelativeToolTip": "demo_data.sql",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
-              "WhenOpened": "2026-12-09T09:34:33.829Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "frmTacGia.cs",
-              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmTacGia.cs",
-              "RelativeDocumentMoniker": "GUI\\frmTacGia.cs",
-              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmTacGia.cs",
-              "RelativeToolTip": "GUI\\frmTacGia.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T09:34:33.18Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "frmQuanLyBannerThongBao.cs",
-              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmQuanLyBannerThongBao.cs",
-              "RelativeDocumentMoniker": "GUI\\frmQuanLyBannerThongBao.cs",
-              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmQuanLyBannerThongBao.cs",
-              "RelativeToolTip": "GUI\\frmQuanLyBannerThongBao.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T09:34:33.109Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "frmKiemDuyetTruyen.cs",
-              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmKiemDuyetTruyen.cs",
-              "RelativeDocumentMoniker": "GUI\\frmKiemDuyetTruyen.cs",
-              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmKiemDuyetTruyen.cs",
-              "RelativeToolTip": "GUI\\frmKiemDuyetTruyen.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T09:34:32.944Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "frmDocGia.cs",
-              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmDocGia.cs",
-              "RelativeDocumentMoniker": "GUI\\frmDocGia.cs",
-              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\GUI\\frmDocGia.cs",
-              "RelativeToolTip": "GUI\\frmDocGia.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAuwA0AAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T09:34:32.758Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "N7_D19_PM3.csproj",
-              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\N7_D19_PM3.csproj",
-              "RelativeDocumentMoniker": "N7_D19_PM3.csproj",
-              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\N7_D19_PM3.csproj",
-              "RelativeToolTip": "N7_D19_PM3.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-12-09T09:34:33.663Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "data.sql",
-              "DocumentMoniker": "E:\\Learn\\.NET programing\\N7_D19_PM3\\data.sql",
-              "RelativeDocumentMoniker": "data.sql",
-              "ToolTip": "E:\\Learn\\.NET programing\\N7_D19_PM3\\data.sql",
-              "RelativeToolTip": "data.sql",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
-              "WhenOpened": "2026-12-09T09:34:33.759Z"
             }
           ]
         }
