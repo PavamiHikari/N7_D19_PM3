@@ -5,22 +5,28 @@ using N7_D19_PM3.DTO;
 
 namespace N7_D19_PM3.DAL
 {
-    public class TacGiaDAL
+    public class NguoiDungDAL
     {
-        public DataTable GetAllTacGia(string keyword = "")
+        public DataTable GetDocGiaByTrangThai(string trangThai, string keyword = "")
         {
             string kw = (keyword ?? string.Empty).Trim();
 
             string query = @"
-                SELECT tg.MaTacGia, tg.MaNguoiDung, nd.TenDangNhap, tg.ButDanh, 
-                       tg.GioiThieu, tg.AnhDaiDien, tg.TrangThai, tg.NgayTao
-                FROM TacGia tg
-                LEFT JOIN NguoiDung nd ON tg.MaNguoiDung = nd.MaNguoiDung
-                WHERE (@Keyword = N'' OR tg.ButDanh LIKE @SearchPattern OR CAST(tg.MaTacGia AS NVARCHAR(20)) = @Keyword)
-                ORDER BY tg.MaTacGia DESC";
+                SELECT nd.MaNguoiDung, nd.TenDangNhap, nd.MatKhau, nd.TenNguoiDung, 
+                       nd.AnhDaiDien, vt.TenVaiTro, nd.TrangThai, nd.NgayTao, nd.LanDangNhapCuoi
+                FROM NguoiDung nd
+                INNER JOIN VaiTro vt ON nd.MaVaiTro = vt.MaVaiTro
+                WHERE vt.TenVaiTro IN (N'DocGia', N'Admin')
+                  AND nd.TrangThai = @TrangThai
+                  AND (@Keyword = N'' 
+                       OR nd.TenDangNhap LIKE @SearchPattern 
+                       OR nd.TenNguoiDung LIKE @SearchPattern 
+                       OR CAST(nd.MaNguoiDung AS NVARCHAR(20)) = @Keyword)
+                ORDER BY nd.MaNguoiDung DESC";
 
             SqlParameter[] parameters =
             {
+                new SqlParameter("@TrangThai", SqlDbType.VarChar, 20) { Value = trangThai },
                 new SqlParameter("@Keyword", SqlDbType.NVarChar, 100) { Value = kw },
                 new SqlParameter("@SearchPattern", SqlDbType.NVarChar, 102) { Value = "%" + kw + "%" }
             };
@@ -28,114 +34,91 @@ namespace N7_D19_PM3.DAL
             return DBConnect.ExecuteQuery(query, parameters);
         }
 
-        public DataTable GetTaiKhoanTacGiaKhaDung(int? currentMaNguoiDung = null)
+        public string GetTenVaiTroByMaNguoiDung(int maNguoiDung)
         {
             string query = @"
-                SELECT nd.MaNguoiDung, (nd.TenDangNhap + N' - ' + nd.TenNguoiDung) AS HienThi
+                SELECT vt.TenVaiTro
                 FROM NguoiDung nd
                 INNER JOIN VaiTro vt ON nd.MaVaiTro = vt.MaVaiTro
-                WHERE vt.TenVaiTro = N'TacGia'
-                  AND (nd.MaNguoiDung NOT IN (SELECT MaNguoiDung FROM TacGia WHERE MaNguoiDung IS NOT NULL)
-                       OR (@CurrentMaND IS NOT NULL AND nd.MaNguoiDung = @CurrentMaND))";
+                WHERE nd.MaNguoiDung = @MaNguoiDung";
 
             SqlParameter[] parameters =
             {
-                new SqlParameter("@CurrentMaND", SqlDbType.Int)
-                {
-                    Value = currentMaNguoiDung.HasValue ? (object)currentMaNguoiDung.Value : DBNull.Value
-                }
+                new SqlParameter("@MaNguoiDung", SqlDbType.Int) { Value = maNguoiDung }
             };
 
-            return DBConnect.ExecuteQuery(query, parameters);
+            object result = DBConnect.ExecuteScalar(query, parameters);
+            return result?.ToString() ?? string.Empty;
         }
 
-        public bool IsButDanhExists(string butDanh, int excludeMaTacGia = 0)
+        public bool IsTenDangNhapExists(string tenDangNhap, int excludeMaNguoiDung = 0)
         {
             string query = @"
-                SELECT COUNT(1) FROM TacGia 
-                WHERE ButDanh = @ButDanh AND MaTacGia <> @ExcludeMaTacGia";
+                SELECT COUNT(1) FROM NguoiDung
+                WHERE TenDangNhap = @TenDangNhap AND MaNguoiDung <> @ExcludeMaNguoiDung";
 
             SqlParameter[] parameters =
             {
-                new SqlParameter("@ButDanh", SqlDbType.NVarChar, 100) { Value = (butDanh ?? string.Empty).Trim() },
-                new SqlParameter("@ExcludeMaTacGia", SqlDbType.Int) { Value = excludeMaTacGia }
+                new SqlParameter("@TenDangNhap", SqlDbType.VarChar, 50) { Value = (tenDangNhap ?? string.Empty).Trim() },
+                new SqlParameter("@ExcludeMaNguoiDung", SqlDbType.Int) { Value = excludeMaNguoiDung }
             };
 
             return Convert.ToInt32(DBConnect.ExecuteScalar(query, parameters)) > 0;
         }
 
-        public bool InsertTacGia(TacGiaDTO tg)
+        public bool UpdateNguoiDung(NguoiDungDTO nd)
         {
             string query = @"
-                INSERT INTO TacGia (MaNguoiDung, ButDanh, GioiThieu, AnhDaiDien, TrangThai)
-                VALUES (@MaNguoiDung, @ButDanh, @GioiThieu, @AnhDaiDien, @TrangThai)";
+                UPDATE NguoiDung
+                SET TenDangNhap = @TenDangNhap,
+                    TenNguoiDung = @TenNguoiDung,
+                    MatKhau = @MatKhau,
+                    AnhDaiDien = @AnhDaiDien
+                WHERE MaNguoiDung = @MaNguoiDung
+                  AND MaVaiTro IN (SELECT MaVaiTro FROM VaiTro WHERE TenVaiTro IN (N'DocGia', N'Admin'))";
 
             SqlParameter[] parameters =
             {
-                new SqlParameter("@MaNguoiDung", SqlDbType.Int)
-                {
-                    Value = tg.MaNguoiDung.HasValue ? (object)tg.MaNguoiDung.Value : DBNull.Value
-                },
-                new SqlParameter("@ButDanh", SqlDbType.NVarChar, 100) { Value = (tg.ButDanh ?? string.Empty).Trim() },
-                new SqlParameter("@GioiThieu", SqlDbType.NVarChar, -1)
-                {
-                    Value = string.IsNullOrWhiteSpace(tg.GioiThieu) ? (object)DBNull.Value : tg.GioiThieu.Trim()
-                },
+                new SqlParameter("@TenDangNhap", SqlDbType.VarChar, 50) { Value = (nd.TenDangNhap ?? string.Empty).Trim() },
+                new SqlParameter("@TenNguoiDung", SqlDbType.NVarChar, 100) { Value = (nd.TenNguoiDung ?? string.Empty).Trim() },
+                new SqlParameter("@MatKhau", SqlDbType.VarChar, 50) { Value = nd.MatKhau },
                 new SqlParameter("@AnhDaiDien", SqlDbType.NVarChar, 500)
                 {
-                    Value = string.IsNullOrWhiteSpace(tg.AnhDaiDien) ? (object)DBNull.Value : tg.AnhDaiDien.Trim()
+                    Value = string.IsNullOrWhiteSpace(nd.AnhDaiDien) ? (object)DBNull.Value : nd.AnhDaiDien.Trim()
                 },
-                new SqlParameter("@TrangThai", SqlDbType.VarChar, 20)
-                {
-                    Value = string.IsNullOrWhiteSpace(tg.TrangThai) ? "HoatDong" : tg.TrangThai.Trim()
-                }
+                new SqlParameter("@MaNguoiDung", SqlDbType.Int) { Value = nd.MaNguoiDung }
             };
 
             return DBConnect.ExecuteNonQuery(query, parameters) > 0;
         }
 
-        public bool UpdateTacGia(TacGiaDTO tg)
+        public bool UpdateTrangThai(int maNguoiDung, string trangThaiMoi)
         {
             string query = @"
-                UPDATE TacGia
-                SET MaNguoiDung = @MaNguoiDung,
-                    ButDanh = @ButDanh,
-                    GioiThieu = @GioiThieu,
-                    AnhDaiDien = @AnhDaiDien,
-                    TrangThai = @TrangThai
-                WHERE MaTacGia = @MaTacGia";
+                UPDATE NguoiDung
+                SET TrangThai = @TrangThai
+                WHERE MaNguoiDung = @MaNguoiDung
+                  AND MaVaiTro = (SELECT MaVaiTro FROM VaiTro WHERE TenVaiTro = N'DocGia')";
 
             SqlParameter[] parameters =
             {
-                new SqlParameter("@MaNguoiDung", SqlDbType.Int)
-                {
-                    Value = tg.MaNguoiDung.HasValue ? (object)tg.MaNguoiDung.Value : DBNull.Value
-                },
-                new SqlParameter("@ButDanh", SqlDbType.NVarChar, 100) { Value = (tg.ButDanh ?? string.Empty).Trim() },
-                new SqlParameter("@GioiThieu", SqlDbType.NVarChar, -1)
-                {
-                    Value = string.IsNullOrWhiteSpace(tg.GioiThieu) ? (object)DBNull.Value : tg.GioiThieu.Trim()
-                },
-                new SqlParameter("@AnhDaiDien", SqlDbType.NVarChar, 500)
-                {
-                    Value = string.IsNullOrWhiteSpace(tg.AnhDaiDien) ? (object)DBNull.Value : tg.AnhDaiDien.Trim()
-                },
-                new SqlParameter("@TrangThai", SqlDbType.VarChar, 20)
-                {
-                    Value = string.IsNullOrWhiteSpace(tg.TrangThai) ? "HoatDong" : tg.TrangThai.Trim()
-                },
-                new SqlParameter("@MaTacGia", SqlDbType.Int) { Value = tg.MaTacGia }
+                new SqlParameter("@TrangThai", SqlDbType.VarChar, 20) { Value = trangThaiMoi },
+                new SqlParameter("@MaNguoiDung", SqlDbType.Int) { Value = maNguoiDung }
             };
 
             return DBConnect.ExecuteNonQuery(query, parameters) > 0;
         }
 
-        public bool DeleteTacGia(int maTacGia)
+        public bool DeleteNguoiDung(int maNguoiDung)
         {
-            string query = "DELETE FROM TacGia WHERE MaTacGia = @MaTacGia";
+            string query = @"
+                DELETE FROM NguoiDung 
+                WHERE MaNguoiDung = @MaNguoiDung
+                  AND MaVaiTro = (SELECT MaVaiTro FROM VaiTro WHERE TenVaiTro = N'DocGia')";
+
             SqlParameter[] parameters =
             {
-                new SqlParameter("@MaTacGia", SqlDbType.Int) { Value = maTacGia }
+                new SqlParameter("@MaNguoiDung", SqlDbType.Int) { Value = maNguoiDung }
             };
 
             return DBConnect.ExecuteNonQuery(query, parameters) > 0;
