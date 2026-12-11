@@ -21,47 +21,20 @@ namespace N7_D19_PM3.BLL
             return dal.GetDocGiaByTrangThai("BiKhoa", keyword);
         }
 
-        // Kiểm tra quyền khi Khóa / Mở khóa / Xóa (Chỉ áp dụng cho DocGia, cấm đụng vào Admin)
-        private string KiemTraQuyenKhoaXoa(int maNguoiDung, int currentAdminId = 0)
+        private string KiemTraQuyenTacDongDocGia(int maNguoiDung, int currentAdminId = 0)
         {
             if (maNguoiDung <= 0)
-                return "Vui lòng chọn tài khoản trên bảng!";
+                return "Vui lòng chọn độc giả trên bảng!";
 
             if (currentAdminId > 0 && maNguoiDung == currentAdminId)
-                return "Không thể tự khóa hoặc xóa chính tài khoản đang đăng nhập!";
+                return "Không thể tự thao tác khóa hoặc xóa chính tài khoản đang đăng nhập!";
 
             string vaiTro = dal.GetTenVaiTroByMaNguoiDung(maNguoiDung);
             if (string.IsNullOrEmpty(vaiTro))
                 return "Không tìm thấy tài khoản trong hệ thống!";
 
-            if (vaiTro.Equals("Admin", StringComparison.OrdinalIgnoreCase))
-                return "Không được phép khóa hoặc xóa tài khoản Admin!";
-
             if (!vaiTro.Equals("DocGia", StringComparison.OrdinalIgnoreCase))
-                return $"Không được phép thao tác lên vai trò [{vaiTro}] tại màn hình này!";
-
-            return "OK";
-        }
-
-        // Kiểm tra quyền khi Cập nhật thông tin (Cho phép DocGia và chính Admin đang đăng nhập)
-        private string KiemTraQuyenSua(int maNguoiDung, int currentAdminId = 0)
-        {
-            if (maNguoiDung <= 0)
-                return "Vui lòng chọn tài khoản cần sửa trên bảng!";
-
-            string vaiTro = dal.GetTenVaiTroByMaNguoiDung(maNguoiDung);
-            if (string.IsNullOrEmpty(vaiTro))
-                return "Không tìm thấy tài khoản trong hệ thống!";
-
-            if (vaiTro.Equals("Admin", StringComparison.OrdinalIgnoreCase))
-            {
-                if (currentAdminId > 0 && maNguoiDung != currentAdminId)
-                    return "Không được phép chỉnh sửa thông tin của tài khoản Admin khác!";
-                return "OK";
-            }
-
-            if (!vaiTro.Equals("DocGia", StringComparison.OrdinalIgnoreCase))
-                return $"Không được phép chỉnh sửa vai trò [{vaiTro}] tại màn hình này!";
+                return $"Không được phép thao tác lên tài khoản có vai trò [{vaiTro}] tại màn hình Quản lý Độc giả!";
 
             return "OK";
         }
@@ -69,9 +42,9 @@ namespace N7_D19_PM3.BLL
         public string SuaDocGia(NguoiDungDTO nd, int currentAdminId = 0)
         {
             if (nd == null)
-                return "Vui lòng chọn tài khoản cần sửa trên bảng!";
+                return "Vui lòng chọn độc giả cần sửa trên bảng!";
 
-            string checkQuyen = KiemTraQuyenSua(nd.MaNguoiDung, currentAdminId);
+            string checkQuyen = KiemTraQuyenTacDongDocGia(nd.MaNguoiDung, currentAdminId);
             if (checkQuyen != "OK")
                 return checkQuyen;
 
@@ -91,7 +64,7 @@ namespace N7_D19_PM3.BLL
                 return "Tên người dùng không được để trống!";
 
             if (nd.TenNguoiDung.Trim().Length > 100)
-                return "Tên người dùng không được vượt quá 100 ký tự!";
+                return "Tên độc giả không được vượt quá 100 ký tự!";
 
             if (string.IsNullOrWhiteSpace(nd.MatKhau) || nd.MatKhau.Length < 4)
                 return "Mật khẩu phải có ít nhất 4 ký tự!";
@@ -110,7 +83,7 @@ namespace N7_D19_PM3.BLL
                 if (dal.IsTenDangNhapExists(tenDangNhap, nd.MaNguoiDung))
                     return "Tên đăng nhập này đã tồn tại trong hệ thống!";
 
-                return dal.UpdateNguoiDung(nd) ? "OK" : "Cập nhật thông tin thất bại!";
+                return dal.UpdateNguoiDung(nd) ? "OK" : "Cập nhật thông tin độc giả thất bại!";
             }
             catch (SqlException ex) when (ex.Number == 2601 || ex.Number == 2627)
             {
@@ -124,7 +97,7 @@ namespace N7_D19_PM3.BLL
 
         public string KhoaTaiKhoan(int maNguoiDung, int currentAdminId = 0)
         {
-            string checkQuyen = KiemTraQuyenKhoaXoa(maNguoiDung, currentAdminId);
+            string checkQuyen = KiemTraQuyenTacDongDocGia(maNguoiDung, currentAdminId);
             if (checkQuyen != "OK")
                 return checkQuyen;
 
@@ -140,7 +113,7 @@ namespace N7_D19_PM3.BLL
 
         public string MoKhoaTaiKhoan(int maNguoiDung, int currentAdminId = 0)
         {
-            string checkQuyen = KiemTraQuyenKhoaXoa(maNguoiDung, currentAdminId);
+            string checkQuyen = KiemTraQuyenTacDongDocGia(maNguoiDung, currentAdminId);
             if (checkQuyen != "OK")
                 return checkQuyen;
 
@@ -156,13 +129,13 @@ namespace N7_D19_PM3.BLL
 
         public string XoaDocGia(int maNguoiDung, int currentAdminId = 0)
         {
-            string checkQuyen = KiemTraQuyenKhoaXoa(maNguoiDung, currentAdminId);
+            string checkQuyen = KiemTraQuyenTacDongDocGia(maNguoiDung, currentAdminId);
             if (checkQuyen != "OK")
                 return checkQuyen;
 
             try
             {
-                return dal.DeleteNguoiDung(maNguoiDung) ? "OK" : "Xóa tài khoản thất bại!";
+                return dal.DeleteNguoiDung(maNguoiDung) ? "OK" : "Xóa độc giả thất bại!";
             }
             catch (SqlException ex) when (ex.Number == 547)
             {
