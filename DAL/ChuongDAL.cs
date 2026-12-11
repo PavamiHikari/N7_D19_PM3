@@ -128,6 +128,28 @@ namespace N7_D19_PM3.DAL
             }
         }
 
+        // Cập nhật trạng thái xuất bản chương
+        public bool CapNhatTrangThaiChuong(int maChuong, string trangThaiXuatBan)
+        {
+            string cauTruyVan = @"
+                UPDATE Chuong
+                SET TrangThaiXuatBan = @TrangThaiXuatBan,
+                    NgayCapNhat = GETDATE()
+                WHERE MaChuong = @MaChuong";
+
+            using (SqlConnection ketNoi = KetNoiCSDL.TaoKetNoi())
+            {
+                ketNoi.Open();
+                using (SqlCommand cauLenh = new SqlCommand(cauTruyVan, ketNoi))
+                {
+                    cauLenh.Parameters.Add(new SqlParameter("@MaChuong", SqlDbType.Int) { Value = maChuong });
+                    cauLenh.Parameters.Add(new SqlParameter("@TrangThaiXuatBan", SqlDbType.VarChar, 20) { Value = trangThaiXuatBan });
+
+                    return cauLenh.ExecuteNonQuery() > 0;
+                }
+            }
+        }
+
         // 
         public bool XoaChuong(int maChuong)
         {

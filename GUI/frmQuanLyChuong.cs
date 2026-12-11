@@ -3,7 +3,6 @@ using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
 using N7_D19_PM3.BLL;
-using N7_D19_PM3.DTO;
 
 namespace N7_D19_PM3
 {
@@ -25,6 +24,7 @@ namespace N7_D19_PM3
             TaiDanhSachTruyenVaoComboBox();
             TaiDanhSachChuong(0);
             DinhDangBangChuong();
+            XoaTrangONhap();
         }
 
         #endregion
@@ -162,7 +162,6 @@ namespace N7_D19_PM3
             }
 
             dgvChuong.ClearSelection();
-            txtTieuDe.Focus();
         }
 
         #endregion
@@ -203,6 +202,7 @@ namespace N7_D19_PM3
 
             int maTruyenLoc = LayMaTruyenDangLoc();
             TaiDanhSachChuong(maTruyenLoc);
+            XoaTrangONhap();
         }
 
         private void dgvChuong_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -274,56 +274,26 @@ namespace N7_D19_PM3
 
         #region 5. Sự kiện các nút bấm chức năng
 
-        private void btnThem_Click(object sender, EventArgs e)
-        {
-            if (cboTruyen.SelectedValue == null)
-            {
-                MessageBox.Show("Chưa có dữ liệu truyện để thêm chương!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            ChuongDTO chuongMoi = new ChuongDTO();
-            chuongMoi.MaTruyen = Convert.ToInt32(cboTruyen.SelectedValue);
-            chuongMoi.SoChuong = Convert.ToInt32(nudSoChuong.Value);
-            chuongMoi.TieuDe = txtTieuDe.Text;
-            chuongMoi.NoiDung = txtNoiDung.Text;
-            chuongMoi.TrangThaiXuatBan = cboTrangThai.SelectedValue?.ToString() ?? "BanNhap";
-
-            string thongBao;
-            bool thanhCong = chuongBLL.ThemChuong(chuongMoi, out thongBao);
-
-            if (thanhCong)
-            {
-                MessageBox.Show(thongBao, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                TaiDanhSachChuong(LayMaTruyenDangLoc());
-                XoaTrangONhap();
-            }
-            else
-            {
-                MessageBox.Show(thongBao, "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-        }
-
         private void btnSua_Click(object sender, EventArgs e)
         {
             int.TryParse(txtMaChuong.Text, out int maChuong);
 
-            ChuongDTO chuongCapNhat = new ChuongDTO();
-            chuongCapNhat.MaChuong = maChuong;
-            chuongCapNhat.MaTruyen = cboTruyen.SelectedValue != null ? Convert.ToInt32(cboTruyen.SelectedValue) : 0;
-            chuongCapNhat.SoChuong = Convert.ToInt32(nudSoChuong.Value);
-            chuongCapNhat.TieuDe = txtTieuDe.Text;
-            chuongCapNhat.NoiDung = txtNoiDung.Text;
-            chuongCapNhat.TrangThaiXuatBan = cboTrangThai.SelectedValue?.ToString() ?? "BanNhap";
+            if (maChuong <= 0)
+            {
+                MessageBox.Show("Vui lòng chọn một chương trong danh sách để cập nhật trạng thái!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string trangThaiMoi = cboTrangThai.SelectedValue?.ToString() ?? string.Empty;
 
             string thongBao;
-            bool thanhCong = chuongBLL.SuaChuong(chuongCapNhat, out thongBao);
+            bool thanhCong = chuongBLL.CapNhatTrangThaiChuong(maChuong, trangThaiMoi, out thongBao);
 
             if (thanhCong)
             {
-                MessageBox.Show(thongBao, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 TaiDanhSachChuong(LayMaTruyenDangLoc());
                 XoaTrangONhap();
+                MessageBox.Show(thongBao, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
@@ -369,6 +339,7 @@ namespace N7_D19_PM3
 
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
+            TaiDanhSachChuong(LayMaTruyenDangLoc());
             XoaTrangONhap();
         }
 
