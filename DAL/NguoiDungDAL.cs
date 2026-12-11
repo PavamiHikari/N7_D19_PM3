@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
 using Microsoft.Data.SqlClient;
 using N7_D19_PM3.DTO;
@@ -16,7 +17,7 @@ namespace N7_D19_PM3.DAL
                        nd.AnhDaiDien, vt.TenVaiTro, nd.TrangThai, nd.NgayTao, nd.LanDangNhapCuoi
                 FROM NguoiDung nd
                 INNER JOIN VaiTro vt ON nd.MaVaiTro = vt.MaVaiTro
-                WHERE vt.TenVaiTro IN (N'DocGia', N'Admin')
+                WHERE vt.TenVaiTro = N'DocGia' 
                   AND nd.TrangThai = @TrangThai
                   AND (@Keyword = N'' 
                        OR nd.TenDangNhap LIKE @SearchPattern 
@@ -75,7 +76,7 @@ namespace N7_D19_PM3.DAL
                     MatKhau = @MatKhau,
                     AnhDaiDien = @AnhDaiDien
                 WHERE MaNguoiDung = @MaNguoiDung
-                  AND MaVaiTro IN (SELECT MaVaiTro FROM VaiTro WHERE TenVaiTro IN (N'DocGia', N'Admin'))";
+                  AND MaVaiTro = (SELECT MaVaiTro FROM VaiTro WHERE TenVaiTro = N'DocGia')";
 
             SqlParameter[] parameters =
             {
