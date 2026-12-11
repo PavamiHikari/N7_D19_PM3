@@ -16,9 +16,13 @@ namespace N7_D19_PM3.DAL
                        nd.AnhDaiDien, vt.TenVaiTro, nd.TrangThai, nd.NgayTao, nd.LanDangNhapCuoi
                 FROM NguoiDung nd
                 INNER JOIN VaiTro vt ON nd.MaVaiTro = vt.MaVaiTro
-                WHERE nd.TrangThai = @TrangThai
-                  AND (@Keyword = N'' OR nd.TenDangNhap LIKE @SearchPattern OR nd.TenNguoiDung LIKE @SearchPattern OR CAST(nd.MaNguoiDung AS NVARCHAR(20)) = @Keyword)
-                ORDER BY nd.MaNguoiDung ASC";
+                WHERE vt.TenVaiTro IN (N'DocGia', N'Admin')
+                  AND nd.TrangThai = @TrangThai
+                  AND (@Keyword = N'' 
+                       OR nd.TenDangNhap LIKE @SearchPattern 
+                       OR nd.TenNguoiDung LIKE @SearchPattern 
+                       OR CAST(nd.MaNguoiDung AS NVARCHAR(20)) = @Keyword)
+                ORDER BY nd.MaNguoiDung DESC";
 
             SqlParameter[] parameters =
             {
@@ -28,6 +32,23 @@ namespace N7_D19_PM3.DAL
             };
 
             return DBConnect.ExecuteQuery(query, parameters);
+        }
+
+        public string GetTenVaiTroByMaNguoiDung(int maNguoiDung)
+        {
+            string query = @"
+                SELECT vt.TenVaiTro
+                FROM NguoiDung nd
+                INNER JOIN VaiTro vt ON nd.MaVaiTro = vt.MaVaiTro
+                WHERE nd.MaNguoiDung = @MaNguoiDung";
+
+            SqlParameter[] parameters =
+            {
+                new SqlParameter("@MaNguoiDung", SqlDbType.Int) { Value = maNguoiDung }
+            };
+
+            object result = DBConnect.ExecuteScalar(query, parameters);
+            return result?.ToString() ?? string.Empty;
         }
 
         public bool IsTenDangNhapExists(string tenDangNhap, int excludeMaNguoiDung = 0)
@@ -53,7 +74,8 @@ namespace N7_D19_PM3.DAL
                     TenNguoiDung = @TenNguoiDung,
                     MatKhau = @MatKhau,
                     AnhDaiDien = @AnhDaiDien
-                WHERE MaNguoiDung = @MaNguoiDung";
+                WHERE MaNguoiDung = @MaNguoiDung
+                  AND MaVaiTro IN (SELECT MaVaiTro FROM VaiTro WHERE TenVaiTro IN (N'DocGia', N'Admin'))";
 
             SqlParameter[] parameters =
             {
@@ -75,7 +97,8 @@ namespace N7_D19_PM3.DAL
             string query = @"
                 UPDATE NguoiDung
                 SET TrangThai = @TrangThai
-                WHERE MaNguoiDung = @MaNguoiDung";
+                WHERE MaNguoiDung = @MaNguoiDung
+                  AND MaVaiTro = (SELECT MaVaiTro FROM VaiTro WHERE TenVaiTro = N'DocGia')";
 
             SqlParameter[] parameters =
             {
@@ -88,7 +111,11 @@ namespace N7_D19_PM3.DAL
 
         public bool DeleteNguoiDung(int maNguoiDung)
         {
-            string query = "DELETE FROM NguoiDung WHERE MaNguoiDung = @MaNguoiDung";
+            string query = @"
+                DELETE FROM NguoiDung 
+                WHERE MaNguoiDung = @MaNguoiDung
+                  AND MaVaiTro = (SELECT MaVaiTro FROM VaiTro WHERE TenVaiTro = N'DocGia')";
+
             SqlParameter[] parameters =
             {
                 new SqlParameter("@MaNguoiDung", SqlDbType.Int) { Value = maNguoiDung }
