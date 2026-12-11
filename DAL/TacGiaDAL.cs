@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System;
 using System.Data;
 using Microsoft.Data.SqlClient;
 using N7_D19_PM3.DTO;
@@ -9,9 +7,10 @@ namespace N7_D19_PM3.DAL
 {
     public class TacGiaDAL
     {
-        // Lấy danh sách tác giả kèm tên đăng nhập liên kết (nếu có)
         public DataTable GetAllTacGia(string keyword = "")
         {
+            string kw = (keyword ?? string.Empty).Trim();
+
             string query = @"
                 SELECT tg.MaTacGia, tg.MaNguoiDung, nd.TenDangNhap, tg.ButDanh, 
                        tg.GioiThieu, tg.AnhDaiDien, tg.TrangThai, tg.NgayTao
@@ -22,14 +21,13 @@ namespace N7_D19_PM3.DAL
 
             SqlParameter[] parameters =
             {
-                new SqlParameter("@Keyword", SqlDbType.NVarChar, 100) { Value = keyword.Trim() },
-                new SqlParameter("@SearchPattern", SqlDbType.NVarChar, 102) { Value = "%" + keyword.Trim() + "%" }
+                new SqlParameter("@Keyword", SqlDbType.NVarChar, 100) { Value = kw },
+                new SqlParameter("@SearchPattern", SqlDbType.NVarChar, 102) { Value = "%" + kw + "%" }
             };
 
             return DBConnect.ExecuteQuery(query, parameters);
         }
 
-        // Lấy danh sách tài khoản có vai trò 'TacGia' chưa gắn với hồ sơ tác giả nào (hoặc đang gắn với tác giả hiện tại)
         public DataTable GetTaiKhoanTacGiaKhaDung(int? currentMaNguoiDung = null)
         {
             string query = @"
@@ -51,7 +49,6 @@ namespace N7_D19_PM3.DAL
             return DBConnect.ExecuteQuery(query, parameters);
         }
 
-        // Kiểm tra trùng bút danh
         public bool IsButDanhExists(string butDanh, int excludeMaTacGia = 0)
         {
             string query = @"
@@ -60,14 +57,13 @@ namespace N7_D19_PM3.DAL
 
             SqlParameter[] parameters =
             {
-                new SqlParameter("@ButDanh", SqlDbType.NVarChar, 100) { Value = butDanh.Trim() },
+                new SqlParameter("@ButDanh", SqlDbType.NVarChar, 100) { Value = (butDanh ?? string.Empty).Trim() },
                 new SqlParameter("@ExcludeMaTacGia", SqlDbType.Int) { Value = excludeMaTacGia }
             };
 
             return Convert.ToInt32(DBConnect.ExecuteScalar(query, parameters)) > 0;
         }
 
-        // Thêm tác giả mới
         public bool InsertTacGia(TacGiaDTO tg)
         {
             string query = @"
@@ -80,7 +76,7 @@ namespace N7_D19_PM3.DAL
                 {
                     Value = tg.MaNguoiDung.HasValue ? (object)tg.MaNguoiDung.Value : DBNull.Value
                 },
-                new SqlParameter("@ButDanh", SqlDbType.NVarChar, 100) { Value = tg.ButDanh.Trim() },
+                new SqlParameter("@ButDanh", SqlDbType.NVarChar, 100) { Value = (tg.ButDanh ?? string.Empty).Trim() },
                 new SqlParameter("@GioiThieu", SqlDbType.NVarChar, -1)
                 {
                     Value = string.IsNullOrWhiteSpace(tg.GioiThieu) ? (object)DBNull.Value : tg.GioiThieu.Trim()
@@ -89,13 +85,15 @@ namespace N7_D19_PM3.DAL
                 {
                     Value = string.IsNullOrWhiteSpace(tg.AnhDaiDien) ? (object)DBNull.Value : tg.AnhDaiDien.Trim()
                 },
-                new SqlParameter("@TrangThai", SqlDbType.VarChar, 20) { Value = tg.TrangThai }
+                new SqlParameter("@TrangThai", SqlDbType.VarChar, 20)
+                {
+                    Value = string.IsNullOrWhiteSpace(tg.TrangThai) ? "HoatDong" : tg.TrangThai.Trim()
+                }
             };
 
             return DBConnect.ExecuteNonQuery(query, parameters) > 0;
         }
 
-        // Cập nhật thông tin tác giả
         public bool UpdateTacGia(TacGiaDTO tg)
         {
             string query = @"
@@ -113,7 +111,7 @@ namespace N7_D19_PM3.DAL
                 {
                     Value = tg.MaNguoiDung.HasValue ? (object)tg.MaNguoiDung.Value : DBNull.Value
                 },
-                new SqlParameter("@ButDanh", SqlDbType.NVarChar, 100) { Value = tg.ButDanh.Trim() },
+                new SqlParameter("@ButDanh", SqlDbType.NVarChar, 100) { Value = (tg.ButDanh ?? string.Empty).Trim() },
                 new SqlParameter("@GioiThieu", SqlDbType.NVarChar, -1)
                 {
                     Value = string.IsNullOrWhiteSpace(tg.GioiThieu) ? (object)DBNull.Value : tg.GioiThieu.Trim()
@@ -122,14 +120,16 @@ namespace N7_D19_PM3.DAL
                 {
                     Value = string.IsNullOrWhiteSpace(tg.AnhDaiDien) ? (object)DBNull.Value : tg.AnhDaiDien.Trim()
                 },
-                new SqlParameter("@TrangThai", SqlDbType.VarChar, 20) { Value = tg.TrangThai },
+                new SqlParameter("@TrangThai", SqlDbType.VarChar, 20)
+                {
+                    Value = string.IsNullOrWhiteSpace(tg.TrangThai) ? "HoatDong" : tg.TrangThai.Trim()
+                },
                 new SqlParameter("@MaTacGia", SqlDbType.Int) { Value = tg.MaTacGia }
             };
 
             return DBConnect.ExecuteNonQuery(query, parameters) > 0;
         }
 
-        // Xóa tác giả
         public bool DeleteTacGia(int maTacGia)
         {
             string query = "DELETE FROM TacGia WHERE MaTacGia = @MaTacGia";

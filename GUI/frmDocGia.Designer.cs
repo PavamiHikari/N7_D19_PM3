@@ -1,5 +1,8 @@
-﻿using System.Drawing;
+using System.Drawing;
+using System.Drawing.Printing;
 using System.Windows.Forms;
+using System.Xml.Linq;
+using static System.Net.Mime.MediaTypeNames;
 namespace N7_D19_PM3.GUI
 {
     partial class frmDocGia
@@ -50,6 +53,7 @@ namespace N7_D19_PM3.GUI
             btnChonAnh_HD = new Button();
             txtAnh_HD = new TextBox();
             lblAnh_HD = new Label();
+            btnHienMK_HD = new Button();
             txtMatKhau_HD = new TextBox();
             lblMatKhau_HD = new Label();
             txtTenND_HD = new TextBox();
@@ -73,6 +77,7 @@ namespace N7_D19_PM3.GUI
             btnChonAnh_BK = new Button();
             txtAnh_BK = new TextBox();
             lblAnh_BK = new Label();
+            btnHienMK_BK = new Button();
             txtMatKhau_BK = new TextBox();
             lblMatKhau_BK = new Label();
             txtTenND_BK = new TextBox();
@@ -81,7 +86,6 @@ namespace N7_D19_PM3.GUI
             lblTenDN_BK = new Label();
             txtMaND_BK = new TextBox();
             lblMaND_BK = new Label();
-            sqlConnection1 = new Microsoft.Data.SqlClient.SqlConnection();
             tabDocGiaSub.SuspendLayout();
             tpDocGiaHoatDong.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvDocGiaHoatDong).BeginInit();
@@ -94,6 +98,7 @@ namespace N7_D19_PM3.GUI
             grpThongTinDocGiaBK.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picAvatar_BK).BeginInit();
             SuspendLayout();
+
             // 
             // tabDocGiaSub
             // 
@@ -108,13 +113,14 @@ namespace N7_D19_PM3.GUI
             tabDocGiaSub.SelectedIndex = 0;
             tabDocGiaSub.Size = new Size(1373, 828);
             tabDocGiaSub.TabIndex = 0;
+
             // 
             // tpDocGiaHoatDong
             // 
             tpDocGiaHoatDong.BackColor = Color.White;
-            tpDocGiaHoatDong.Controls.Add(dgvDocGiaHoatDong);
-            tpDocGiaHoatDong.Controls.Add(pnlSearchHD);
             tpDocGiaHoatDong.Controls.Add(grpThongTinDocGiaHD);
+            tpDocGiaHoatDong.Controls.Add(pnlSearchHD);
+            tpDocGiaHoatDong.Controls.Add(dgvDocGiaHoatDong);
             tpDocGiaHoatDong.Location = new Point(4, 34);
             tpDocGiaHoatDong.Margin = new Padding(3, 4, 3, 4);
             tpDocGiaHoatDong.Name = "tpDocGiaHoatDong";
@@ -122,6 +128,7 @@ namespace N7_D19_PM3.GUI
             tpDocGiaHoatDong.Size = new Size(1365, 790);
             tpDocGiaHoatDong.TabIndex = 0;
             tpDocGiaHoatDong.Text = "Quản lý người dùng (Hoạt động)";
+
             // 
             // dgvDocGiaHoatDong
             // 
@@ -162,6 +169,7 @@ namespace N7_D19_PM3.GUI
             dgvDocGiaHoatDong.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvDocGiaHoatDong.Size = new Size(1343, 391);
             dgvDocGiaHoatDong.TabIndex = 2;
+
             // 
             // pnlSearchHD
             // 
@@ -176,6 +184,7 @@ namespace N7_D19_PM3.GUI
             pnlSearchHD.Name = "pnlSearchHD";
             pnlSearchHD.Size = new Size(1343, 69);
             pnlSearchHD.TabIndex = 1;
+
             // 
             // btnTimKiem_HD
             // 
@@ -192,6 +201,7 @@ namespace N7_D19_PM3.GUI
             btnTimKiem_HD.TabIndex = 2;
             btnTimKiem_HD.Text = "Tìm kiếm";
             btnTimKiem_HD.UseVisualStyleBackColor = false;
+
             // 
             // txtTimKiem_HD
             // 
@@ -201,6 +211,7 @@ namespace N7_D19_PM3.GUI
             txtTimKiem_HD.Name = "txtTimKiem_HD";
             txtTimKiem_HD.Size = new Size(405, 29);
             txtTimKiem_HD.TabIndex = 1;
+
             // 
             // lblTim_HD
             // 
@@ -211,6 +222,7 @@ namespace N7_D19_PM3.GUI
             lblTim_HD.Size = new Size(131, 21);
             lblTim_HD.TabIndex = 0;
             lblTim_HD.Text = "Tìm kiếm độc giả:";
+
             // 
             // grpThongTinDocGiaHD
             // 
@@ -222,6 +234,7 @@ namespace N7_D19_PM3.GUI
             grpThongTinDocGiaHD.Controls.Add(btnChonAnh_HD);
             grpThongTinDocGiaHD.Controls.Add(txtAnh_HD);
             grpThongTinDocGiaHD.Controls.Add(lblAnh_HD);
+            grpThongTinDocGiaHD.Controls.Add(btnHienMK_HD);
             grpThongTinDocGiaHD.Controls.Add(txtMatKhau_HD);
             grpThongTinDocGiaHD.Controls.Add(lblMatKhau_HD);
             grpThongTinDocGiaHD.Controls.Add(txtTenND_HD);
@@ -240,6 +253,7 @@ namespace N7_D19_PM3.GUI
             grpThongTinDocGiaHD.TabIndex = 0;
             grpThongTinDocGiaHD.TabStop = false;
             grpThongTinDocGiaHD.Text = "Thông tin Độc giả đang hoạt động";
+
             // 
             // picAvatar_HD
             // 
@@ -251,8 +265,9 @@ namespace N7_D19_PM3.GUI
             picAvatar_HD.Name = "picAvatar_HD";
             picAvatar_HD.Size = new Size(337, 246);
             picAvatar_HD.SizeMode = PictureBoxSizeMode.Zoom;
-            picAvatar_HD.TabIndex = 15;
+            picAvatar_HD.TabIndex = 16;
             picAvatar_HD.TabStop = false;
+
             // 
             // btnNhapMoi_HD
             // 
@@ -266,9 +281,10 @@ namespace N7_D19_PM3.GUI
             btnNhapMoi_HD.Margin = new Padding(3, 4, 3, 4);
             btnNhapMoi_HD.Name = "btnNhapMoi_HD";
             btnNhapMoi_HD.Size = new Size(131, 51);
-            btnNhapMoi_HD.TabIndex = 14;
+            btnNhapMoi_HD.TabIndex = 15;
             btnNhapMoi_HD.Text = "Nhập mới";
             btnNhapMoi_HD.UseVisualStyleBackColor = false;
+
             // 
             // btnKhoa_HD
             // 
@@ -282,9 +298,10 @@ namespace N7_D19_PM3.GUI
             btnKhoa_HD.Margin = new Padding(3, 4, 3, 4);
             btnKhoa_HD.Name = "btnKhoa_HD";
             btnKhoa_HD.Size = new Size(166, 51);
-            btnKhoa_HD.TabIndex = 13;
+            btnKhoa_HD.TabIndex = 14;
             btnKhoa_HD.Text = "Khóa tài khoản";
             btnKhoa_HD.UseVisualStyleBackColor = false;
+
             // 
             // btnXoa_HD
             // 
@@ -298,9 +315,10 @@ namespace N7_D19_PM3.GUI
             btnXoa_HD.Margin = new Padding(3, 4, 3, 4);
             btnXoa_HD.Name = "btnXoa_HD";
             btnXoa_HD.Size = new Size(120, 51);
-            btnXoa_HD.TabIndex = 12;
+            btnXoa_HD.TabIndex = 13;
             btnXoa_HD.Text = "Xóa";
             btnXoa_HD.UseVisualStyleBackColor = false;
+
             // 
             // btnCapNhat_HD
             // 
@@ -314,9 +332,10 @@ namespace N7_D19_PM3.GUI
             btnCapNhat_HD.Margin = new Padding(3, 4, 3, 4);
             btnCapNhat_HD.Name = "btnCapNhat_HD";
             btnCapNhat_HD.Size = new Size(137, 51);
-            btnCapNhat_HD.TabIndex = 11;
+            btnCapNhat_HD.TabIndex = 12;
             btnCapNhat_HD.Text = "Cập nhật";
             btnCapNhat_HD.UseVisualStyleBackColor = false;
+
             // 
             // btnChonAnh_HD
             // 
@@ -330,9 +349,10 @@ namespace N7_D19_PM3.GUI
             btnChonAnh_HD.Margin = new Padding(3, 4, 3, 4);
             btnChonAnh_HD.Name = "btnChonAnh_HD";
             btnChonAnh_HD.Size = new Size(120, 40);
-            btnChonAnh_HD.TabIndex = 10;
+            btnChonAnh_HD.TabIndex = 11;
             btnChonAnh_HD.Text = "Chọn ảnh";
             btnChonAnh_HD.UseVisualStyleBackColor = false;
+
             // 
             // txtAnh_HD
             // 
@@ -341,7 +361,8 @@ namespace N7_D19_PM3.GUI
             txtAnh_HD.Margin = new Padding(3, 4, 3, 4);
             txtAnh_HD.Name = "txtAnh_HD";
             txtAnh_HD.Size = new Size(633, 29);
-            txtAnh_HD.TabIndex = 9;
+            txtAnh_HD.TabIndex = 10;
+
             // 
             // lblAnh_HD
             // 
@@ -350,8 +371,26 @@ namespace N7_D19_PM3.GUI
             lblAnh_HD.Location = new Point(21, 160);
             lblAnh_HD.Name = "lblAnh_HD";
             lblAnh_HD.Size = new Size(100, 21);
-            lblAnh_HD.TabIndex = 8;
+            lblAnh_HD.TabIndex = 9;
             lblAnh_HD.Text = "Ảnh đại diện:";
+
+            // 
+            // btnHienMK_HD
+            // 
+            btnHienMK_HD.BackColor = Color.FromArgb(71, 85, 105);
+            btnHienMK_HD.Cursor = Cursors.Hand;
+            btnHienMK_HD.FlatAppearance.BorderSize = 0;
+            btnHienMK_HD.FlatStyle = FlatStyle.Flat;
+            btnHienMK_HD.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnHienMK_HD.ForeColor = Color.White;
+            btnHienMK_HD.Location = new Point(851, 98);
+            btnHienMK_HD.Margin = new Padding(3, 4, 3, 4);
+            btnHienMK_HD.Name = "btnHienMK_HD";
+            btnHienMK_HD.Size = new Size(80, 31);
+            btnHienMK_HD.TabIndex = 8;
+            btnHienMK_HD.Text = "Hiện";
+            btnHienMK_HD.UseVisualStyleBackColor = false;
+
             // 
             // txtMatKhau_HD
             // 
@@ -359,8 +398,10 @@ namespace N7_D19_PM3.GUI
             txtMatKhau_HD.Location = new Point(514, 99);
             txtMatKhau_HD.Margin = new Padding(3, 4, 3, 4);
             txtMatKhau_HD.Name = "txtMatKhau_HD";
-            txtMatKhau_HD.Size = new Size(417, 29);
+            txtMatKhau_HD.Size = new Size(329, 29);
             txtMatKhau_HD.TabIndex = 7;
+            txtMatKhau_HD.UseSystemPasswordChar = true;
+
             // 
             // lblMatKhau_HD
             // 
@@ -371,6 +412,7 @@ namespace N7_D19_PM3.GUI
             lblMatKhau_HD.Size = new Size(99, 21);
             lblMatKhau_HD.TabIndex = 6;
             lblMatKhau_HD.Text = "Mật khẩu (*):";
+
             // 
             // txtTenND_HD
             // 
@@ -380,6 +422,7 @@ namespace N7_D19_PM3.GUI
             txtTenND_HD.Name = "txtTenND_HD";
             txtTenND_HD.Size = new Size(417, 29);
             txtTenND_HD.TabIndex = 5;
+
             // 
             // lblTenND_HD
             // 
@@ -390,6 +433,7 @@ namespace N7_D19_PM3.GUI
             lblTenND_HD.Size = new Size(111, 21);
             lblTenND_HD.TabIndex = 4;
             lblTenND_HD.Text = "Tên độc giả (*):";
+
             // 
             // txtTenDN_HD
             // 
@@ -399,6 +443,7 @@ namespace N7_D19_PM3.GUI
             txtTenDN_HD.Name = "txtTenDN_HD";
             txtTenDN_HD.Size = new Size(199, 29);
             txtTenDN_HD.TabIndex = 3;
+
             // 
             // lblTenDN_HD
             // 
@@ -406,9 +451,10 @@ namespace N7_D19_PM3.GUI
             lblTenDN_HD.Font = new Font("Segoe UI", 9.5F);
             lblTenDN_HD.Location = new Point(21, 103);
             lblTenDN_HD.Name = "lblTenDN_HD";
-            lblTenDN_HD.Size = new Size(135, 21);
+            lblTenDN_HD.Size = new Size(134, 21);
             lblTenDN_HD.TabIndex = 2;
             lblTenDN_HD.Text = "Tên đăng nhập (*):";
+
             // 
             // txtMaND_HD
             // 
@@ -420,6 +466,7 @@ namespace N7_D19_PM3.GUI
             txtMaND_HD.ReadOnly = true;
             txtMaND_HD.Size = new Size(199, 29);
             txtMaND_HD.TabIndex = 1;
+
             // 
             // lblMaND_HD
             // 
@@ -430,13 +477,14 @@ namespace N7_D19_PM3.GUI
             lblMaND_HD.Size = new Size(89, 21);
             lblMaND_HD.TabIndex = 0;
             lblMaND_HD.Text = "Mã độc giả:";
+
             // 
             // tpDocGiaBiKhoa
             // 
             tpDocGiaBiKhoa.BackColor = Color.White;
-            tpDocGiaBiKhoa.Controls.Add(dgvDocGiaBiKhoa);
-            tpDocGiaBiKhoa.Controls.Add(pnlSearchBK);
             tpDocGiaBiKhoa.Controls.Add(grpThongTinDocGiaBK);
+            tpDocGiaBiKhoa.Controls.Add(pnlSearchBK);
+            tpDocGiaBiKhoa.Controls.Add(dgvDocGiaBiKhoa);
             tpDocGiaBiKhoa.Location = new Point(4, 34);
             tpDocGiaBiKhoa.Margin = new Padding(3, 4, 3, 4);
             tpDocGiaBiKhoa.Name = "tpDocGiaBiKhoa";
@@ -444,6 +492,7 @@ namespace N7_D19_PM3.GUI
             tpDocGiaBiKhoa.Size = new Size(1365, 790);
             tpDocGiaBiKhoa.TabIndex = 1;
             tpDocGiaBiKhoa.Text = "Quản lý người dùng bị khóa";
+
             // 
             // dgvDocGiaBiKhoa
             // 
@@ -484,6 +533,7 @@ namespace N7_D19_PM3.GUI
             dgvDocGiaBiKhoa.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvDocGiaBiKhoa.Size = new Size(1343, 391);
             dgvDocGiaBiKhoa.TabIndex = 2;
+
             // 
             // pnlSearchBK
             // 
@@ -498,6 +548,7 @@ namespace N7_D19_PM3.GUI
             pnlSearchBK.Name = "pnlSearchBK";
             pnlSearchBK.Size = new Size(1343, 69);
             pnlSearchBK.TabIndex = 1;
+
             // 
             // btnTimKiem_BK
             // 
@@ -514,6 +565,7 @@ namespace N7_D19_PM3.GUI
             btnTimKiem_BK.TabIndex = 2;
             btnTimKiem_BK.Text = "Tìm kiếm";
             btnTimKiem_BK.UseVisualStyleBackColor = false;
+
             // 
             // txtTimKiem_BK
             // 
@@ -523,6 +575,7 @@ namespace N7_D19_PM3.GUI
             txtTimKiem_BK.Name = "txtTimKiem_BK";
             txtTimKiem_BK.Size = new Size(405, 29);
             txtTimKiem_BK.TabIndex = 1;
+
             // 
             // lblTim_BK
             // 
@@ -533,6 +586,7 @@ namespace N7_D19_PM3.GUI
             lblTim_BK.Size = new Size(145, 21);
             lblTim_BK.TabIndex = 0;
             lblTim_BK.Text = "Tìm tài khoản khóa:";
+
             // 
             // grpThongTinDocGiaBK
             // 
@@ -544,6 +598,7 @@ namespace N7_D19_PM3.GUI
             grpThongTinDocGiaBK.Controls.Add(btnChonAnh_BK);
             grpThongTinDocGiaBK.Controls.Add(txtAnh_BK);
             grpThongTinDocGiaBK.Controls.Add(lblAnh_BK);
+            grpThongTinDocGiaBK.Controls.Add(btnHienMK_BK);
             grpThongTinDocGiaBK.Controls.Add(txtMatKhau_BK);
             grpThongTinDocGiaBK.Controls.Add(lblMatKhau_BK);
             grpThongTinDocGiaBK.Controls.Add(txtTenND_BK);
@@ -562,6 +617,7 @@ namespace N7_D19_PM3.GUI
             grpThongTinDocGiaBK.TabIndex = 0;
             grpThongTinDocGiaBK.TabStop = false;
             grpThongTinDocGiaBK.Text = "Thông tin Độc giả bị khóa";
+
             // 
             // picAvatar_BK
             // 
@@ -573,8 +629,9 @@ namespace N7_D19_PM3.GUI
             picAvatar_BK.Name = "picAvatar_BK";
             picAvatar_BK.Size = new Size(337, 246);
             picAvatar_BK.SizeMode = PictureBoxSizeMode.Zoom;
-            picAvatar_BK.TabIndex = 15;
+            picAvatar_BK.TabIndex = 16;
             picAvatar_BK.TabStop = false;
+
             // 
             // btnNhapMoi_BK
             // 
@@ -588,9 +645,10 @@ namespace N7_D19_PM3.GUI
             btnNhapMoi_BK.Margin = new Padding(3, 4, 3, 4);
             btnNhapMoi_BK.Name = "btnNhapMoi_BK";
             btnNhapMoi_BK.Size = new Size(131, 51);
-            btnNhapMoi_BK.TabIndex = 14;
+            btnNhapMoi_BK.TabIndex = 15;
             btnNhapMoi_BK.Text = "Nhập mới";
             btnNhapMoi_BK.UseVisualStyleBackColor = false;
+
             // 
             // btnMoKhoa_BK
             // 
@@ -604,9 +662,10 @@ namespace N7_D19_PM3.GUI
             btnMoKhoa_BK.Margin = new Padding(3, 4, 3, 4);
             btnMoKhoa_BK.Name = "btnMoKhoa_BK";
             btnMoKhoa_BK.Size = new Size(183, 51);
-            btnMoKhoa_BK.TabIndex = 13;
+            btnMoKhoa_BK.TabIndex = 14;
             btnMoKhoa_BK.Text = "Mở khóa tài khoản";
             btnMoKhoa_BK.UseVisualStyleBackColor = false;
+
             // 
             // btnXoa_BK
             // 
@@ -620,9 +679,10 @@ namespace N7_D19_PM3.GUI
             btnXoa_BK.Margin = new Padding(3, 4, 3, 4);
             btnXoa_BK.Name = "btnXoa_BK";
             btnXoa_BK.Size = new Size(120, 51);
-            btnXoa_BK.TabIndex = 12;
+            btnXoa_BK.TabIndex = 13;
             btnXoa_BK.Text = "Xóa";
             btnXoa_BK.UseVisualStyleBackColor = false;
+
             // 
             // btnCapNhat_BK
             // 
@@ -636,9 +696,10 @@ namespace N7_D19_PM3.GUI
             btnCapNhat_BK.Margin = new Padding(3, 4, 3, 4);
             btnCapNhat_BK.Name = "btnCapNhat_BK";
             btnCapNhat_BK.Size = new Size(137, 51);
-            btnCapNhat_BK.TabIndex = 11;
+            btnCapNhat_BK.TabIndex = 12;
             btnCapNhat_BK.Text = "Cập nhật";
             btnCapNhat_BK.UseVisualStyleBackColor = false;
+
             // 
             // btnChonAnh_BK
             // 
@@ -652,9 +713,10 @@ namespace N7_D19_PM3.GUI
             btnChonAnh_BK.Margin = new Padding(3, 4, 3, 4);
             btnChonAnh_BK.Name = "btnChonAnh_BK";
             btnChonAnh_BK.Size = new Size(120, 40);
-            btnChonAnh_BK.TabIndex = 10;
+            btnChonAnh_BK.TabIndex = 11;
             btnChonAnh_BK.Text = "Chọn ảnh";
             btnChonAnh_BK.UseVisualStyleBackColor = false;
+
             // 
             // txtAnh_BK
             // 
@@ -663,7 +725,8 @@ namespace N7_D19_PM3.GUI
             txtAnh_BK.Margin = new Padding(3, 4, 3, 4);
             txtAnh_BK.Name = "txtAnh_BK";
             txtAnh_BK.Size = new Size(633, 29);
-            txtAnh_BK.TabIndex = 9;
+            txtAnh_BK.TabIndex = 10;
+
             // 
             // lblAnh_BK
             // 
@@ -672,8 +735,26 @@ namespace N7_D19_PM3.GUI
             lblAnh_BK.Location = new Point(21, 160);
             lblAnh_BK.Name = "lblAnh_BK";
             lblAnh_BK.Size = new Size(100, 21);
-            lblAnh_BK.TabIndex = 8;
+            lblAnh_BK.TabIndex = 9;
             lblAnh_BK.Text = "Ảnh đại diện:";
+
+            // 
+            // btnHienMK_BK
+            // 
+            btnHienMK_BK.BackColor = Color.FromArgb(71, 85, 105);
+            btnHienMK_BK.Cursor = Cursors.Hand;
+            btnHienMK_BK.FlatAppearance.BorderSize = 0;
+            btnHienMK_BK.FlatStyle = FlatStyle.Flat;
+            btnHienMK_BK.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnHienMK_BK.ForeColor = Color.White;
+            btnHienMK_BK.Location = new Point(851, 98);
+            btnHienMK_BK.Margin = new Padding(3, 4, 3, 4);
+            btnHienMK_BK.Name = "btnHienMK_BK";
+            btnHienMK_BK.Size = new Size(80, 31);
+            btnHienMK_BK.TabIndex = 8;
+            btnHienMK_BK.Text = "Hiện";
+            btnHienMK_BK.UseVisualStyleBackColor = false;
+
             // 
             // txtMatKhau_BK
             // 
@@ -681,8 +762,10 @@ namespace N7_D19_PM3.GUI
             txtMatKhau_BK.Location = new Point(514, 99);
             txtMatKhau_BK.Margin = new Padding(3, 4, 3, 4);
             txtMatKhau_BK.Name = "txtMatKhau_BK";
-            txtMatKhau_BK.Size = new Size(417, 29);
+            txtMatKhau_BK.Size = new Size(329, 29);
             txtMatKhau_BK.TabIndex = 7;
+            txtMatKhau_BK.UseSystemPasswordChar = true;
+
             // 
             // lblMatKhau_BK
             // 
@@ -693,6 +776,7 @@ namespace N7_D19_PM3.GUI
             lblMatKhau_BK.Size = new Size(99, 21);
             lblMatKhau_BK.TabIndex = 6;
             lblMatKhau_BK.Text = "Mật khẩu (*):";
+
             // 
             // txtTenND_BK
             // 
@@ -702,6 +786,7 @@ namespace N7_D19_PM3.GUI
             txtTenND_BK.Name = "txtTenND_BK";
             txtTenND_BK.Size = new Size(417, 29);
             txtTenND_BK.TabIndex = 5;
+
             // 
             // lblTenND_BK
             // 
@@ -712,6 +797,7 @@ namespace N7_D19_PM3.GUI
             lblTenND_BK.Size = new Size(111, 21);
             lblTenND_BK.TabIndex = 4;
             lblTenND_BK.Text = "Tên độc giả (*):";
+
             // 
             // txtTenDN_BK
             // 
@@ -721,6 +807,7 @@ namespace N7_D19_PM3.GUI
             txtTenDN_BK.Name = "txtTenDN_BK";
             txtTenDN_BK.Size = new Size(199, 29);
             txtTenDN_BK.TabIndex = 3;
+
             // 
             // lblTenDN_BK
             // 
@@ -728,9 +815,10 @@ namespace N7_D19_PM3.GUI
             lblTenDN_BK.Font = new Font("Segoe UI", 9.5F);
             lblTenDN_BK.Location = new Point(21, 103);
             lblTenDN_BK.Name = "lblTenDN_BK";
-            lblTenDN_BK.Size = new Size(135, 21);
+            lblTenDN_BK.Size = new Size(134, 21);
             lblTenDN_BK.TabIndex = 2;
             lblTenDN_BK.Text = "Tên đăng nhập (*):";
+
             // 
             // txtMaND_BK
             // 
@@ -742,6 +830,7 @@ namespace N7_D19_PM3.GUI
             txtMaND_BK.ReadOnly = true;
             txtMaND_BK.Size = new Size(199, 29);
             txtMaND_BK.TabIndex = 1;
+
             // 
             // lblMaND_BK
             // 
@@ -752,13 +841,7 @@ namespace N7_D19_PM3.GUI
             lblMaND_BK.Size = new Size(89, 21);
             lblMaND_BK.TabIndex = 0;
             lblMaND_BK.Text = "Mã độc giả:";
-            // 
-            // sqlConnection1
-            // 
-            sqlConnection1.AccessTokenCallback = null;
-            sqlConnection1.FireInfoMessageEventOnUserErrors = false;
-            sqlConnection1.RegisteredApplication = Microsoft.Data.SqlClient.RegisteredApplication.Unknown;
-            sqlConnection1.SspiContextProvider = null;
+
             // 
             // frmDocGia
             // 
@@ -771,9 +854,10 @@ namespace N7_D19_PM3.GUI
             Margin = new Padding(3, 4, 3, 4);
             Name = "frmDocGia";
             Padding = new Padding(9, 11, 9, 11);
-            Text = "Quản lý Độc giả - Độc Giả Toàn Trí";
+            Text = "Quản lý Độc giả - Đọc Giả Toàn Trí";
             tabDocGiaSub.ResumeLayout(false);
             tpDocGiaHoatDong.ResumeLayout(false);
+            tpDocGiaHoatDong.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvDocGiaHoatDong).EndInit();
             pnlSearchHD.ResumeLayout(false);
             pnlSearchHD.PerformLayout();
@@ -781,6 +865,7 @@ namespace N7_D19_PM3.GUI
             grpThongTinDocGiaHD.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picAvatar_HD).EndInit();
             tpDocGiaBiKhoa.ResumeLayout(false);
+            tpDocGiaBiKhoa.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvDocGiaBiKhoa).EndInit();
             pnlSearchBK.ResumeLayout(false);
             pnlSearchBK.PerformLayout();
@@ -804,6 +889,7 @@ namespace N7_D19_PM3.GUI
         private TextBox txtTenND_HD;
         private Label lblMatKhau_HD;
         private TextBox txtMatKhau_HD;
+        private Button btnHienMK_HD;
         private Label lblAnh_HD;
         private TextBox txtAnh_HD;
         private Button btnChonAnh_HD;
@@ -826,6 +912,7 @@ namespace N7_D19_PM3.GUI
         private TextBox txtTenND_BK;
         private Label lblMatKhau_BK;
         private TextBox txtMatKhau_BK;
+        private Button btnHienMK_BK;
         private Label lblAnh_BK;
         private TextBox txtAnh_BK;
         private Button btnChonAnh_BK;
@@ -839,6 +926,5 @@ namespace N7_D19_PM3.GUI
         private TextBox txtTimKiem_BK;
         private Button btnTimKiem_BK;
         private DataGridView dgvDocGiaBiKhoa;
-        private Microsoft.Data.SqlClient.SqlConnection sqlConnection1;
     }
 }

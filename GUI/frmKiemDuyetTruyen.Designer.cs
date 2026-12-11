@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace N7_D19_PM3.GUI
@@ -188,6 +188,8 @@ namespace N7_D19_PM3.GUI
             dataGridViewCellStyle1.BackColor = Color.FromArgb(30, 41, 59);
             dataGridViewCellStyle1.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             dataGridViewCellStyle1.ForeColor = Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvTruyen.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvTruyen.ColumnHeadersHeight = 36;
