@@ -1,6 +1,8 @@
 using System.Drawing;
+using System.Drawing.Printing;
 using System.Windows.Forms;
-
+using System.Xml.Linq;
+using static System.Net.Mime.MediaTypeNames;
 namespace N7_D19_PM3.GUI
 {
     partial class frmDocGia
@@ -104,7 +106,7 @@ namespace N7_D19_PM3.GUI
             tabDocGiaSub.Controls.Add(tpDocGiaBiKhoa);
             tabDocGiaSub.Dock = DockStyle.Fill;
             tabDocGiaSub.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            tabDocGiaSub.ItemSize = new Size(250, 30);
+            tabDocGiaSub.ItemSize = new Size(230, 30);
             tabDocGiaSub.Location = new Point(9, 11);
             tabDocGiaSub.Margin = new Padding(3, 4, 3, 4);
             tabDocGiaSub.Name = "tabDocGiaSub";
@@ -125,7 +127,7 @@ namespace N7_D19_PM3.GUI
             tpDocGiaHoatDong.Padding = new Padding(11, 13, 11, 13);
             tpDocGiaHoatDong.Size = new Size(1365, 790);
             tpDocGiaHoatDong.TabIndex = 0;
-            tpDocGiaHoatDong.Text = "Tài khoản đang hoạt động";
+            tpDocGiaHoatDong.Text = "Quản lý người dùng (Hoạt động)";
 
             // 
             // dgvDocGiaHoatDong
@@ -204,10 +206,10 @@ namespace N7_D19_PM3.GUI
             // txtTimKiem_HD
             // 
             txtTimKiem_HD.Font = new Font("Segoe UI", 9.5F);
-            txtTimKiem_HD.Location = new Point(176, 16);
+            txtTimKiem_HD.Location = new Point(166, 16);
             txtTimKiem_HD.Margin = new Padding(3, 4, 3, 4);
             txtTimKiem_HD.Name = "txtTimKiem_HD";
-            txtTimKiem_HD.Size = new Size(395, 29);
+            txtTimKiem_HD.Size = new Size(405, 29);
             txtTimKiem_HD.TabIndex = 1;
 
             // 
@@ -217,9 +219,9 @@ namespace N7_D19_PM3.GUI
             lblTim_HD.Font = new Font("Segoe UI", 9.5F);
             lblTim_HD.Location = new Point(18, 20);
             lblTim_HD.Name = "lblTim_HD";
-            lblTim_HD.Size = new Size(148, 21);
+            lblTim_HD.Size = new Size(131, 21);
             lblTim_HD.TabIndex = 0;
-            lblTim_HD.Text = "Tìm kiếm tài khoản:";
+            lblTim_HD.Text = "Tìm kiếm độc giả:";
 
             // 
             // grpThongTinDocGiaHD
@@ -250,7 +252,7 @@ namespace N7_D19_PM3.GUI
             grpThongTinDocGiaHD.Size = new Size(1343, 304);
             grpThongTinDocGiaHD.TabIndex = 0;
             grpThongTinDocGiaHD.TabStop = false;
-            grpThongTinDocGiaHD.Text = "Thông tin Tài khoản (Độc giả && Admin)";
+            grpThongTinDocGiaHD.Text = "Thông tin Độc giả đang hoạt động";
 
             // 
             // picAvatar_HD
@@ -280,7 +282,7 @@ namespace N7_D19_PM3.GUI
             btnNhapMoi_HD.Name = "btnNhapMoi_HD";
             btnNhapMoi_HD.Size = new Size(131, 51);
             btnNhapMoi_HD.TabIndex = 15;
-            btnNhapMoi_HD.Text = "Làm mới";
+            btnNhapMoi_HD.Text = "Nhập mới";
             btnNhapMoi_HD.UseVisualStyleBackColor = false;
 
             // 
@@ -428,9 +430,9 @@ namespace N7_D19_PM3.GUI
             lblTenND_HD.Font = new Font("Segoe UI", 9.5F);
             lblTenND_HD.Location = new Point(394, 47);
             lblTenND_HD.Name = "lblTenND_HD";
-            lblTenND_HD.Size = new Size(106, 21);
+            lblTenND_HD.Size = new Size(111, 21);
             lblTenND_HD.TabIndex = 4;
-            lblTenND_HD.Text = "Họ và tên (*):";
+            lblTenND_HD.Text = "Tên độc giả (*):";
 
             // 
             // txtTenDN_HD
@@ -472,9 +474,9 @@ namespace N7_D19_PM3.GUI
             lblMaND_HD.Font = new Font("Segoe UI", 9.5F);
             lblMaND_HD.Location = new Point(21, 47);
             lblMaND_HD.Name = "lblMaND_HD";
-            lblMaND_HD.Size = new Size(106, 21);
+            lblMaND_HD.Size = new Size(89, 21);
             lblMaND_HD.TabIndex = 0;
-            lblMaND_HD.Text = "Mã tài khoản:";
+            lblMaND_HD.Text = "Mã độc giả:";
 
             // 
             // tpDocGiaBiKhoa
@@ -489,7 +491,7 @@ namespace N7_D19_PM3.GUI
             tpDocGiaBiKhoa.Padding = new Padding(11, 13, 11, 13);
             tpDocGiaBiKhoa.Size = new Size(1365, 790);
             tpDocGiaBiKhoa.TabIndex = 1;
-            tpDocGiaBiKhoa.Text = "Tài khoản bị khóa";
+            tpDocGiaBiKhoa.Text = "Quản lý người dùng bị khóa";
 
             // 
             // dgvDocGiaBiKhoa
@@ -568,10 +570,10 @@ namespace N7_D19_PM3.GUI
             // txtTimKiem_BK
             // 
             txtTimKiem_BK.Font = new Font("Segoe UI", 9.5F);
-            txtTimKiem_BK.Location = new Point(176, 16);
+            txtTimKiem_BK.Location = new Point(166, 16);
             txtTimKiem_BK.Margin = new Padding(3, 4, 3, 4);
             txtTimKiem_BK.Name = "txtTimKiem_BK";
-            txtTimKiem_BK.Size = new Size(395, 29);
+            txtTimKiem_BK.Size = new Size(405, 29);
             txtTimKiem_BK.TabIndex = 1;
 
             // 
@@ -644,7 +646,7 @@ namespace N7_D19_PM3.GUI
             btnNhapMoi_BK.Name = "btnNhapMoi_BK";
             btnNhapMoi_BK.Size = new Size(131, 51);
             btnNhapMoi_BK.TabIndex = 15;
-            btnNhapMoi_BK.Text = "Làm mới";
+            btnNhapMoi_BK.Text = "Nhập mới";
             btnNhapMoi_BK.UseVisualStyleBackColor = false;
 
             // 
@@ -792,9 +794,9 @@ namespace N7_D19_PM3.GUI
             lblTenND_BK.Font = new Font("Segoe UI", 9.5F);
             lblTenND_BK.Location = new Point(394, 47);
             lblTenND_BK.Name = "lblTenND_BK";
-            lblTenND_BK.Size = new Size(106, 21);
+            lblTenND_BK.Size = new Size(111, 21);
             lblTenND_BK.TabIndex = 4;
-            lblTenND_BK.Text = "Họ và tên (*):";
+            lblTenND_BK.Text = "Tên độc giả (*):";
 
             // 
             // txtTenDN_BK
@@ -836,9 +838,9 @@ namespace N7_D19_PM3.GUI
             lblMaND_BK.Font = new Font("Segoe UI", 9.5F);
             lblMaND_BK.Location = new Point(21, 47);
             lblMaND_BK.Name = "lblMaND_BK";
-            lblMaND_BK.Size = new Size(106, 21);
+            lblMaND_BK.Size = new Size(89, 21);
             lblMaND_BK.TabIndex = 0;
-            lblMaND_BK.Text = "Mã tài khoản:";
+            lblMaND_BK.Text = "Mã độc giả:";
 
             // 
             // frmDocGia
@@ -852,7 +854,7 @@ namespace N7_D19_PM3.GUI
             Margin = new Padding(3, 4, 3, 4);
             Name = "frmDocGia";
             Padding = new Padding(9, 11, 9, 11);
-            Text = "Quản lý Tài khoản (Độc giả & Admin) - Đọc Giả Toàn Trí";
+            Text = "Quản lý Độc giả - Đọc Giả Toàn Trí";
             tabDocGiaSub.ResumeLayout(false);
             tpDocGiaHoatDong.ResumeLayout(false);
             tpDocGiaHoatDong.PerformLayout();
