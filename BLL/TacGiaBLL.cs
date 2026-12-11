@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Data;
 using Microsoft.Data.SqlClient;
-using N7_D19_PM3.DTO;
 using N7_D19_PM3.DAL;
+using N7_D19_PM3.DTO;
 
 namespace N7_D19_PM3.BLL
 {
@@ -18,7 +18,6 @@ namespace N7_D19_PM3.BLL
         public DataTable GetTaiKhoanKhaDung(int? currentMaNguoiDung = null)
         {
             DataTable dt = dal.GetTaiKhoanTacGiaKhaDung(currentMaNguoiDung);
-            // Thêm dòng mặc định cho trường hợp tác giả chưa có tài khoản (NULL)
             DataRow emptyRow = dt.NewRow();
             emptyRow["MaNguoiDung"] = DBNull.Value;
             emptyRow["HienThi"] = "-- Chưa liên kết tài khoản --";
@@ -28,14 +27,20 @@ namespace N7_D19_PM3.BLL
 
         public string ThemTacGia(TacGiaDTO tg)
         {
-            if (string.IsNullOrWhiteSpace(tg.ButDanh))
+            if (tg == null || string.IsNullOrWhiteSpace(tg.ButDanh))
                 return "Bút danh tác giả không được để trống!";
 
-            if (dal.IsButDanhExists(tg.ButDanh))
-                return "Bút danh này đã tồn tại trong hệ thống!";
+            string butDanh = tg.ButDanh.Trim();
+            if (butDanh.Length > 100)
+                return "Bút danh tác giả không được vượt quá 100 ký tự!";
+
+            tg.ButDanh = butDanh;
 
             try
             {
+                if (dal.IsButDanhExists(butDanh))
+                    return "Bút danh này đã tồn tại trong hệ thống!";
+
                 return dal.InsertTacGia(tg) ? "OK" : "Thêm tác giả thất bại!";
             }
             catch (SqlException ex) when (ex.Number == 2601 || ex.Number == 2627)
@@ -50,17 +55,23 @@ namespace N7_D19_PM3.BLL
 
         public string SuaTacGia(TacGiaDTO tg)
         {
-            if (tg.MaTacGia <= 0)
+            if (tg == null || tg.MaTacGia <= 0)
                 return "Vui lòng chọn tác giả cần sửa trên bảng!";
 
             if (string.IsNullOrWhiteSpace(tg.ButDanh))
                 return "Bút danh tác giả không được để trống!";
 
-            if (dal.IsButDanhExists(tg.ButDanh, tg.MaTacGia))
-                return "Bút danh này đã được sử dụng bởi tác giả khác!";
+            string butDanh = tg.ButDanh.Trim();
+            if (butDanh.Length > 100)
+                return "Bút danh tác giả không được vượt quá 100 ký tự!";
+
+            tg.ButDanh = butDanh;
 
             try
             {
+                if (dal.IsButDanhExists(butDanh, tg.MaTacGia))
+                    return "Bút danh này đã được sử dụng bởi tác giả khác!";
+
                 return dal.UpdateTacGia(tg) ? "OK" : "Cập nhật tác giả thất bại!";
             }
             catch (SqlException ex) when (ex.Number == 2601 || ex.Number == 2627)
