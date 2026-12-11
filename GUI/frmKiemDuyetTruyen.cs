@@ -22,6 +22,18 @@ namespace N7_D19_PM3.GUI
             maAdminMacDinh = currentAdminId;
             DangKySuKien();
             TaiToanBoDuLieu();
+            ApDungMauTieuDeDam(dgvTruyen);
+            ApDungMauTieuDeDam(dgvLichSu);
+        }
+
+        private void ApDungMauTieuDeDam(DataGridView dgv)
+        {
+            dgv.EnableHeadersVisualStyles = false;
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(30, 41, 59);
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+
+            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(30, 64, 175);
+            dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
         }
 
         private void DangKySuKien()
@@ -221,21 +233,11 @@ namespace N7_D19_PM3.GUI
                     return;
                 }
 
-                string localPath = File.Exists(pathOrUrl)
-                    ? pathOrUrl
-                    : Path.Combine(Application.StartupPath, pathOrUrl);
-                if (!File.Exists(localPath))
+                if (File.Exists(pathOrUrl))
                 {
-                    localPath = Path.Combine(Application.StartupPath, "Images", Path.GetFileName(pathOrUrl));
-                }
-
-                if (File.Exists(localPath))
-                {
-                    using (var fs = new FileStream(localPath, FileMode.Open, FileAccess.Read))
-                    using (var img = Image.FromStream(fs))
+                    using (var fs = new FileStream(pathOrUrl, FileMode.Open, FileAccess.Read))
                     {
-                        picBox.Image?.Dispose();
-                        picBox.Image = new Bitmap(img);
+                        picBox.Image = Image.FromStream(fs);
                     }
                 }
                 else if (Uri.IsWellFormedUriString(pathOrUrl, UriKind.Absolute))
