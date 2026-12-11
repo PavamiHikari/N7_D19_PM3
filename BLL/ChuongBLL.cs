@@ -139,6 +139,51 @@ namespace N7_D19_PM3.BLL
             }
         }
 
+        public bool CapNhatTrangThaiChuong(int maChuong, string trangThaiXuatBan)
+        {
+            return CapNhatTrangThaiChuong(maChuong, trangThaiXuatBan, out _);
+        }
+
+        public bool CapNhatTrangThaiChuong(int maChuong, string trangThaiXuatBan, out string thongBao)
+        {
+            if (maChuong <= 0)
+            {
+                thongBao = "Vui lòng chọn một chương trong danh sách để cập nhật trạng thái!";
+                return false;
+            }
+
+            trangThaiXuatBan = (trangThaiXuatBan ?? string.Empty).Trim();
+            if (trangThaiXuatBan != "BanNhap" &&
+                trangThaiXuatBan != "DaXuatBan" &&
+                trangThaiXuatBan != "An")
+            {
+                thongBao = "Trạng thái xuất bản không hợp lệ!";
+                return false;
+            }
+
+            try
+            {
+                if (chuongDAL.CapNhatTrangThaiChuong(maChuong, trangThaiXuatBan))
+                {
+                    thongBao = "Cập nhật trạng thái chương thành công!";
+                    return true;
+                }
+
+                thongBao = "Không tìm thấy chương cần cập nhật trạng thái!";
+                return false;
+            }
+            catch (SqlException loiSql)
+            {
+                thongBao = "Lỗi cơ sở dữ liệu: " + loiSql.Message;
+                return false;
+            }
+            catch (Exception loiChung)
+            {
+                thongBao = "Đã xảy ra lỗi: " + loiChung.Message;
+                return false;
+            }
+        }
+
         public bool XoaChuong(int maChuong, out string thongBao)
         {
             if (maChuong <= 0)

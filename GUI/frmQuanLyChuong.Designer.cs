@@ -27,7 +27,6 @@ namespace N7_D19_PM3
             btnLamMoi = new Button();
             btnXoa = new Button();
             btnSua = new Button();
-            btnThem = new Button();
             txtNoiDung = new TextBox();
             lblNoiDung = new Label();
             cboTrangThai = new ComboBox();
@@ -84,7 +83,7 @@ namespace N7_D19_PM3
             lblMoTaTieuDe.Name = "lblMoTaTieuDe";
             lblMoTaTieuDe.Size = new Size(495, 17);
             lblMoTaTieuDe.TabIndex = 1;
-            lblMoTaTieuDe.Text = "Hệ thống quản lý truyện • Quản lý danh sách chương, số chương và trạng thái xuất bản";
+            lblMoTaTieuDe.Text = "Hệ thống quản lý truyện • Kiểm duyệt nội dung chương, cập nhật trạng thái xuất bản và xóa chương vi phạm";
             // 
             // grpThongTin
             // 
@@ -93,7 +92,6 @@ namespace N7_D19_PM3
             grpThongTin.Controls.Add(btnLamMoi);
             grpThongTin.Controls.Add(btnXoa);
             grpThongTin.Controls.Add(btnSua);
-            grpThongTin.Controls.Add(btnThem);
             grpThongTin.Controls.Add(txtNoiDung);
             grpThongTin.Controls.Add(lblNoiDung);
             grpThongTin.Controls.Add(cboTrangThai);
@@ -165,11 +163,12 @@ namespace N7_D19_PM3
             lblTruyen.Name = "lblTruyen";
             lblTruyen.Size = new Size(73, 19);
             lblTruyen.TabIndex = 4;
-            lblTruyen.Text = "Truyện (*):";
+            lblTruyen.Text = "Truyện:";
             // 
             // cboTruyen
             // 
             cboTruyen.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboTruyen.Enabled = false;
             cboTruyen.Font = new System.Drawing.Font("Segoe UI", 10.5F);
             cboTruyen.FormattingEnabled = true;
             cboTruyen.Location = new Point(155, 70);
@@ -185,10 +184,11 @@ namespace N7_D19_PM3
             lblSoChuong.Name = "lblSoChuong";
             lblSoChuong.Size = new Size(102, 19);
             lblSoChuong.TabIndex = 6;
-            lblSoChuong.Text = "Số chương (*):";
+            lblSoChuong.Text = "Số chương:";
             // 
             // nudSoChuong
             // 
+            nudSoChuong.Enabled = false;
             nudSoChuong.Font = new System.Drawing.Font("Segoe UI", 10.5F);
             nudSoChuong.Location = new Point(155, 108);
             nudSoChuong.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
@@ -210,9 +210,11 @@ namespace N7_D19_PM3
             // 
             // txtTieuDe
             // 
+            txtTieuDe.BackColor = Color.FromArgb(229, 231, 235);
             txtTieuDe.Font = new System.Drawing.Font("Segoe UI", 10.5F);
             txtTieuDe.Location = new Point(155, 146);
             txtTieuDe.Name = "txtTieuDe";
+            txtTieuDe.ReadOnly = true;
             txtTieuDe.Size = new Size(280, 26);
             txtTieuDe.TabIndex = 9;
             // 
@@ -244,46 +246,33 @@ namespace N7_D19_PM3
             lblNoiDung.Name = "lblNoiDung";
             lblNoiDung.Size = new Size(146, 19);
             lblNoiDung.TabIndex = 12;
-            lblNoiDung.Text = "Nội dung chương (*):";
+            lblNoiDung.Text = "Nội dung chương:";
             // 
             // txtNoiDung
             // 
             txtNoiDung.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtNoiDung.BackColor = Color.FromArgb(248, 249, 250);
             txtNoiDung.Font = new System.Drawing.Font("Segoe UI", 10.5F);
             txtNoiDung.Location = new Point(465, 58);
             txtNoiDung.Multiline = true;
             txtNoiDung.Name = "txtNoiDung";
+            txtNoiDung.ReadOnly = true;
             txtNoiDung.ScrollBars = ScrollBars.Vertical;
             txtNoiDung.Size = new Size(593, 180);
             txtNoiDung.TabIndex = 13;
             // 
-            // btnThem
-            // 
-            btnThem.BackColor = Color.FromArgb(128, 85, 217);
-            btnThem.FlatAppearance.BorderSize = 0;
-            btnThem.FlatStyle = FlatStyle.Flat;
-            btnThem.Font = new System.Drawing.Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnThem.ForeColor = Color.White;
-            btnThem.Location = new Point(22, 252);
-            btnThem.Name = "btnThem";
-            btnThem.Size = new Size(155, 38);
-            btnThem.TabIndex = 14;
-            btnThem.Text = "+ Thêm Chương";
-            btnThem.UseVisualStyleBackColor = false;
-            btnThem.Click += btnThem_Click;
-            // 
             // btnSua
             // 
-            btnSua.BackColor = Color.FromArgb(41, 40, 50);
+            btnSua.BackColor = Color.FromArgb(128, 85, 217);
             btnSua.FlatAppearance.BorderSize = 0;
             btnSua.FlatStyle = FlatStyle.Flat;
             btnSua.Font = new System.Drawing.Font("Segoe UI", 10.5F, FontStyle.Bold);
             btnSua.ForeColor = Color.White;
-            btnSua.Location = new Point(190, 252);
+            btnSua.Location = new Point(22, 252);
             btnSua.Name = "btnSua";
-            btnSua.Size = new Size(125, 38);
-            btnSua.TabIndex = 15;
-            btnSua.Text = "Cập Nhật";
+            btnSua.Size = new Size(195, 38);
+            btnSua.TabIndex = 14;
+            btnSua.Text = "Cập Nhật Trạng Thái";
             btnSua.UseVisualStyleBackColor = false;
             btnSua.Click += btnSua_Click;
             // 
@@ -294,10 +283,10 @@ namespace N7_D19_PM3
             btnXoa.FlatStyle = FlatStyle.Flat;
             btnXoa.Font = new System.Drawing.Font("Segoe UI", 10.5F, FontStyle.Bold);
             btnXoa.ForeColor = Color.White;
-            btnXoa.Location = new Point(328, 252);
+            btnXoa.Location = new Point(232, 252);
             btnXoa.Name = "btnXoa";
-            btnXoa.Size = new Size(115, 38);
-            btnXoa.TabIndex = 16;
+            btnXoa.Size = new Size(125, 38);
+            btnXoa.TabIndex = 15;
             btnXoa.Text = "Xóa";
             btnXoa.UseVisualStyleBackColor = false;
             btnXoa.Click += btnXoa_Click;
@@ -309,10 +298,10 @@ namespace N7_D19_PM3
             btnLamMoi.FlatStyle = FlatStyle.Flat;
             btnLamMoi.Font = new System.Drawing.Font("Segoe UI", 10.5F, FontStyle.Bold);
             btnLamMoi.ForeColor = Color.White;
-            btnLamMoi.Location = new Point(456, 252);
+            btnLamMoi.Location = new Point(372, 252);
             btnLamMoi.Name = "btnLamMoi";
             btnLamMoi.Size = new Size(125, 38);
-            btnLamMoi.TabIndex = 17;
+            btnLamMoi.TabIndex = 16;
             btnLamMoi.Text = "Làm Mới";
             btnLamMoi.UseVisualStyleBackColor = false;
             btnLamMoi.Click += btnLamMoi_Click;
@@ -418,7 +407,6 @@ namespace N7_D19_PM3
         private ComboBox cboTrangThai;
         private Label lblNoiDung;
         private TextBox txtNoiDung;
-        private Button btnThem;
         private Button btnSua;
         private Button btnXoa;
         private Button btnLamMoi;
